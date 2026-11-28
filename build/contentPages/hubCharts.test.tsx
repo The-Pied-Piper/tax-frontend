@@ -11,7 +11,7 @@ import { hubChartsData } from '../../src/test/hubChartsData';
 
 const text = provinceHubs.find((hub) => hub.slug === 'ca-on');
 if (!text) throw new Error('no Ontario hub');
-const spec = hubPage(text, 'Ontario', [], new Set(), [], true);
+const spec = hubPage(text, 'Ontario', [], new Set(), true);
 const data = hubChartsData(['ca-on']);
 
 describe('a hub with a sweep', () => {
@@ -29,7 +29,7 @@ describe('a hub with a sweep', () => {
   });
 
   it('has no chart section when it has no sweep', () => {
-    const plain = hubPage(text, 'Ontario', [], new Set(), []);
+    const plain = hubPage(text, 'Ontario', [], new Set());
     expect(
       plain.sections.some((s) =>
         s.blocks.some((b) => b.kind === 'salaryChart'),

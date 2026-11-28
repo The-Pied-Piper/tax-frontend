@@ -36,6 +36,12 @@ const gridOf = (page: ContentPageSpec) =>
     .flatMap((s) => s.blocks)
     .find((b): b is LinksBlock => b.kind === 'links' && b.layout === 'grid');
 
+function rowsOf(page: ContentPageSpec | undefined): LinksBlock[] {
+  return (page?.sections ?? [])
+    .flatMap((s) => s.blocks)
+    .filter((b): b is LinksBlock => b.kind === 'links' && b.layout === 'row');
+}
+
 function hubOf(pages: ContentPageSpec[], slug: string): ContentPageSpec {
   const page = pages.find((p) => p.slug === slug);
   if (!page) throw new Error(`no hub for ${slug}`);
@@ -143,28 +149,12 @@ describe('hubPages', () => {
     ).toBe(false);
   });
 
-  it('links the hub-only province from every other hub, and links them back', () => {
+  it('gives a hub-only province its own hub, with no row of links to other hubs', () => {
     const pages = hubPages([], withoutNl, new Set(), ['ca-nl'], new Set());
-    const hrefsOf = (page: ContentPageSpec) =>
-      page.sections
-        .flatMap((s) => s.blocks)
-        .filter(
-          (b): b is LinksBlock => b.kind === 'links' && b.layout === 'row',
-        )
-        .flatMap((b) => b.links.map((l) => l.href));
-    expect(hrefsOf(hubOf(pages, 'ca-on'))).toContain('/ca-nl/');
-    expect(hrefsOf(hubOf(pages, 'ca-nl'))).toEqual([
-      '/methodology/',
-      '/ca-on/',
-      '/ca-ab/',
-      '/ca-bc/',
-      '/ca-mb/',
-      '/ca-sk/',
-      '/ca-nb/',
-      '/ca-ns/',
-      '/ca-pe/',
-      '/ca-qc/',
-    ]);
+    expect(hubOf(pages, 'ca-nl').slug).toBe('ca-nl');
+    for (const page of pages) {
+      expect(rowsOf(page), page.slug).toEqual([]);
+    }
   });
 
   it('throws, naming the province, when a hub-only province has no hub text', () => {
@@ -196,23 +186,12 @@ describe('hubPages', () => {
     expect(items.filter((i) => i.href !== undefined)).toHaveLength(1);
   });
 
-  it('counts the other hubs as published, so every hub links the others', () => {
+  it('has no row of links to the methodology page or the other hubs', () => {
     const pages = hubPages([ontarioBuilt], provinces, new Set(), [], new Set());
-    const row = pages[0]?.sections
-      .flatMap((s) => s.blocks)
-      .find((b): b is LinksBlock => b.kind === 'links' && b.layout === 'row');
-    expect(row?.links.map((l) => l.href)).toEqual([
-      '/methodology/',
-      '/ca-ab/',
-      '/ca-bc/',
-      '/ca-mb/',
-      '/ca-sk/',
-      '/ca-nl/',
-      '/ca-nb/',
-      '/ca-ns/',
-      '/ca-pe/',
-      '/ca-qc/',
-    ]);
+    expect(pages[0]?.sections.map((s) => s.heading)).not.toContain(
+      'Keep reading',
+    );
+    expect(rowsOf(pages[0])).toEqual([]);
   });
 
   it('is not given the slugs of the content pages as hubs', () => {

@@ -12,7 +12,6 @@ import {
   contentPath,
   formSlug,
   HOME_PATH,
-  METHODOLOGY_SLUG,
   ratesSlug,
   type FooterProvinceSlug,
 } from './siteLinks';
@@ -360,20 +359,20 @@ function listItem(form: HubForm, published: ReadonlySet<string>): ListItem {
 
 /**
  * The hub page of one province: how the take-home is worked out, the forms
- * used, a link to each salary page and the other hubs. `name` is the province's
- * name, `published` the slugs of the pages that exist (a form with no page is
- * listed without a link), `otherHubs` the links to the other provinces and
- * `withCharts` whether the hub has a sweep: its take-home chart then sits in the
- * section that explains the take-home. Two more sections follow, one for each rate chart, or, when `published`
- * holds the province's rates page, one section with a line and a link to it. `compareYear` is the year of the
- * sweeps: when the compare page is published, the hub has one line and a link to it.
+ * used and a link to each salary page. `name` is the province's name,
+ * `published` the slugs of the pages that exist (a form with no page is listed
+ * without a link), `withCharts` whether the hub has a sweep: its take-home
+ * chart then sits in the section that explains the take-home. Two more
+ * sections follow, one for each rate chart, or, when `published` holds the
+ * province's rates page, one section with a line and a link to it.
+ * `compareYear` is the year of the sweeps: when the compare page is published,
+ * the hub has one line and a link to it.
  */
 export function hubPage(
   text: ProvinceHubText,
   name: string,
   salaryLinks: ContentLink[],
   published: ReadonlySet<string>,
-  otherHubs: ContentLink[],
   withCharts = false,
   compareYear: number | null = null,
 ): ContentPageSpec {
@@ -474,23 +473,6 @@ export function hubPage(
       ...(!withSalaries
         ? []
         : [{ heading: 'Take-home pay by salary', blocks: salaries }]),
-      {
-        heading: 'Keep reading',
-        blocks: [
-          {
-            kind: 'links',
-            label: 'More',
-            layout: 'row',
-            links: [
-              {
-                label: strings.siteNav.methodology,
-                href: contentPath(METHODOLOGY_SLUG),
-              },
-              ...otherHubs,
-            ],
-          },
-        ],
-      },
     ],
   };
 }
