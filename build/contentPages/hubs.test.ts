@@ -41,6 +41,7 @@ function rowsOf(page: ContentPageSpec | undefined): LinksBlock[] {
     .flatMap((s) => s.blocks)
     .filter((b): b is LinksBlock => b.kind === 'links' && b.layout === 'row');
 }
+
 function hubOf(pages: ContentPageSpec[], slug: string): ContentPageSpec {
   const page = pages.find((p) => p.slug === slug);
   if (!page) throw new Error(`no hub for ${slug}`);
