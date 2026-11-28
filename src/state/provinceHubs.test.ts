@@ -665,6 +665,9 @@ describe('the copy rules', () => {
     samples.forEach((text, at) => {
       expect(text).toMatch(copyRules[at]?.[1] ?? /^$/);
     });
+    expect(`see ${['True', 'Income'].join(' ')}`).toMatch(
+      copyRules[5]?.[1] ?? /^$/,
+    );
   });
 });
 

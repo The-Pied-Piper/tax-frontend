@@ -18,7 +18,12 @@ const CALC_NEXT_TO_AGENCY = [
   'cra[^.]{0,40}calculator',
   'calculator[^.]{0,40}\\bcra\\b',
 ].join('|');
-const THIRD_PARTY = ['tax', 'tips'].join('\\s*');
+const THIRD_PARTY = [
+  ['tax', 'tips'],
+  ['true', 'income'],
+]
+  .map((words) => words.join('\\s*'))
+  .join('|');
 
 export const copyRules: [string, RegExp][] = [
   ['a claim of being checked against the agency', new RegExp(CHECKED, 'i')],
