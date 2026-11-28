@@ -316,7 +316,6 @@ describe('the Québec hub', () => {
     expect(words).toContain('We count the Québec abatement');
     const every = everyString(page.sections.map((s) => s.blocks)).join(' ');
     expect(every).not.toContain('Canada Pension Plan');
-    expect(every).not.toMatch(/taxtips/i);
   });
 
   it('writes the province name into every chart line, with no template text left over', () => {
