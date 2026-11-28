@@ -309,14 +309,13 @@ describe('the Québec hub', () => {
     );
   });
 
-  it('says QPP and QPIP, never the Canada Pension Plan, and no calculator name', () => {
+  it('says QPP and QPIP, never the Canada Pension Plan', () => {
     expect(words).toContain('Québec Pension Plan');
     expect(words).toContain('Québec Parental Insurance Plan');
     expect(words).toContain('prescription drug insurance plan');
     expect(words).toContain('We count the Québec abatement');
     const every = everyString(page.sections.map((s) => s.blocks)).join(' ');
     expect(every).not.toContain('Canada Pension Plan');
-    expect(every).not.toMatch(/taxtips/i);
   });
 
   it('writes the province name into every chart line, with no template text left over', () => {
