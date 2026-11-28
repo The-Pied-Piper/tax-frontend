@@ -5,7 +5,6 @@ import {
   type ProvinceSweep,
 } from '../../src/state/hubCharts';
 import { displayWholeMoney } from '../../src/money/format';
-import { contentPath } from '../../src/state/siteLinks';
 import type { ContentPageSpec } from '../../src/state/contentPages';
 import { hubPage, provinceHubs } from '../../src/state/provinceHubs';
 import { strings } from '../../src/strings';
@@ -56,18 +55,11 @@ export function hubPages(
       ),
       href: pagePath(slug, salary),
     }));
-    const otherHubs = listed
-      .filter((other) => other.slug !== slug)
-      .map((other) => ({
-        label: other.name,
-        href: contentPath(other.slug),
-      }));
     return hubPage(
       text,
       name,
       salaryLinks,
       everyPublished,
-      otherHubs,
       chartSlugs.has(slug),
       compareYear,
     );

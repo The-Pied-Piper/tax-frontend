@@ -17,7 +17,6 @@ import {
   FOOTER_PROVINCE_SLUGS,
   formSlug,
   HOME_PATH,
-  METHODOLOGY_SLUG,
 } from './siteLinks';
 
 type ListBlock = Extract<ContentBlock, { kind: 'list' }>;
@@ -97,11 +96,7 @@ function build(
   links: ContentLink[] = salaryLinks,
 ): ContentPageSpec {
   const name = strings.siteNav.provinceNames[slug];
-  const others = FOOTER_PROVINCE_SLUGS.filter((s) => s !== slug).map((s) => ({
-    label: strings.siteNav.provinceNames[s],
-    href: contentPath(s),
-  }));
-  return hubPage(textOf(slug), name, links, new Set(published), others, false);
+  return hubPage(textOf(slug), name, links, new Set(published), false);
 }
 
 function section(page: ContentPageSpec, heading: string) {
@@ -237,22 +232,12 @@ describe.each(FOOTER_PROVINCE_SLUGS)('the hub page for %s', (slug) => {
     );
   });
 
-  it('ends with a row of links: the methodology page, then the other two hubs', () => {
-    const last = page.sections.at(-1);
-    expect(last?.heading).toBe('Keep reading');
-    const row = last?.blocks.find((b): b is LinksBlock => b.kind === 'links');
-    expect(row?.layout).toBe('row');
-    expect(row?.label).toBe('More');
-    expect(row?.links).toEqual([
-      {
-        label: strings.siteNav.methodology,
-        href: contentPath(METHODOLOGY_SLUG),
-      },
-      ...FOOTER_PROVINCE_SLUGS.filter((s) => s !== slug).map((s) => ({
-        label: strings.siteNav.provinceNames[s],
-        href: contentPath(s),
-      })),
-    ]);
+  it('has no "Keep reading" section and no row of links to other pages', () => {
+    expect(page.sections.map((s) => s.heading)).not.toContain('Keep reading');
+    const rows = page.sections
+      .flatMap((s) => s.blocks)
+      .filter((b): b is LinksBlock => b.kind === 'links' && b.layout === 'row');
+    expect(rows).toEqual([]);
   });
 
   it('has no link on any form while no form page is published', () => {
@@ -324,7 +309,6 @@ describe('the Québec hub', () => {
       'Québec',
       salaryLinks,
       new Set(),
-      [],
       true,
     );
     const every = everyString(charted.sections.map((s) => s.blocks)).join(' ');
@@ -417,9 +401,8 @@ describe('a hub with no salary pages', () => {
 
 describe('the province comparison', () => {
   const on = textOf('ca-on');
-  const others: ContentLink[] = [];
   const make = (withComparison: boolean) =>
-    hubPage(on, 'Ontario', salaryLinks, new Set(), others, withComparison);
+    hubPage(on, 'Ontario', salaryLinks, new Set(), withComparison);
 
   it('adds one card with one line and a link to the compare page, when the build writes that page', () => {
     const page = hubPage(
@@ -427,7 +410,6 @@ describe('the province comparison', () => {
       'Ontario',
       salaryLinks,
       new Set([COMPARE_SLUG]),
-      others,
       true,
       2026,
     );
@@ -453,22 +435,13 @@ describe('the province comparison', () => {
   });
 
   it('has no such line when the page is not written, or the hub has no sweep', () => {
-    const none = hubPage(
-      on,
-      'Ontario',
-      salaryLinks,
-      new Set(),
-      others,
-      true,
-      2026,
-    );
+    const none = hubPage(on, 'Ontario', salaryLinks, new Set(), true, 2026);
     expect(section(none, strings.hubCharts.comparison.heading)).toBeUndefined();
     const noSweep = hubPage(
       on,
       'Ontario',
       salaryLinks,
       new Set([COMPARE_SLUG]),
-      others,
       false,
       2026,
     );
@@ -555,7 +528,6 @@ describe('the province comparison', () => {
       'Ontario',
       salaryLinks,
       new Set(['ca-on/tax-rates', COMPARE_SLUG]),
-      others,
       true,
       2026,
     );
@@ -592,7 +564,6 @@ describe('the province comparison', () => {
       'Ontario',
       salaryLinks,
       new Set(['ca-ab/tax-rates']),
-      others,
       true,
     );
     expect(
@@ -615,7 +586,6 @@ describe('province names', () => {
       'Zedland',
       salaryLinks,
       new Set(),
-      [],
       false,
     );
     expect(page.heading).toBe('Zedland take-home pay and income tax analysis');
@@ -638,7 +608,6 @@ describe.each(FOOTER_PROVINCE_SLUGS)('the copy of the hub for %s', (slug) => {
         strings.siteNav.provinceNames[slug],
         [{ label: '$30,000', href: `/${slug}/30000/` }],
         new Set(),
-        [],
         false,
       )
     : null;
@@ -675,7 +644,7 @@ describe('the one-line text of the rate charts', () => {
   const marginalLine = (slug: string): string | undefined => {
     const text = provinceHubs.find((hub) => hub.slug === slug);
     if (!text) throw new Error(`no hub for ${slug}`);
-    const page = hubPage(text, slug, [], new Set(), [], true);
+    const page = hubPage(text, slug, [], new Set(), true);
     const found = page.sections.find(
       (entry) => entry.heading === strings.hubCharts.charts.marginalRate.title,
     );
@@ -697,7 +666,7 @@ describe('the one-line text of the rate charts', () => {
   it('names the province in the average rate line', () => {
     const text = provinceHubs.find((hub) => hub.slug === 'ca-bc');
     if (!text) throw new Error('no hub for ca-bc');
-    const page = hubPage(text, 'British Columbia', [], new Set(), [], true);
+    const page = hubPage(text, 'British Columbia', [], new Set(), true);
     const found = page.sections.find(
       (entry) => entry.heading === strings.hubCharts.charts.averageRate.title,
     );
