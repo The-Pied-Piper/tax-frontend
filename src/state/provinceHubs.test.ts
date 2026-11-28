@@ -309,7 +309,7 @@ describe('the Québec hub', () => {
     );
   });
 
-  it('says QPP and QPIP, never the Canada Pension Plan, and no calculator name', () => {
+  it('says QPP and QPIP, never the Canada Pension Plan', () => {
     expect(words).toContain('Québec Pension Plan');
     expect(words).toContain('Québec Parental Insurance Plan');
     expect(words).toContain('prescription drug insurance plan');
