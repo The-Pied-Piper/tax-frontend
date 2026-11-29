@@ -46,10 +46,10 @@ const pool: Record<string, string> = {
   reductionStartSalary: 'f:reduction_start_salary',
   reductionRate: 'p:reduction_rate',
   reductionCents: 't:reduction_rate',
-  nlTaxShowsSalary: 'e:25000',
+  nlTaxShowsSalary: 'e:24000',
   lowIncomeBandRate: 'h:marginal@28000',
   nlBracket1: 'p:nl_bracket_1_rate',
-  reductionEndSalary: 'e:30000',
+  reductionEndSalary: 'e:29000',
   reductionEndNi: 'f:reduction_end_ni',
   afterReductionRate: 'h:marginal@31000',
   // The brackets, federal and provincial.

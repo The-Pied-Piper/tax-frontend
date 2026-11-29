@@ -74,7 +74,7 @@ describe('the province list', () => {
         from: 30000,
         to: 150000,
         step: 5000,
-        extra: expect.arrayContaining([25100, 25101, 286446]) as unknown,
+        extra: expect.arrayContaining([24404, 24405, 286446]) as unknown,
       },
       {
         code: 'CA-NB',
@@ -83,7 +83,7 @@ describe('the province list', () => {
         from: 30000,
         to: 150000,
         step: 5000,
-        extra: expect.arrayContaining([23362, 49110, 52827]) as unknown,
+        extra: expect.arrayContaining([23611, 50091, 52827]) as unknown,
       },
       {
         code: 'CA-NS',
@@ -101,7 +101,7 @@ describe('the province list', () => {
         from: 30000,
         to: 150000,
         step: 5000,
-        extra: expect.arrayContaining([19992, 22844, 201127]) as unknown,
+        extra: expect.arrayContaining([19992, 23197, 201127]) as unknown,
       },
       {
         code: 'CA-QC',
