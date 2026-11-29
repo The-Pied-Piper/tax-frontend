@@ -453,7 +453,7 @@ describe('the Newfoundland and Labrador rates page', () => {
   it('says where the reduction starts and ends', () => {
     const text = everyWord().join(' ');
     expect(text).toContain('about $24,400 of salary');
-    expect(text).toContain('$30,491');
+    expect(text).toContain('$29,454');
     expect(text).not.toContain('not raised');
   });
 
@@ -1214,7 +1214,7 @@ describe('the Prince Edward Island rates page', () => {
     expect(all).toContain('It is 20.5% from about $19,201');
     expect(all).toContain('From about $19,992 the rate is 29.3%');
     expect(all).toContain('From then the rate is 34.2%');
-    expect(all).toContain('gone at about $29,915 of salary');
+    expect(all).toContain('gone at about $30,268 of salary');
     expect(all).toContain('the rate falls to 29.3%');
     expect(all).toContain('From about $34,236 the rate is 33.2%');
     expect(all).toContain('From about $59,079 the rate is 39.7%');
@@ -1224,7 +1224,7 @@ describe('the Prince Edward Island rates page', () => {
     expect(all).toContain('From about $143,647 the rate is 45%');
     expect(all).toContain('From about $182,567 the rate is 48.3%');
     expect(all).toContain('From about $201,127 the rate is 49.3%');
-    expect(view().howToRead.join(' ')).toContain('about $193 higher');
+    expect(view().howToRead.join(' ')).toContain('about $197 higher');
     expect(view().howToRead.join(' ')).toContain('about $307 higher');
   });
 
@@ -1242,7 +1242,7 @@ describe('the Prince Edward Island rates page', () => {
       '$0',
       '9.5%',
       'tax starts at about $19,992',
-      '29.3%, then 34.2% from $22,844, then 29.3% from $29,915',
+      '29.3%, then 34.2% from $23,197, then 29.3% from $30,268',
     ]);
     expect(island?.rows[1]).toEqual(['$33,928', '13.47%', '$34,236', '33.2%']);
     expect(island?.rows[5]).toEqual(['$200,000', '20%', '$201,127', '49.3%']);
@@ -1355,7 +1355,7 @@ describe('the New Brunswick rates page', () => {
     expect(lead).toContain('about 7.6%');
     expect(lead).toContain('from $3,500');
     expect(lead).toContain('52.5% above $259,609');
-    expect(lead).toContain('from $23,362 to $49,109');
+    expect(lead).toContain('from $23,612 to $50,090');
     expect(lead).toContain('45.1% at $500,000');
   });
 
@@ -1364,15 +1364,15 @@ describe('the New Brunswick rates page', () => {
       group.notes.map((note) => note.words),
     );
     const text = notes.join(' ');
-    expect(text).toContain('by up to $802 for a single person');
+    expect(text).toContain('by up to $818 for a single person');
     expect(text).toContain(
-      'starts to shrink at $21,920, about $22,106 of salary',
+      'starts to shrink at $22,358, about $22,548 of salary',
     );
-    expect(text).toContain('Until about $23,362');
+    expect(text).toContain('Until about $23,612');
     expect(text).toContain('the rate is 32.2%');
     expect(text).toContain('plus about 8.7% for New Brunswick tax (9.4%');
     expect(text).toContain(
-      'gone at about $49,109 of salary (a net income of $48,653)',
+      'gone at about $50,090 of salary (a net income of $49,625)',
     );
     expect(text).toContain('the rate falls to 29.2%');
     expect(text).toContain('From about $52,826 the rate is 33.8%');
@@ -1395,8 +1395,8 @@ describe('the New Brunswick rates page', () => {
       [
         '$0',
         '9.4%',
-        'tax starts at about $23,362',
-        '32.2%, then 29.2% from $49,110',
+        'tax starts at about $23,612',
+        '32.2%, then 29.2% from $50,091',
       ],
       ['$52,333', '14%', '$52,827', '33.8%'],
       ['$104,666', '16%', '$105,793', '36.5%'],
@@ -1406,7 +1406,7 @@ describe('the New Brunswick rates page', () => {
 
   it('shows the pension deduction shifts of the form thresholds', () => {
     const second = view().howToRead[1] ?? '';
-    expect(second).toContain('about $186 higher at an income of $21,920');
+    expect(second).toContain('about $190 higher at an income of $22,358');
     expect(second).toContain(
       'about $493 higher at a taxable income of $52,333',
     );
