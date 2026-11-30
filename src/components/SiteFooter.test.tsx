@@ -58,6 +58,8 @@ describe.each(['light', 'dark'] as const)(
       expect(hrefs).toEqual([
         ['How we calculate', '/methodology/'],
         ['Compare provinces', '/compare-provinces/'],
+        ['Contact us', '/contact-us/'],
+        ['Privacy', '/privacy/'],
         ['Ontario', '/ca-on/'],
         ['Alberta', '/ca-ab/'],
         ['British Columbia', '/ca-bc/'],

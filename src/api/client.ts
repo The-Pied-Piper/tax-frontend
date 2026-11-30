@@ -1,4 +1,5 @@
 import { apiBaseUrl } from './config';
+import { DEFAULT_TIMEOUT_MS, timedFetch } from './timedFetch';
 import type {
   ComputeTakeHomeCalculationRequest,
   ComputeTakeHomeCalculationResponse,
@@ -88,39 +89,21 @@ function parseJson(text: string): unknown {
 
 export function createApiClient(options: ApiClientOptions = {}): ApiClient {
   const baseUrl = (options.baseUrl ?? apiBaseUrl()).replace(/\/+$/, '');
-  const timeoutMs = options.timeoutMs ?? 15000;
+  const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const doFetch = options.fetch ?? ((input, init) => fetch(input, init));
 
   async function request<T>(path: string, init?: RequestInit): Promise<T> {
-    const controller = new AbortController();
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    // Raced against the request so a fetch that ignores the abort signal
-    // still cannot hang the page; whichever settles first decides the error.
-    const expired = new Promise<never>((_resolve, reject) => {
-      timer = setTimeout(() => {
-        controller.abort();
-        reject(new RequestTimeoutError());
-      }, timeoutMs);
-    });
-    const exchange = async () => {
-      try {
-        const answer = await doFetch(`${baseUrl}${path}`, {
-          ...init,
-          signal: controller.signal,
-        });
-        // Parsed from text so decimal strings stay strings; no number ever holds money.
-        return { response: answer, text: await answer.text() };
-      } catch (cause) {
-        throw new NetworkError(cause);
-      }
-    };
-    let response: Response;
-    let text: string;
-    try {
-      ({ response, text } = await Promise.race([exchange(), expired]));
-    } finally {
-      clearTimeout(timer);
-    }
+    // Parsed from text so decimal strings stay strings; no number ever holds money.
+    const { response, text } = await timedFetch(
+      doFetch,
+      `${baseUrl}${path}`,
+      init ?? {},
+      timeoutMs,
+      {
+        network: (cause) => new NetworkError(cause),
+        timeout: () => new RequestTimeoutError(),
+      },
+    );
     const body = parseJson(text);
     if (!response.ok) {
       throw new ApiError(response.status, isProblem(body) ? body : null);

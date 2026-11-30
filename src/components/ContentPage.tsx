@@ -8,6 +8,7 @@ import { contentBreadcrumb } from '../state/breadcrumbs';
 import type { ContentBlock, ContentPageSpec } from '../state/contentPages';
 import type { HubChartsData } from '../state/hubCharts';
 import {
+  CONTACT_FORMS_SLOT_ID,
   HUB_CHART_SLOT_IDS,
   PROVINCE_COMPARISON_SLOT_ID,
   RATES_CHART_SLOT_ID,
@@ -19,6 +20,7 @@ import { strings } from '../strings';
 import { THEME_TOGGLE_SLOT_ID } from '../state/themeSlot';
 import { ProvinceComparison } from './ProvinceComparison';
 import { FoldingList } from './FoldingList';
+import { ContactSection } from './ContactSection';
 
 /** A table with a caption and column headings; every row has one cell per heading. */
 function ContentTable({
@@ -213,6 +215,12 @@ function ContentBlockView({
       }
       return null;
     }
+    case 'contactForms':
+      return (
+        <div id={CONTACT_FORMS_SLOT_ID}>
+          <ContactSection />
+        </div>
+      );
     case 'subheading':
       return <h3 className={styles.chartHeading}>{block.text}</h3>;
     case 'paragraph':

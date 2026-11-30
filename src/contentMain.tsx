@@ -9,6 +9,7 @@ import { ThemeToggle } from './components/ThemeToggle';
 import { contentPageKind } from './state/pageKind';
 import { HUB_CHART_IDS, parseHubChartsData } from './state/hubCharts';
 import {
+  CONTACT_FORMS_SLOT_ID,
   HUB_CHARTS_DATA_ID,
   HUB_CHART_SLOT_IDS,
   PROVINCE_COMPARISON_SLOT_ID,
@@ -23,6 +24,7 @@ import './styles/global.css';
 // The pre-built page uses these components' styles; the page itself is plain
 // HTML, so only their stylesheets are needed here.
 import './components/Breadcrumb.module.css';
+import './components/ContactForm.module.css';
 import './components/ContentPage.module.css';
 import './components/ChartPeriodSwitch.module.css';
 import './components/FoldingList.module.css';
@@ -110,4 +112,20 @@ if (ratesSlot && ratesProvince && ratesSweep) {
       />
     </StrictMode>,
   );
+}
+
+// The Contact us page has a slot for its two forms, drawn in the page's HTML in their first state.
+// Hydrate it: the forms keep nothing the person types, in no cookie and no storage. The forms, their
+// state and the feedback client are their own chunk, fetched only when the slot is on the page, so no
+// other reading page downloads them. The stylesheet is imported above, so the page is styled at once.
+const contactSlot = document.getElementById(CONTACT_FORMS_SLOT_ID);
+if (contactSlot) {
+  void import('./components/ContactSection').then(({ ContactSection }) => {
+    hydrateRoot(
+      contactSlot,
+      <StrictMode>
+        <ContactSection />
+      </StrictMode>,
+    );
+  });
 }

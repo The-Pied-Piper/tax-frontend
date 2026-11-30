@@ -2,10 +2,14 @@ import type { HubChartId } from './hubCharts';
 import { formContentPage, type FormBody } from './formPage';
 import { formPages } from './formPages';
 import {
+  CONTACT_SLUG,
   ENGINE_REPO_URL,
   METHODOLOGY_SLUG,
+  PRIVACY_SLUG,
+  contentPath,
   type FooterProvinceSlug,
 } from './siteLinks';
+import { strings } from '../strings';
 
 /** A link in a page: its words and where it goes. */
 export type ContentLink = { label: string; href: string };
@@ -41,7 +45,9 @@ export type ContentBlock =
   /** One part of a province's rates page, written from the hub data block's sweep so no figure is typed here: the opening finding and basis, how to read the salaries, the notes grouped by salary range, or the bracket tables. Draws nothing when the sweep is missing; a sweep that is not the full one never gets this far, the build refuses it. */
   | { kind: 'ratesPart'; province: FooterProvinceSlug; part: RatesPart }
   /** The rates page's chart with its slider and closed table; a slot the browser hydrates from the page's data block. */
-  | { kind: 'ratesChart'; province: FooterProvinceSlug };
+  | { kind: 'ratesChart'; province: FooterProvinceSlug }
+  /** The Contact us form and the Remove my data card; a slot the browser hydrates, drawn in the page's HTML in its first state. */
+  | { kind: 'contactForms' };
 
 /** The parts of a rates page the text blocks draw. */
 export type RatesPart =
@@ -155,6 +161,48 @@ export const contentPages: ContentPageSpec[] = [
               href: ENGINE_REPO_URL,
             },
             '.',
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    slug: CONTACT_SLUG,
+    title: strings.contactPage.title,
+    description: strings.contactPage.description,
+    heading: strings.contactPage.heading,
+    lede: strings.contactPage.lede,
+    trail: [],
+    sections: [{ blocks: [{ kind: 'contactForms' }] }],
+  },
+  {
+    slug: PRIVACY_SLUG,
+    title: strings.privacyPage.title,
+    description: strings.privacyPage.description,
+    heading: strings.privacyPage.heading,
+    lede: strings.privacyPage.lede,
+    trail: [],
+    sections: [
+      ...(['collect', 'email', 'keep', 'who', 'tracking'] as const).map(
+        (key) => ({
+          heading: strings.privacyPage.sections[key].heading,
+          blocks: strings.privacyPage.sections[key].paragraphs.map((words) =>
+            paragraph(words),
+          ),
+        }),
+      ),
+      {
+        heading: strings.privacyPage.sections.responsible.heading,
+        blocks: [
+          paragraph(
+            strings.privacyPage.sections.responsible.before,
+            strings.privacyPage.sections.responsible.role,
+            strings.privacyPage.sections.responsible.after,
+            {
+              label: strings.privacyPage.sections.responsible.contactLink,
+              href: contentPath(CONTACT_SLUG),
+            },
+            strings.privacyPage.sections.responsible.end,
           ),
         ],
       },

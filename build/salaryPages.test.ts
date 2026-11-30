@@ -263,6 +263,7 @@ describe('salaryPages closeBundle', () => {
       '/ca-qc/',
       '/ca-sk/',
       '/compare-provinces/',
+      '/contact-us/',
       '/forms/ab428/',
       '/forms/bc428/',
       '/forms/bc479/',
@@ -288,11 +289,12 @@ describe('salaryPages closeBundle', () => {
       '/forms/t4/',
       '/forms/tp1/',
       '/methodology/',
+      '/privacy/',
     ]);
 
     const sitemap = await readFile(join(root, 'dist', 'sitemap.xml'), 'utf8');
     const urls = sitemap.match(/<url>[\s\S]*?<\/url>/g) ?? [];
-    expect(urls).toHaveLength(40);
+    expect(urls).toHaveLength(42);
     for (const url of urls) {
       expect(url).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
     }
