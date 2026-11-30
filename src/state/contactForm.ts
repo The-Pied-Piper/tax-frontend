@@ -1,4 +1,4 @@
-import type { FeedbackBody, FeedbackKind } from '../api/feedbackClient';
+import type { FeedbackBody, FeedbackKind } from '../api';
 import { spamReason } from './spamCheck';
 
 /** The kinds of message, in the order the form offers them. */

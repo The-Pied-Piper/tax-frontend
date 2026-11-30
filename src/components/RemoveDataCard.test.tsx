@@ -119,4 +119,11 @@ describe('the Remove my data card', () => {
     });
     expect(service.sent[0]?.body.website).toBe('');
   });
+
+  it('stops saying done once the address is edited', async () => {
+    const user = await ask(fakeService(removed));
+    await screen.findByRole('status');
+    await user.type(screen.getByLabelText(t.emailLabel), 'x');
+    expect(screen.queryByRole('status')).toBeNull();
+  });
 });

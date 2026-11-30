@@ -1,5 +1,5 @@
 import { useRef, type ChangeEvent, type SubmitEvent } from 'react';
-import type { FeedbackClient, FeedbackKind } from '../api/feedbackClient';
+import type { FeedbackClient, FeedbackKind } from '../api';
 import {
   characterCount,
   CONTACT_KINDS,

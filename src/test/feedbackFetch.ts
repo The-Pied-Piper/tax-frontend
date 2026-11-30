@@ -1,5 +1,5 @@
 // Test data only: a fake `fetch` for the feedback service, so the forms are tried through the real client.
-import { createFeedbackClient } from '../api/feedbackClient';
+import { createFeedbackClient } from '../api';
 
 export type Sent = { url: string; body: Record<string, string> };
 

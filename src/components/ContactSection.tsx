@@ -1,4 +1,4 @@
-import type { FeedbackClient } from '../api/feedbackClient';
+import type { FeedbackClient } from '../api';
 import { ContactForm } from './ContactForm';
 import { RemoveDataCard } from './RemoveDataCard';
 

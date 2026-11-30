@@ -1,5 +1,5 @@
 import { useRef, type SubmitEvent } from 'react';
-import type { FeedbackClient } from '../api/feedbackClient';
+import type { FeedbackClient } from '../api';
 import { useRemoveData } from '../state/useContactForm';
 import { strings } from '../strings';
 import { readTrap, TrapField } from './TrapField';

@@ -25,6 +25,7 @@ export function TrapField({
         type="text"
         name="q7-hold"
         tabIndex={-1}
+        inert
         autoComplete="off"
         defaultValue=""
       />

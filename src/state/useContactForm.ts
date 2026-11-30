@@ -4,7 +4,7 @@ import {
   FeedbackError,
   type FeedbackClient,
   type FeedbackKind,
-} from '../api/feedbackClient';
+} from '../api';
 import { strings } from '../strings';
 import {
   contactBody,
@@ -18,6 +18,7 @@ import {
   type ContactValues,
 } from './contactForm';
 
+const defaultClient = createFeedbackClient();
 const t = strings.contactPage;
 const r = strings.removeData;
 
@@ -46,7 +47,7 @@ function sendFailure(error: unknown): string {
 }
 
 /** The Contact us form's state: the kind picked, what was typed, the reasons it cannot be sent and how sending went. */
-export function useContactForm(client?: FeedbackClient) {
+export function useContactForm(client: FeedbackClient = defaultClient) {
   const [kind, setKindState] = useState<FeedbackKind>('bug');
   const [values, setValues] = useState<ContactValues>({});
   const [errors, setErrors] = useState<ContactErrors>({});
@@ -89,10 +90,7 @@ export function useContactForm(client?: FeedbackClient) {
       }
       setStatus({ name: 'sending' });
       try {
-        await (client ?? createFeedbackClient()).send(
-          kind,
-          contactBody(kind, values, trap),
-        );
+        await client.send(kind, contactBody(kind, values, trap));
         setStatus({ name: 'sent' });
         return { name: 'sent' };
       } catch (error: unknown) {
@@ -131,7 +129,7 @@ function removeFailure(error: unknown): string {
  * The Remove my data card's state. `done` is only ever set when the service answered 200, so a person is never
  * told that messages are deleted when the request failed; every other outcome says nothing was deleted.
  */
-export function useRemoveData(client?: FeedbackClient) {
+export function useRemoveData(client: FeedbackClient = defaultClient) {
   const [email, setEmail] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<RemoveStatus>({ name: 'idle' });
@@ -140,7 +138,13 @@ export function useRemoveData(client?: FeedbackClient) {
     email,
     error,
     status,
-    setEmail,
+    setEmail: (next: string) => {
+      setEmail(next);
+      // A "done" belongs to the address it was asked for.
+      setStatus((before) =>
+        before.name === 'done' ? { name: 'idle' } : before,
+      );
+    },
     /** Checks the address, then asks the service to delete. `trap` is what the hidden trap field holds. */
     remove: async (
       trap: string,
@@ -154,9 +158,7 @@ export function useRemoveData(client?: FeedbackClient) {
       }
       setStatus({ name: 'sending' });
       try {
-        await (client ?? createFeedbackClient()).removeData(
-          removalBody(email, trap),
-        );
+        await client.removeData(removalBody(email, trap));
         setStatus({ name: 'done' });
         return 'done';
       } catch (failure: unknown) {

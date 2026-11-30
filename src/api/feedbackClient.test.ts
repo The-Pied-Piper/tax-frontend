@@ -2,6 +2,7 @@ import {
   createFeedbackClient,
   FeedbackError,
   FeedbackNetworkError,
+  FeedbackTimeoutError,
 } from './feedbackClient';
 import { feedbackBaseUrl } from './config';
 
@@ -131,15 +132,24 @@ describe('createFeedbackClient', () => {
     ).rejects.toBeInstanceOf(FeedbackNetworkError);
   });
 
-  it('gives up after the time limit', async () => {
-    const never: typeof fetch = (_url, init) =>
-      new Promise((_resolve, reject) => {
-        init?.signal?.addEventListener('abort', () => {
-          reject(new DOMException('aborted', 'AbortError'));
-        });
-      });
+  it('times out even when fetch ignores the abort signal, with its own error', async () => {
+    const stuck: typeof fetch = () => new Promise(() => undefined);
     await expect(
-      createFeedbackClient({ fetch: never, timeoutMs: 5 }).send('bug', {}),
-    ).rejects.toBeInstanceOf(FeedbackNetworkError);
+      createFeedbackClient({ fetch: stuck, timeoutMs: 5 }).send('bug', {}),
+    ).rejects.toBeInstanceOf(FeedbackTimeoutError);
+  });
+
+  it('counts a removal as done only when the service says "done"', async () => {
+    const empty: typeof fetch = () =>
+      Promise.resolve(new Response(null, { status: 204 }));
+    const html: typeof fetch = () =>
+      Promise.resolve(new Response('<html>', { status: 200 }));
+    for (const fetcher of [empty, html]) {
+      await expect(
+        createFeedbackClient({ fetch: fetcher }).removeData({
+          email: 'a@b.ca',
+        }),
+      ).rejects.toBeInstanceOf(FeedbackError);
+    }
   });
 });

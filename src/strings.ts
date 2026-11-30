@@ -245,7 +245,7 @@ export const strings = {
     done: 'If we held any messages from this address, they are deleted.',
     tooMany: 'Too many requests have arrived. Please try again in an hour.',
     unreachable:
-      'We could not reach the service. Nothing has been deleted. Please try again.',
+      'We could not confirm that your messages were deleted. Please try again; asking twice does no harm.',
     refused:
       'The service could not take your request. Nothing has been deleted. Please try again later.',
   },

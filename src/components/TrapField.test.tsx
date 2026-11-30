@@ -15,6 +15,7 @@ describe('the trap field', () => {
     const input = mount();
     expect(input).toHaveAttribute('tabindex', '-1');
     expect(input).toHaveAttribute('autocomplete', 'off');
+    expect(input).toHaveAttribute('inert');
     expect(input.closest('[aria-hidden="true"]')).not.toBeNull();
   });
 
