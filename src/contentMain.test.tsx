@@ -1,4 +1,4 @@
-import { act, screen, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { dataBlock } from '../build/salaryPages/pageHtml';
 import { renderContentPage } from '../build/salaryPages/prerender';
@@ -133,13 +133,22 @@ describe('the content entry on the Contact us page', () => {
   it('mounts the same markup the build wrote', async () => {
     const written = normalized(contactSlot());
     await loadEntry();
+    // The forms are a separate chunk, loaded when the slot is on the page.
+    await act(async () => {
+      await import('./components/ContactSection');
+    });
     expect(normalized(contactSlot())).toBe(written);
   });
 
   it('makes the mounted form interactive', async () => {
     await loadEntry();
     const user = userEvent.setup();
-    await user.click(screen.getByRole('radio', { name: /Something else/ }));
+    await user.click(
+      await screen.findByRole('radio', { name: /Something else/ }),
+    );
+    await waitFor(() => {
+      expect(screen.getByLabelText(/^Your message/)).toBeInTheDocument();
+    });
     expect(screen.getByLabelText(/^Your message/)).toBeInTheDocument();
     expect(screen.queryByLabelText(/^Page address/)).toBeNull();
   });

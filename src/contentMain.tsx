@@ -2,7 +2,6 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { watchEngagement } from './beacon/engagementBeacon';
 import { sendVisitBeacon } from './beacon/visitBeacon';
-import { ContactSection } from './components/ContactSection';
 import { ProvinceComparison } from './components/ProvinceComparison';
 import { RatesChart } from './components/RatesChart';
 import { SalaryChart } from './components/SalaryChart';
@@ -116,13 +115,17 @@ if (ratesSlot && ratesProvince && ratesSweep) {
 }
 
 // The Contact us page has a slot for its two forms, drawn in the page's HTML in their first state.
-// Hydrate it: the forms keep nothing the person types, in no cookie and no storage.
+// Hydrate it: the forms keep nothing the person types, in no cookie and no storage. The forms, their
+// state and the feedback client are their own chunk, fetched only when the slot is on the page, so no
+// other reading page downloads them. The stylesheet is imported above, so the page is styled at once.
 const contactSlot = document.getElementById(CONTACT_FORMS_SLOT_ID);
 if (contactSlot) {
-  hydrateRoot(
-    contactSlot,
-    <StrictMode>
-      <ContactSection />
-    </StrictMode>,
-  );
+  void import('./components/ContactSection').then(({ ContactSection }) => {
+    hydrateRoot(
+      contactSlot,
+      <StrictMode>
+        <ContactSection />
+      </StrictMode>,
+    );
+  });
 }
