@@ -15,3 +15,6 @@ export const PROVINCE_COMPARISON_SLOT_ID = 'province-comparison';
 
 /** The id of the slot in a pre-built rates page where its chart is mounted. Its `data-province` holds the province slug. */
 export const RATES_CHART_SLOT_ID = 'rates-chart';
+
+/** The id of the slot in the pre-built Contact us page where its two forms are mounted. */
+export const CONTACT_FORMS_SLOT_ID = 'contact-forms';

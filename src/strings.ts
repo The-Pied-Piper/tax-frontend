@@ -13,6 +13,8 @@ export const strings = {
     home: 'Home',
     methodology: 'How we calculate',
     compare: 'Compare provinces',
+    contact: 'Contact us',
+    privacy: 'Privacy',
     provinces: 'Provinces:',
     provinceNames: {
       'ca-on': 'Ontario',
@@ -135,6 +137,170 @@ export const strings = {
           'This table is wide. Scroll sideways to see every province.',
         scrollLabel:
           'Table of take-home pay, tax and contributions, and average tax rate by salary and province. Scroll sideways to see every province.',
+      },
+    },
+  },
+  // The Contact us page and its two forms (wording approved in the mockup, 27 Nov 2026) and the privacy page.
+  contactPage: {
+    title: 'Contact us',
+    description:
+      'Tell us about a wrong number, suggest an improvement, or ask to use or share our content. We read every message ourselves.',
+    heading: 'Contact us',
+    lede: 'Found a wrong number, want something added, or want to use our work? Tell us below. AfterTaxLens is free, has no ads, and does not track you.',
+    kindLegend: 'What is this about?',
+    kinds: {
+      bug: {
+        title: 'Something is wrong',
+        hint: 'A number, a page or a button',
+      },
+      improvement: {
+        title: 'Suggest an improvement',
+        hint: 'A feature, province or tax topic',
+      },
+      content: {
+        title: 'Use or share our content',
+        hint: 'Permission, partnership or press',
+      },
+      general: { title: 'Something else', hint: 'A question or a note' },
+    },
+    // The label, help and placeholder of every field; the same field has the same words in every kind that shows it, except the email help.
+    fields: {
+      message: {
+        bug: {
+          label: 'What went wrong?',
+          help: 'Say what you expected and what you saw instead.',
+        },
+        improvement: {
+          label: 'What would you like to see?',
+          help: 'A short description is enough.',
+        },
+        content: {
+          label: 'What would you like to do with our content?',
+          help: 'For example, quote a figure, embed a chart or write about us.',
+        },
+        general: { label: 'Your message', help: '' },
+      },
+      pageAddress: {
+        label: 'Page address',
+        help: 'Paste the link from your browser, or leave this blank.',
+        placeholder: 'https://aftertaxlens.com/…',
+      },
+      benefit: { label: 'How would it help you?', help: '' },
+      organisation: { label: 'Your name or organisation', help: '' },
+      whereItAppears: {
+        label: 'Where will it appear?',
+        help: 'A link, or a short description.',
+      },
+      email: {
+        label: 'Email',
+        help: 'Only if you would like a reply. We use it for nothing else.',
+        helpContent:
+          'So we can reply about your request. We use it for nothing else.',
+        placeholder: 'you@example.com',
+      },
+    },
+    optional: 'optional',
+    required: 'required',
+    // How the service names a field in its own refusals ("Please fill in your message."); the form words its checks the same way.
+    fieldNames: {
+      message: 'your message',
+      pageAddress: 'the page address',
+      benefit: 'the benefit',
+      organisation: 'the organisation',
+      whereItAppears: 'where it will appear',
+      email: 'your email address',
+    },
+    emailRequiredReason: 'Please give an email address so we can reply.',
+    countLeft: (left: number) =>
+      `${left.toLocaleString('en-CA')} characters left`,
+    countOver: (over: number) =>
+      `${over.toLocaleString('en-CA')} characters over the limit`,
+    privacyLine:
+      'Please do not type your salary, SIN or other tax details. We do not need them. We read every message ourselves, keep it for up to 12 months, and never share it. We do not use cookies or tracking, and there is no captcha.',
+    privacyLink: 'Read how we handle your data',
+    send: 'Send message',
+    sending: 'Sending…',
+    problemsHeading: 'Please check the form',
+    sentHeading: 'Thank you',
+    sentBody:
+      'Your message has arrived. We read every message ourselves, and we will reply only if you asked for a reply.',
+    sendAnother: 'Send another message',
+    tooMany:
+      'Too many messages have arrived in the last hour. Please try again in an hour.',
+    unreachable:
+      'We could not reach the service. Your message is still here. Please try again.',
+    refused: 'The service could not take your message. Please try again later.',
+  },
+  removeData: {
+    heading: 'Remove my data',
+    help: 'Enter the email address you used. We delete every message sent with it right away. There are no backup copies.',
+    emailLabel: 'Email',
+    emailPlaceholder: 'you@example.com',
+    emailNeeded: 'Please enter the email address you used.',
+    emailName: 'your email address',
+    note: 'Messages sent without an email cannot be linked to anyone, so we cannot find them; they are deleted after 12 months like the rest.',
+    button: 'Remove my data',
+    working: 'Removing…',
+    doneHeading: 'Done',
+    done: 'If we held any messages from this address, they are deleted.',
+    tooMany: 'Too many requests have arrived. Please try again in an hour.',
+    unreachable:
+      'We could not reach the service. Nothing has been deleted. Please try again.',
+    refused:
+      'The service could not take your request. Nothing has been deleted. Please try again later.',
+  },
+  privacyPage: {
+    title: 'Privacy and your data',
+    description:
+      'What the Contact us form collects, why, how long we keep it, and how to have it deleted. There are no cookies or tracking on this site.',
+    heading: 'Privacy',
+    lede: 'What we collect, why, and how to have it deleted. In short: we collect only what you choose to send us, and nothing else.',
+    sections: {
+      collect: {
+        heading: 'What the Contact us form collects',
+        paragraphs: [
+          'When you send a message through the Contact us form we receive what you type: your message, and a page address, name or organisation, or email address only if you choose to give them.',
+          'Please do not type your salary, SIN or other tax details. We do not need them, and the calculator does not save what you enter.',
+        ],
+      },
+      email: {
+        heading: 'Why we ask for an email address',
+        paragraphs: [
+          'An email address is optional, except when you ask to use or share our content, because then we need a way to reply.',
+          'We use it only to reply to you, and for nothing else.',
+        ],
+      },
+      keep: {
+        heading: 'How long we keep it',
+        paragraphs: [
+          'We keep a message for up to 12 months and then delete it. There are no backup copies.',
+          'You can have everything sent with your email address deleted at any time with the Remove my data button on the Contact us page.',
+          'A message sent without an email address cannot be linked to anyone, so that button cannot find it. It is deleted after 12 months like the rest.',
+        ],
+      },
+      who: {
+        heading: 'Who reads it',
+        paragraphs: [
+          'We read every message ourselves. We never share a message and never publish it.',
+          'If we write a GitHub issue from a message, we write it ourselves and leave out your email address.',
+        ],
+      },
+      tracking: {
+        heading: 'Page views, cookies and tracking',
+        paragraphs: [
+          'We count page views without knowing who you are: one count each time a page is opened, with no identifier and no record of the page you came from.',
+          'This site uses no cookies, no analytics services and no tracking. The Light and Dark switch remembers your choice in your own browser only; it is never sent to us.',
+        ],
+      },
+      responsible: {
+        heading: 'Who is responsible for privacy',
+        // `contactLink` is the words that link to the Contact us page.
+        before:
+          "Under Québec's Law 25, the person responsible for privacy on this site is the ",
+        role: 'site owner',
+        after: '. You can reach the site owner through the ',
+        contactLink: 'Contact us form',
+        end: '.',
       },
     },
   },

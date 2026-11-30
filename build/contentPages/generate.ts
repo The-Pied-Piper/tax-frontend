@@ -70,6 +70,7 @@ function blockProblem(block: ContentBlock): string | null {
     case 'provinceComparison':
     case 'ratesPart':
     case 'ratesChart':
+    case 'contactForms':
       return null;
   }
 }

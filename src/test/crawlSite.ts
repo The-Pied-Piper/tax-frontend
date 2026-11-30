@@ -5,10 +5,12 @@ import { join } from 'node:path';
 import { siteUrl as site } from './generatedSite';
 import {
   COMPARE_SLUG,
+  CONTACT_SLUG,
   contentFile,
   FOOTER_PROVINCE_SLUGS,
   FORMS_SEGMENT,
   METHODOLOGY_SLUG,
+  PRIVACY_SLUG,
 } from '../state/siteLinks';
 
 export { site };
@@ -42,12 +44,14 @@ export function navHrefs(dir: string, file: string): (string | null)[] {
 
 /**
  * The pages the footer links to. A full build writes every one of them (the
- * methodology page, the compare page and the hubs); a folder built from fewer pieces may
+ * methodology page, the compare page, the Contact us and privacy pages and the hubs); a folder built from fewer pieces may
  * lack some, and the tests of those skip these files.
  */
 export const FOOTER_TARGETS: string[] = [
   contentFile(METHODOLOGY_SLUG),
   contentFile(COMPARE_SLUG),
+  contentFile(CONTACT_SLUG),
+  contentFile(PRIVACY_SLUG),
   ...FOOTER_PROVINCE_SLUGS.map((slug) => contentFile(slug)),
 ];
 

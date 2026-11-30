@@ -2,9 +2,11 @@ import styles from './SiteFooter.module.css';
 import { strings } from '../strings';
 import {
   COMPARE_SLUG,
+  CONTACT_SLUG,
   contentPath,
   FOOTER_PROVINCE_SLUGS,
   METHODOLOGY_SLUG,
+  PRIVACY_SLUG,
 } from '../state/siteLinks';
 
 export function SiteFooter() {
@@ -16,6 +18,8 @@ export function SiteFooter() {
             {strings.siteNav.methodology}
           </a>
           <a href={contentPath(COMPARE_SLUG)}>{strings.siteNav.compare}</a>
+          <a href={contentPath(CONTACT_SLUG)}>{strings.siteNav.contact}</a>
+          <a href={contentPath(PRIVACY_SLUG)}>{strings.siteNav.privacy}</a>
         </div>
         <div className={styles.row}>
           <span className={styles.label}>{strings.siteNav.provinces}</span>

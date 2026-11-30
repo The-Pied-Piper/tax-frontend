@@ -170,3 +170,56 @@ describe('the copy of every listed page', () => {
     }
   });
 });
+
+describe('the Contact us and privacy pages', () => {
+  const find = (slug: string) => {
+    const page = contentPages.find((entry) => entry.slug === slug);
+    if (!page) throw new Error(`no ${slug} page`);
+    return page;
+  };
+
+  it('lists the Contact us page with the form slot and nothing else', () => {
+    const page = find('contact-us');
+    expect(page.heading).toBe('Contact us');
+    expect(page.trail).toEqual([]);
+    expect(page.sections.flatMap((section) => section.blocks)).toEqual([
+      { kind: 'contactForms' },
+    ]);
+  });
+
+  it('says on the privacy page what is collected, for how long and who is responsible', () => {
+    const text = everyString(find('privacy'));
+    const all = text.join(' ');
+    expect(all).toContain('up to 12 months');
+    expect(all).toContain('no backup copies');
+    expect(all).toContain('Remove my data');
+    expect(all).toContain('salary, SIN');
+    expect(all).toContain('no cookies, no analytics services and no tracking');
+    expect(all).toContain('one count each time a page is opened');
+    expect(all).toContain('leave out your email address');
+  });
+
+  it('names the "site owner" as responsible for privacy and links to the Contact us form, with no name or address', () => {
+    const section = find('privacy').sections.find(
+      (entry) => entry.heading === 'Who is responsible for privacy',
+    );
+    const first = section?.blocks[0];
+    if (first?.kind !== 'paragraph') throw new Error('no paragraph');
+    expect(
+      first.content
+        .map((part) =>
+          typeof part === 'string' ? part : `[${part.label}](${part.href})`,
+        )
+        .join(''),
+    ).toBe(
+      "Under Québec's Law 25, the person responsible for privacy on this site is the site owner. You can reach the site owner through the [Contact us form](/contact-us/).",
+    );
+    expect(everyString(find('privacy')).join(' ')).not.toMatch(/@|mailto:/);
+  });
+
+  it('does not say that we never send email, because we reply by hand when asked', () => {
+    expect(everyString(find('privacy')).join(' ')).not.toMatch(
+      /never (send|email)|do not (send|email)/i,
+    );
+  });
+});

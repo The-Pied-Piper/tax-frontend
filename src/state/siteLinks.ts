@@ -10,6 +10,12 @@ export const METHODOLOGY_SLUG = 'methodology';
 /** The page that compares every province at one salary: one shared address, with no year in it. */
 export const COMPARE_SLUG = 'compare-provinces';
 
+/** The Contact us page the footer links to. */
+export const CONTACT_SLUG = 'contact-us';
+
+/** The privacy page the footer and the Contact us page link to. */
+export const PRIVACY_SLUG = 'privacy';
+
 /** The folder, below the site root, that every form page lives in. */
 export const FORMS_SEGMENT = 'forms';
 
