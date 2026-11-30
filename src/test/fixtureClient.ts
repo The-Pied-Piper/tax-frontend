@@ -13,7 +13,7 @@ export function fixtureClient(
   answer: unknown = compute2025,
 ): ApiClient {
   return createApiClient({
-    baseUrl: 'http://test/api/v1',
+    baseUrl: 'http://test/tax/v1',
     fetch: (input, init) => {
       const url =
         typeof input === 'string'

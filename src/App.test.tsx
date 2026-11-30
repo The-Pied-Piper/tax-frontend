@@ -819,9 +819,9 @@ describe('App, Alberta page through the mock service', () => {
 
   function serveAlberta() {
     server.use(
-      http.get('*/api/v1/jurisdictions', () => HttpResponse.json(alberta)),
+      http.get('*/tax/v1/jurisdictions', () => HttpResponse.json(alberta)),
       http.post(
-        '*/api/v1/take-home-calculations\\:compute',
+        '*/tax/v1/take-home-calculations\\:compute',
         async ({ request }) => {
           const body = (await request.json()) as { year?: unknown };
           return HttpResponse.json(
@@ -954,7 +954,7 @@ describe('App default year', () => {
 describe('App, British Columbia page through the mock service', () => {
   it('shows the breakdown card with British Columbia tax and take-home for 2025', async () => {
     server.use(
-      http.get('*/api/v1/jurisdictions', () =>
+      http.get('*/tax/v1/jurisdictions', () =>
         HttpResponse.json({
           jurisdictions: [
             {
@@ -966,7 +966,7 @@ describe('App, British Columbia page through the mock service', () => {
           next_page_token: '',
         }),
       ),
-      http.post('*/api/v1/take-home-calculations\\:compute', () =>
+      http.post('*/tax/v1/take-home-calculations\\:compute', () =>
         HttpResponse.json(computeBc2025),
       ),
     );

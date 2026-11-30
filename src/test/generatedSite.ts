@@ -15,7 +15,7 @@ import type {
   EngineAnswers,
 } from '../../build/salaryPages/generate';
 
-export const apiBaseUrl = 'https://api.test/api/v1';
+export const apiBaseUrl = 'https://api.test/tax/v1';
 export const siteUrl = 'https://aftertaxlens.com';
 /** The calculator's index.html, the template of the calculator and salary pages. */
 export const template = readFileSync('index.html', 'utf8');
