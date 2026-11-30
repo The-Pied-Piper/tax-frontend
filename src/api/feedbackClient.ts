@@ -1,4 +1,5 @@
 import { feedbackBaseUrl } from './config';
+import { DEFAULT_TIMEOUT_MS, timedFetch } from './timedFetch';
 
 // Written by hand from the feedback service's published spec (its `openapi/openapi.yml`): five
 // POST endpoints. Nothing here is read back from the service except an error's words.
@@ -98,46 +99,31 @@ export function createFeedbackClient(
   options: FeedbackClientOptions = {},
 ): FeedbackClient {
   const baseUrl = (options.baseUrl ?? feedbackBaseUrl()).replace(/\/+$/, '');
-  const timeoutMs = options.timeoutMs ?? 15000;
+  const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const doFetch = options.fetch ?? ((input, init) => fetch(input, init));
 
   async function post(path: string, body: FeedbackBody): Promise<unknown> {
-    const controller = new AbortController();
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    // Raced against the request so a fetch that ignores the abort signal still cannot hang the page.
-    const expired = new Promise<never>((_resolve, reject) => {
-      timer = setTimeout(() => {
-        controller.abort();
-        reject(new FeedbackTimeoutError());
-      }, timeoutMs);
-    });
-    const exchange = async () => {
-      try {
-        // No cookie goes with the request and no Referer, and nothing is stored by the page.
-        const answer = await doFetch(`${baseUrl}${path}`, {
-          method: 'POST',
-          headers: {
-            Accept: 'application/json',
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(body),
-          credentials: 'omit',
-          referrerPolicy: 'no-referrer',
-          cache: 'no-store',
-          signal: controller.signal,
-        });
-        return { response: answer, text: await answer.text() };
-      } catch (cause) {
-        throw new FeedbackNetworkError(cause);
-      }
-    };
-    let response: Response;
-    let text: string;
-    try {
-      ({ response, text } = await Promise.race([exchange(), expired]));
-    } finally {
-      clearTimeout(timer);
-    }
+    // No cookie goes with the request and no Referer, and nothing is stored by the page.
+    const { response, text } = await timedFetch(
+      doFetch,
+      `${baseUrl}${path}`,
+      {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(body),
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        cache: 'no-store',
+      },
+      timeoutMs,
+      {
+        network: (cause) => new FeedbackNetworkError(cause),
+        timeout: () => new FeedbackTimeoutError(),
+      },
+    );
     let parsed: unknown = null;
     try {
       parsed = JSON.parse(text);

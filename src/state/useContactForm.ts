@@ -126,7 +126,7 @@ function removeFailure(error: unknown): string {
 }
 
 /**
- * The Remove my data card's state. `done` is only ever set when the service answered 200, so a person is never
+ * The Remove my data card's state. `done` is only ever set when the service answered 200 with its own `done`, so a person is never
  * told that messages are deleted when the request failed; every other outcome says nothing was deleted.
  */
 export function useRemoveData(client: FeedbackClient = defaultClient) {

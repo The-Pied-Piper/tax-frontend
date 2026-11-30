@@ -247,7 +247,7 @@ export const strings = {
     unreachable:
       'We could not confirm that your messages were deleted. Please try again; asking twice does no harm.',
     refused:
-      'The service could not take your request. Nothing has been deleted. Please try again later.',
+      'We could not confirm that your messages were deleted. Please try again later; asking twice does no harm.',
   },
   privacyPage: {
     title: 'Privacy and your data',
