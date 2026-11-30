@@ -1,6 +1,6 @@
 import { ApiError, createApiClient } from '../api/client';
 
-const client = createApiClient({ baseUrl: 'http://localhost:8000/api/v1' });
+const client = createApiClient({ baseUrl: 'http://localhost:8000/tax/v1' });
 
 const request = (year: number, salary: string) => ({
   jurisdiction_code: 'CA-ON',
@@ -40,7 +40,7 @@ describe('default mock handlers', () => {
 
   it('answer a body that is not JSON with the validation error', async () => {
     const response = await fetch(
-      'http://localhost:8000/api/v1/take-home-calculations:compute',
+      'http://localhost:8000/tax/v1/take-home-calculations:compute',
       { method: 'POST', body: 'not json' },
     );
     expect(response.status).toBe(400);
@@ -48,7 +48,7 @@ describe('default mock handlers', () => {
 
   it('answer a JSON body that is not an object with the validation error', async () => {
     const response = await fetch(
-      'http://localhost:8000/api/v1/take-home-calculations:compute',
+      'http://localhost:8000/tax/v1/take-home-calculations:compute',
       { method: 'POST', body: 'null' },
     );
     expect(response.status).toBe(400);

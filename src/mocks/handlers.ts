@@ -24,9 +24,9 @@ function badRequest() {
 }
 
 export const handlers = [
-  http.get('*/api/v1/jurisdictions', () => HttpResponse.json(jurisdictions)),
+  http.get('*/tax/v1/jurisdictions', () => HttpResponse.json(jurisdictions)),
   http.post(
-    '*/api/v1/take-home-calculations\\:compute',
+    '*/tax/v1/take-home-calculations\\:compute',
     async ({ request }) => {
       let body: { salary?: unknown; year?: unknown } | null;
       try {

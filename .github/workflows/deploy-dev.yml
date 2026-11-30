@@ -35,7 +35,7 @@ jobs:
       # The dev API, set at build time (see DEVELOPMENT.md, "API client"); the build asks it only which jurisdictions it serves. VITE_SITE_URL stays
       # unset: dev has no canonical address and no sitemap. (Search engines are kept away by
       # the X-Robots-Tag header that tax-infra's site sends for dev, not by this build.)
-      VITE_API_BASE_URL: https://api-dev.aftertaxlens.com/api/v1
+      VITE_API_BASE_URL: https://api-dev.aftertaxlens.com/tax/v1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

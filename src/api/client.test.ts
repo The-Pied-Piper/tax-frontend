@@ -12,7 +12,7 @@ import compute2026 from './fixtures/compute-on-2026-70000.json';
 import invalidSalary from './fixtures/error-invalid-salary.json';
 import jurisdictions from './fixtures/jurisdictions.json';
 
-const BASE = 'http://localhost:8000/api/v1';
+const BASE = 'http://localhost:8000/tax/v1';
 const client = createApiClient({ baseUrl: BASE });
 
 describe('listJurisdictions', () => {
@@ -215,7 +215,7 @@ describe('base URL', () => {
   it('strips trailing slashes and works with a relative base', async () => {
     const calls: string[] = [];
     const relative = createApiClient({
-      baseUrl: '/api/v1//',
+      baseUrl: '/tax/v1//',
       fetch: (input) => {
         calls.push(
           typeof input === 'string'
@@ -228,6 +228,6 @@ describe('base URL', () => {
       },
     });
     await relative.listJurisdictions();
-    expect(calls).toEqual(['/api/v1/jurisdictions']);
+    expect(calls).toEqual(['/tax/v1/jurisdictions']);
   });
 });

@@ -7,7 +7,7 @@ import { contentTemplate, template } from '../src/test/generatedSite';
 import { contentPages } from '../src/state/contentPages';
 import { salaryPages as salaryPagesPlugin } from './salaryPages';
 
-const API = 'https://api.example.com/api/v1';
+const API = 'https://api.example.com/tax/v1';
 const ENGINE_FILE = 'engine-figures.json';
 
 /** The plugin with an engine file, as a deploy build has it. */

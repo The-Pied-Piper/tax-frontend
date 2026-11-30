@@ -32,7 +32,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
-      proxy: { '/api': { target: apiTarget, changeOrigin: true } },
+      proxy: { '/tax/v1': { target: apiTarget, changeOrigin: true } },
     },
     test: {
       environment: 'jsdom',
