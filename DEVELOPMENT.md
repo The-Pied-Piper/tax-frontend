@@ -7,7 +7,7 @@ Everything needed to run, change and deploy the site.
 | Command                | What it does                                                                           |
 | ---------------------- | -------------------------------------------------------------------------------------- |
 | `npm install`          | Install dependencies (Node 22 or newer)                                                |
-| `npm run dev`          | Start the dev server, proxying `/api` to a local tax-service                           |
+| `npm run dev`          | Start the dev server, proxying `/tax/v1` to a local tax-service                        |
 | `npm run dev:mock`     | Start the dev server with saved responses, no tax-service needed                       |
 | `npm test`             | Run the tests once                                                                     |
 | `npm run check`        | Lint, format check, type check and tests                                               |
@@ -28,7 +28,7 @@ The API location is `VITE_API_BASE_URL` at build time: the full prefix in front 
 
 Two ways to run the page, both with `npm run` from this folder.
 
-**Real figures** (`npm run dev`): start tax-service in its own checkout with `./dev.sh` (it listens on `http://localhost:8000`). The dev server forwards every `/api` request to it, so there is no CORS setup and the answers are the engine's own. If tax-service runs somewhere else, set `DEV_API_TARGET`, for example `DEV_API_TARGET=http://localhost:9000 npm run dev`.
+**Real figures** (`npm run dev`): start tax-service in its own checkout with `./dev.sh` (it listens on `http://localhost:8000`). The dev server forwards every `/tax/v1` request to it, so there is no CORS setup and the answers are the engine's own. If tax-service runs somewhere else, set `DEV_API_TARGET`, for example `DEV_API_TARGET=http://localhost:9000 npm run dev`.
 
 **No backend** (`npm run dev:mock`): Mock Service Worker answers in the browser from `src/api/fixtures/`, the saved engine output for $70,000 in Ontario (2025 gives take-home 53,468.68; 2026 is provisional). Any valid salary gets those same figures (the jurisdiction and language are ignored; year 2026 gets the 2026 answer, every other year the 2025 one); a salary the API would reject gets the saved validation error, whose text is fixed. The mock layer is not part of the built JavaScript.
 

@@ -6,7 +6,7 @@ import { keepCssModules } from './build/keepCssModules.ts';
 import { seo } from './build/seo.ts';
 import { formPageIdDefine } from './build/formPageIds.ts';
 
-// Local development: the dev server forwards /api to a tax-service started
+// Local development: the dev server forwards /tax/v1 to a tax-service started
 // with ./dev.sh (http://localhost:8000). Override with DEV_API_TARGET.
 const apiTarget = process.env.DEV_API_TARGET ?? 'http://localhost:8000';
 
