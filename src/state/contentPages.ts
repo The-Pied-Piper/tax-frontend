@@ -185,6 +185,7 @@ export const contentPages: ContentPageSpec[] = [
     heading: strings.privacyPage.heading,
     lede: strings.privacyPage.lede,
     trail: [],
+    storesWhatYouEnter: true,
     sections: [
       ...(['collect', 'email', 'keep', 'who', 'tracking'] as const).map(
         (key) => ({

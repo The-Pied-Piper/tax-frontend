@@ -10,6 +10,7 @@ import {
   ENGINE_REPO_URL,
   isContentSlug,
   METHODOLOGY_SLUG,
+  PRIVACY_SLUG,
 } from './siteLinks';
 
 // Adding a page is one entry in the list; these checks keep every entry sound.
@@ -55,12 +56,12 @@ describe('contentPages', () => {
 });
 
 describe('the pages that store what you enter', () => {
-  it('is the Contact us page and no other', () => {
+  it('are the Contact us page and the privacy page', () => {
     expect(
       contentPages
         .filter((page) => page.storesWhatYouEnter)
         .map((page) => page.slug),
-    ).toEqual([CONTACT_SLUG]);
+    ).toEqual([CONTACT_SLUG, PRIVACY_SLUG]);
   });
 });
 
