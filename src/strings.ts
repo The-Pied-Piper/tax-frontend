@@ -7,6 +7,9 @@ export const strings = {
     'Estimate your yearly take-home from a salary before tax. We work out the pension, Employment Insurance (EI) and income tax for a single person and show every step.',
   footer:
     'This is an estimate, not tax advice. Your actual take-home depends on your own situation and what your employer withholds. Nothing you enter is saved.',
+  // The Contact us page stores the message you send, so its footer leaves out the last sentence.
+  footerStoresMessage:
+    'This is an estimate, not tax advice. Your actual take-home depends on your own situation and what your employer withholds.',
   siteNav: {
     label: 'Site',
     breadcrumb: 'Breadcrumb',
@@ -254,7 +257,7 @@ export const strings = {
     description:
       'What the Contact us form collects, why, how long we keep it, and how to have it deleted. There are no cookies or tracking on this site.',
     heading: 'Privacy',
-    lede: 'What we collect, why, and how to have it deleted. In short: we collect only what you choose to send us, and nothing else.',
+    lede: 'What we collect, why, and how to have it deleted. In short: we collect only what you choose to send us, plus the server logs described below.',
     sections: {
       collect: {
         heading: 'What the Contact us form collects',
@@ -289,6 +292,7 @@ export const strings = {
         heading: 'Page views, cookies and tracking',
         paragraphs: [
           'We count page views without knowing who you are: one count each time a page is opened, with no identifier and no record of the page you came from.',
+          'Like most websites, our hosting keeps server logs that include your IP address and browser type. We use them only to keep the site running and to spot abuse, and they are deleted after 30 days.',
           'This site uses no cookies, no analytics services and no tracking. The Light and Dark switch remembers your choice in your own browser only; it is never sent to us.',
         ],
       },

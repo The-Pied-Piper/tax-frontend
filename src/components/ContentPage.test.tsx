@@ -51,6 +51,21 @@ describe.each(['light', 'dark'] as const)(
       }
     });
 
+    it('leaves "Nothing you enter is saved" out of the Contact us footer only', () => {
+      const { unmount } = render(
+        <ContentPage {...sampleSpec} storesWhatYouEnter />,
+      );
+      expect(screen.getByRole('contentinfo')).toHaveTextContent(
+        strings.footerStoresMessage,
+      );
+      expect(screen.getByRole('contentinfo')).not.toHaveTextContent(
+        strings.footer,
+      );
+      unmount();
+      render(<ContentPage {...sampleSpec} />);
+      expect(screen.getByRole('contentinfo')).toHaveTextContent(strings.footer);
+    });
+
     it('has the footer with the site links and the disclaimer', () => {
       render(<ContentPage {...sampleSpec} />);
       const footer = screen.getByRole('contentinfo');

@@ -17,7 +17,7 @@ For example, $70,000 in Ontario for 2025 comes to $53,468.68 after the Canada Pe
 - Follows the published forms. Each figure is a line from a tax form, so you can check any number against the form it came from.
 - It shows the working. Open "Show how this was worked out" for the breakdown, or the advanced view for every line.
 - It is an estimate, not tax advice. Your own situation and what your employer withholds may differ.
-- Nothing you enter is saved.
+- Nothing you enter into the calculator is saved.
 
 The figures come from the open source [tax-engine](https://github.com/The-Pied-Piper/tax-engine), served by [tax-service](https://github.com/The-Pied-Piper/tax-service). This repository is the website.
 

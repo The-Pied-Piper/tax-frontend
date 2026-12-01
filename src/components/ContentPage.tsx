@@ -304,6 +304,7 @@ export function ContentPage({
   trail,
   sections,
   form,
+  storesWhatYouEnter,
   hubCharts,
 }: ContentPageSpec & { hubCharts?: HubChartsData }) {
   return (
@@ -350,7 +351,7 @@ export function ContentPage({
           </section>
         ))}
       </main>
-      <SiteFooter />
+      <SiteFooter storesMessage={storesWhatYouEnter === true} />
     </>
   );
 }

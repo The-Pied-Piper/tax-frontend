@@ -9,7 +9,11 @@ import {
   PRIVACY_SLUG,
 } from '../state/siteLinks';
 
-export function SiteFooter() {
+export function SiteFooter({
+  storesMessage = false,
+}: {
+  storesMessage?: boolean;
+}) {
   return (
     <footer className="page-footer">
       <nav aria-label={strings.siteNav.label} className={styles.nav}>
@@ -30,7 +34,9 @@ export function SiteFooter() {
           ))}
         </div>
       </nav>
-      <p className={styles.disclaimer}>{strings.footer}</p>
+      <p className={styles.disclaimer}>
+        {storesMessage ? strings.footerStoresMessage : strings.footer}
+      </p>
     </footer>
   );
 }
