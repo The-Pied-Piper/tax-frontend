@@ -9,7 +9,8 @@
   font-size: 13px;
 }
 
-.group {
+.group,
+.provinces {
   min-width: 0;
 }
 
@@ -28,10 +29,7 @@
   list-style: none;
 }
 
-.provinces {
-  min-width: 0;
-}
-
+/* The provinces list runs in two columns. */
 .provinces .list {
   grid-template-columns: 1fr 1fr;
   gap: 4px 16px;
@@ -58,7 +56,7 @@
 }
 
 /* On a phone, About and Help sit side by side and the provinces get the full width below them. */
-@media (max-width: 520px) {
+@media (max-width: 560px) {
   .nav {
     grid-template-columns: 1fr 1fr;
   }

@@ -9,6 +9,11 @@ import {
   PRIVACY_SLUG,
 } from '../state/siteLinks';
 
+// The footer is on a page once, so its heading ids are fixed: the same markup is pre-built into the static pages.
+const ABOUT_ID = 'footer-about';
+const PROVINCES_ID = 'footer-provinces';
+const HELP_ID = 'footer-help';
+
 export function SiteFooter({
   storesMessage = false,
 }: {
@@ -18,8 +23,10 @@ export function SiteFooter({
     <footer className="page-footer">
       <nav aria-label={strings.siteNav.label} className={styles.nav}>
         <div className={styles.group}>
-          <h2 className={styles.heading}>{strings.siteNav.about}</h2>
-          <ul className={styles.list}>
+          <p id={ABOUT_ID} className={styles.heading}>
+            {strings.siteNav.about}
+          </p>
+          <ul className={styles.list} aria-labelledby={ABOUT_ID}>
             <li>
               <a href={contentPath(METHODOLOGY_SLUG)}>
                 {strings.siteNav.methodology}
@@ -34,8 +41,10 @@ export function SiteFooter({
           </ul>
         </div>
         <div className={styles.provinces}>
-          <h2 className={styles.heading}>{strings.siteNav.provinces}</h2>
-          <ul className={styles.list}>
+          <p id={PROVINCES_ID} className={styles.heading}>
+            {strings.siteNav.provinces}
+          </p>
+          <ul className={styles.list} aria-labelledby={PROVINCES_ID}>
             {FOOTER_PROVINCE_SLUGS.map((slug) => (
               <li key={slug}>
                 <a href={contentPath(slug)}>
@@ -46,8 +55,10 @@ export function SiteFooter({
           </ul>
         </div>
         <div className={styles.group}>
-          <h2 className={styles.heading}>{strings.siteNav.help}</h2>
-          <ul className={styles.list}>
+          <p id={HELP_ID} className={styles.heading}>
+            {strings.siteNav.help}
+          </p>
+          <ul className={styles.list} aria-labelledby={HELP_ID}>
             <li>
               <a href={contentPath(CONTACT_SLUG)}>{strings.siteNav.contact}</a>
             </li>

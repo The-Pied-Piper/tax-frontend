@@ -98,6 +98,25 @@ describe.each(['light', 'dark'] as const)(
       expect(footer).not.toHaveTextContent('Nothing you enter is saved');
     });
 
+    it('names the three link lists About, Provinces and Help', () => {
+      render(<SiteFooter />);
+      const lists = within(screen.getByRole('contentinfo')).getAllByRole(
+        'list',
+      );
+      expect(
+        lists.map((list) => [
+          list.getAttribute('aria-labelledby') &&
+            document.getElementById(list.getAttribute('aria-labelledby') ?? '')
+              ?.textContent,
+          within(list).getAllByRole('link').length,
+        ]),
+      ).toEqual([
+        ['About', 3],
+        ['Provinces', 10],
+        ['Help', 1],
+      ]);
+    });
+
     it('puts the disclaimer word for word below the links', () => {
       render(<SiteFooter />);
       const footer = screen.getByRole('contentinfo');
@@ -118,6 +137,8 @@ describe('siteNav strings', () => {
     expect(strings.siteNav.label.length).toBeGreaterThan(0);
     expect(strings.siteNav.breadcrumb.length).toBeGreaterThan(0);
     expect(strings.siteNav.methodology).toBe('How we calculate');
+    expect(strings.siteNav.about).toBe('About');
     expect(strings.siteNav.provinces).toBe('Provinces');
+    expect(strings.siteNav.help).toBe('Help');
   });
 });
