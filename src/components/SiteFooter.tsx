@@ -9,6 +9,11 @@ import {
   PRIVACY_SLUG,
 } from '../state/siteLinks';
 
+// The footer is on a page once, so its heading ids are fixed: the same markup is pre-built into the static pages.
+const ABOUT_ID = 'footer-about';
+const PROVINCES_ID = 'footer-provinces';
+const HELP_ID = 'footer-help';
+
 export function SiteFooter({
   storesMessage = false,
 }: {
@@ -17,21 +22,47 @@ export function SiteFooter({
   return (
     <footer className="page-footer">
       <nav aria-label={strings.siteNav.label} className={styles.nav}>
-        <div className={styles.row}>
-          <a href={contentPath(METHODOLOGY_SLUG)}>
-            {strings.siteNav.methodology}
-          </a>
-          <a href={contentPath(COMPARE_SLUG)}>{strings.siteNav.compare}</a>
-          <a href={contentPath(CONTACT_SLUG)}>{strings.siteNav.contact}</a>
-          <a href={contentPath(PRIVACY_SLUG)}>{strings.siteNav.privacy}</a>
+        <div className={styles.group}>
+          <p id={ABOUT_ID} className={styles.heading}>
+            {strings.siteNav.about}
+          </p>
+          <ul className={styles.list} aria-labelledby={ABOUT_ID}>
+            <li>
+              <a href={contentPath(METHODOLOGY_SLUG)}>
+                {strings.siteNav.methodology}
+              </a>
+            </li>
+            <li>
+              <a href={contentPath(COMPARE_SLUG)}>{strings.siteNav.compare}</a>
+            </li>
+            <li>
+              <a href={contentPath(PRIVACY_SLUG)}>{strings.siteNav.privacy}</a>
+            </li>
+          </ul>
         </div>
-        <div className={styles.row}>
-          <span className={styles.label}>{strings.siteNav.provinces}</span>
-          {FOOTER_PROVINCE_SLUGS.map((slug) => (
-            <a key={slug} href={contentPath(slug)}>
-              {strings.siteNav.provinceNames[slug]}
-            </a>
-          ))}
+        <div className={styles.provinces}>
+          <p id={PROVINCES_ID} className={styles.heading}>
+            {strings.siteNav.provinces}
+          </p>
+          <ul className={styles.list} aria-labelledby={PROVINCES_ID}>
+            {FOOTER_PROVINCE_SLUGS.map((slug) => (
+              <li key={slug}>
+                <a href={contentPath(slug)}>
+                  {strings.siteNav.provinceNames[slug]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className={styles.group}>
+          <p id={HELP_ID} className={styles.heading}>
+            {strings.siteNav.help}
+          </p>
+          <ul className={styles.list} aria-labelledby={HELP_ID}>
+            <li>
+              <a href={contentPath(CONTACT_SLUG)}>{strings.siteNav.contact}</a>
+            </li>
+          </ul>
         </div>
       </nav>
       <p className={styles.disclaimer}>

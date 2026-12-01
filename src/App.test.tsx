@@ -1024,7 +1024,6 @@ describe.each(['light', 'dark'] as const)(
       ).toEqual([
         ['How we calculate', '/methodology/'],
         ['Compare provinces', '/compare-provinces/'],
-        ['Contact us', '/contact-us/'],
         ['Privacy', '/privacy/'],
         ['Ontario', '/ca-on/'],
         ['Alberta', '/ca-ab/'],
@@ -1036,8 +1035,9 @@ describe.each(['light', 'dark'] as const)(
         ['Nova Scotia', '/ca-ns/'],
         ['Prince Edward Island', '/ca-pe/'],
         ['Québec', '/ca-qc/'],
+        ['Contact us', '/contact-us/'],
       ]);
-      expect(nav).toHaveTextContent('Provinces:');
+      expect(nav).toHaveTextContent('Provinces');
       expect(footer).toHaveTextContent(strings.footer);
     });
 
@@ -1061,7 +1061,6 @@ describe.each(['light', 'dark'] as const)(
       expect(hrefs).toEqual([
         '/methodology/',
         '/compare-provinces/',
-        '/contact-us/',
         '/privacy/',
         '/ca-on/',
         '/ca-ab/',
@@ -1073,6 +1072,7 @@ describe.each(['light', 'dark'] as const)(
         '/ca-ns/',
         '/ca-pe/',
         '/ca-qc/',
+        '/contact-us/',
       ]);
       expect(page.querySelector('footer')?.textContent).toContain(
         strings.footer,
