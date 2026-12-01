@@ -17,21 +17,41 @@ export function SiteFooter({
   return (
     <footer className="page-footer">
       <nav aria-label={strings.siteNav.label} className={styles.nav}>
-        <div className={styles.row}>
-          <a href={contentPath(METHODOLOGY_SLUG)}>
-            {strings.siteNav.methodology}
-          </a>
-          <a href={contentPath(COMPARE_SLUG)}>{strings.siteNav.compare}</a>
-          <a href={contentPath(CONTACT_SLUG)}>{strings.siteNav.contact}</a>
-          <a href={contentPath(PRIVACY_SLUG)}>{strings.siteNav.privacy}</a>
+        <div className={styles.group}>
+          <h2 className={styles.heading}>{strings.siteNav.about}</h2>
+          <ul className={styles.list}>
+            <li>
+              <a href={contentPath(METHODOLOGY_SLUG)}>
+                {strings.siteNav.methodology}
+              </a>
+            </li>
+            <li>
+              <a href={contentPath(COMPARE_SLUG)}>{strings.siteNav.compare}</a>
+            </li>
+            <li>
+              <a href={contentPath(PRIVACY_SLUG)}>{strings.siteNav.privacy}</a>
+            </li>
+          </ul>
         </div>
-        <div className={styles.row}>
-          <span className={styles.label}>{strings.siteNav.provinces}</span>
-          {FOOTER_PROVINCE_SLUGS.map((slug) => (
-            <a key={slug} href={contentPath(slug)}>
-              {strings.siteNav.provinceNames[slug]}
-            </a>
-          ))}
+        <div className={styles.provinces}>
+          <h2 className={styles.heading}>{strings.siteNav.provinces}</h2>
+          <ul className={styles.list}>
+            {FOOTER_PROVINCE_SLUGS.map((slug) => (
+              <li key={slug}>
+                <a href={contentPath(slug)}>
+                  {strings.siteNav.provinceNames[slug]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className={styles.group}>
+          <h2 className={styles.heading}>{strings.siteNav.help}</h2>
+          <ul className={styles.list}>
+            <li>
+              <a href={contentPath(CONTACT_SLUG)}>{strings.siteNav.contact}</a>
+            </li>
+          </ul>
         </div>
       </nav>
       <p className={styles.disclaimer}>

@@ -42,7 +42,6 @@ describe('rewriteHome (dist/index.html)', () => {
     expect(hrefs(page)).toEqual([
       '/methodology/',
       '/compare-provinces/',
-      '/contact-us/',
       '/privacy/',
       '/ca-on/',
       '/ca-ab/',
@@ -54,6 +53,7 @@ describe('rewriteHome (dist/index.html)', () => {
       '/ca-ns/',
       '/ca-pe/',
       '/ca-qc/',
+      '/contact-us/',
     ]);
   });
 

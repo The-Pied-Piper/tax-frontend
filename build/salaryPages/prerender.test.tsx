@@ -344,7 +344,6 @@ describe('renderSiteFooter (the static footer of the home page)', () => {
     ).toEqual([
       '/methodology/',
       '/compare-provinces/',
-      '/contact-us/',
       '/privacy/',
       '/ca-on/',
       '/ca-ab/',
@@ -356,6 +355,7 @@ describe('renderSiteFooter (the static footer of the home page)', () => {
       '/ca-ns/',
       '/ca-pe/',
       '/ca-qc/',
+      '/contact-us/',
     ]);
     expect(document.body).toHaveTextContent(strings.footer);
   });

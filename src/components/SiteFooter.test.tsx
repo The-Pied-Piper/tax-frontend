@@ -46,19 +46,18 @@ describe.each(['light', 'dark'] as const)(
       expect(link.tagName).toBe('A');
     });
 
-    it('shows "Provinces:" and then the ten province links', () => {
+    it('groups the links under About, Provinces and Help', () => {
       render(<SiteFooter />);
       const nav = screen.getByRole('navigation', {
         name: strings.siteNav.label,
       });
-      expect(nav).toHaveTextContent('Provinces:');
+      expect(nav).toHaveTextContent('Provinces');
       const hrefs = within(nav)
         .getAllByRole('link')
         .map((a) => [a.textContent, a.getAttribute('href')]);
       expect(hrefs).toEqual([
         ['How we calculate', '/methodology/'],
         ['Compare provinces', '/compare-provinces/'],
-        ['Contact us', '/contact-us/'],
         ['Privacy', '/privacy/'],
         ['Ontario', '/ca-on/'],
         ['Alberta', '/ca-ab/'],
@@ -70,6 +69,7 @@ describe.each(['light', 'dark'] as const)(
         ['Nova Scotia', '/ca-ns/'],
         ['Prince Edward Island', '/ca-pe/'],
         ['Québec', '/ca-qc/'],
+        ['Contact us', '/contact-us/'],
       ]);
       expect(
         FOOTER_PROVINCE_SLUGS.map(
@@ -118,6 +118,6 @@ describe('siteNav strings', () => {
     expect(strings.siteNav.label.length).toBeGreaterThan(0);
     expect(strings.siteNav.breadcrumb.length).toBeGreaterThan(0);
     expect(strings.siteNav.methodology).toBe('How we calculate');
-    expect(strings.siteNav.provinces).toBe('Provinces:');
+    expect(strings.siteNav.provinces).toBe('Provinces');
   });
 });

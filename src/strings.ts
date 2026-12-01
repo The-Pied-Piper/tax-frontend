@@ -18,7 +18,9 @@ export const strings = {
     compare: 'Compare provinces',
     contact: 'Contact us',
     privacy: 'Privacy',
-    provinces: 'Provinces:',
+    about: 'About',
+    provinces: 'Provinces',
+    help: 'Help',
     provinceNames: {
       'ca-on': 'Ontario',
       'ca-ab': 'Alberta',
