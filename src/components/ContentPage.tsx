@@ -17,6 +17,7 @@ import { chartNotes } from '../state/hubNotes';
 import { creditsLinked, ratesPageView } from '../state/ratesPage';
 import { RatesChart } from './RatesChart';
 import { strings } from '../strings';
+import { CONTACT_SLUG } from '../state/siteLinks';
 import { THEME_TOGGLE_SLOT_ID } from '../state/themeSlot';
 import { ProvinceComparison } from './ProvinceComparison';
 import { FoldingList } from './FoldingList';
@@ -304,6 +305,7 @@ export function ContentPage({
   trail,
   sections,
   form,
+  slug,
   hubCharts,
 }: ContentPageSpec & { hubCharts?: HubChartsData }) {
   return (
@@ -350,7 +352,7 @@ export function ContentPage({
           </section>
         ))}
       </main>
-      <SiteFooter />
+      <SiteFooter storesMessage={slug === CONTACT_SLUG} />
     </>
   );
 }
