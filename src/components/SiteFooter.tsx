@@ -35,7 +35,7 @@ export function SiteFooter({
         </div>
       </nav>
       <p className={styles.disclaimer}>
-        {storesMessage ? strings.footerContact : strings.footer}
+        {storesMessage ? strings.footerStoresMessage : strings.footer}
       </p>
     </footer>
   );

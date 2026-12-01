@@ -89,6 +89,15 @@ describe.each(['light', 'dark'] as const)(
       ]);
     });
 
+    it('leaves the last sentence out when the page stores a message', () => {
+      render(<SiteFooter storesMessage />);
+      const footer = screen.getByRole('contentinfo');
+      expect(
+        within(footer).getByText(strings.footerStoresMessage),
+      ).toBeInTheDocument();
+      expect(footer).not.toHaveTextContent('Nothing you enter is saved');
+    });
+
     it('puts the disclaimer word for word below the links', () => {
       render(<SiteFooter />);
       const footer = screen.getByRole('contentinfo');

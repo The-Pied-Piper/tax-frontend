@@ -84,6 +84,8 @@ export type ContentPageSpec = {
   sections: ContentSection[];
   /** Set on a form's page: its parts, drawn after the lede in place of `sections`. */
   form?: FormBody;
+  /** True on a page that stores what the visitor enters (the Contact us form), so its footer leaves out "Nothing you enter is saved". */
+  storesWhatYouEnter?: true;
 };
 
 export const contentPages: ContentPageSpec[] = [
@@ -155,7 +157,7 @@ export const contentPages: ContentPageSpec[] = [
         heading: 'Look for yourself',
         blocks: [
           paragraph(
-            'Because the engine is open source, anyone can read how each line is worked out and run it themselves. Nothing you enter on this site is saved. ',
+            'Because the engine is open source, anyone can read how each line is worked out and run it themselves. Nothing you enter into the calculator is saved. ',
             {
               label: "Read the engine's code on GitHub",
               href: ENGINE_REPO_URL,
@@ -173,6 +175,7 @@ export const contentPages: ContentPageSpec[] = [
     heading: strings.contactPage.heading,
     lede: strings.contactPage.lede,
     trail: [],
+    storesWhatYouEnter: true,
     sections: [{ blocks: [{ kind: 'contactForms' }] }],
   },
   {

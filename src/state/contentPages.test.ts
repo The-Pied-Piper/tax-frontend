@@ -5,7 +5,12 @@ import {
 import { copyRules, everyString } from '../test/copyRules';
 import { longestSentence } from '../test/formText';
 import { contentPages, paragraph } from './contentPages';
-import { ENGINE_REPO_URL, isContentSlug, METHODOLOGY_SLUG } from './siteLinks';
+import {
+  CONTACT_SLUG,
+  ENGINE_REPO_URL,
+  isContentSlug,
+  METHODOLOGY_SLUG,
+} from './siteLinks';
 
 // Adding a page is one entry in the list; these checks keep every entry sound.
 describe('contentPages', () => {
@@ -46,6 +51,16 @@ describe('contentPages', () => {
         expect(section.blocks.length).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+describe('the pages that store what you enter', () => {
+  it('is the Contact us page and no other', () => {
+    expect(
+      contentPages
+        .filter((page) => page.storesWhatYouEnter)
+        .map((page) => page.slug),
+    ).toEqual([CONTACT_SLUG]);
   });
 });
 
@@ -112,7 +127,7 @@ describe('the methodology page', () => {
       [
         'Look for yourself',
         [
-          `Because the engine is open source, anyone can read how each line is worked out and run it themselves. Nothing you enter on this site is saved. Read the engine's code on GitHub${ENGINE_REPO_URL}.`,
+          `Because the engine is open source, anyone can read how each line is worked out and run it themselves. Nothing you enter into the calculator is saved. Read the engine's code on GitHub${ENGINE_REPO_URL}.`,
         ],
       ],
     ]);

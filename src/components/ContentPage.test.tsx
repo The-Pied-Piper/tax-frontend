@@ -2,7 +2,6 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { ContentPage } from './ContentPage';
 import { strings } from '../strings';
-import { CONTACT_SLUG } from '../state/siteLinks';
 import { THEME_STORAGE_KEY } from '../theme/theme';
 import { blocksSpec, plainSpec, sampleSpec } from '../test/contentPageData';
 import { sampleHubCharts } from '../test/comparisonData';
@@ -54,19 +53,17 @@ describe.each(['light', 'dark'] as const)(
 
     it('leaves "Nothing you enter is saved" out of the Contact us footer only', () => {
       const { unmount } = render(
-        <ContentPage {...sampleSpec} slug={CONTACT_SLUG} />,
+        <ContentPage {...sampleSpec} storesWhatYouEnter />,
       );
       expect(screen.getByRole('contentinfo')).toHaveTextContent(
-        strings.footerContact,
+        strings.footerStoresMessage,
       );
       expect(screen.getByRole('contentinfo')).not.toHaveTextContent(
-        'Nothing you enter is saved',
+        strings.footer,
       );
       unmount();
       render(<ContentPage {...sampleSpec} />);
-      expect(screen.getByRole('contentinfo')).toHaveTextContent(
-        'Nothing you enter is saved',
-      );
+      expect(screen.getByRole('contentinfo')).toHaveTextContent(strings.footer);
     });
 
     it('has the footer with the site links and the disclaimer', () => {

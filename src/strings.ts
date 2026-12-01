@@ -8,7 +8,7 @@ export const strings = {
   footer:
     'This is an estimate, not tax advice. Your actual take-home depends on your own situation and what your employer withholds. Nothing you enter is saved.',
   // The Contact us page stores the message you send, so its footer leaves out the last sentence.
-  footerContact:
+  footerStoresMessage:
     'This is an estimate, not tax advice. Your actual take-home depends on your own situation and what your employer withholds.',
   siteNav: {
     label: 'Site',
@@ -257,7 +257,7 @@ export const strings = {
     description:
       'What the Contact us form collects, why, how long we keep it, and how to have it deleted. There are no cookies or tracking on this site.',
     heading: 'Privacy',
-    lede: 'What we collect, why, and how to have it deleted. In short: we collect only what you choose to send us, and nothing else.',
+    lede: 'What we collect, why, and how to have it deleted. In short: we collect only what you choose to send us, plus the server logs described below.',
     sections: {
       collect: {
         heading: 'What the Contact us form collects',
