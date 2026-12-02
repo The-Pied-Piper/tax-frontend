@@ -10,6 +10,9 @@ import { ontario } from './hubNoteText/ca-on';
 import { princeEdwardIsland } from './hubNoteText/ca-pe';
 import { quebec } from './hubNoteText/ca-qc';
 import { saskatchewan } from './hubNoteText/ca-sk';
+import { yukon } from './hubNoteText/ca-yt';
+import { northwestTerritories } from './hubNoteText/ca-nt';
+import { nunavut } from './hubNoteText/ca-nu';
 
 /** The text under each hub chart, by province slug. A province with none shows no notes. */
 export const hubNoteText: Partial<Record<FooterProvinceSlug, ProvinceNotes>> = {
@@ -23,4 +26,7 @@ export const hubNoteText: Partial<Record<FooterProvinceSlug, ProvinceNotes>> = {
   'ca-ns': novaScotia,
   'ca-pe': princeEdwardIsland,
   'ca-qc': quebec,
+  'ca-yt': yukon,
+  'ca-nt': northwestTerritories,
+  'ca-nu': nunavut,
 };

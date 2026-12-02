@@ -22,6 +22,9 @@ export const LINK_ORDER: readonly FooterProvinceSlug[] = [
   'ca-nb',
   'ca-ns',
   'ca-pe',
+  'ca-yt',
+  'ca-nt',
+  'ca-nu',
 ];
 
 /** A paragraph linking the rates page of every other province that has one in this build. */

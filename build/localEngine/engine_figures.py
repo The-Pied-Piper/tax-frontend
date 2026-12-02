@@ -665,6 +665,30 @@ def _saskatchewan_rates_page_facts(year: int) -> dict[str, str]:
     return {**facts, **saskatchewan}
 
 
+def _territory_rates_page_facts(year: int, package: str, prefix: str, bpa_family: str) -> dict[str, str]:
+    """A territory's figures: the common ones and its own: its brackets, basic amount and the rate of its credits. None of
+    the three has a tax reduction, so the figures are the same kind as Saskatchewan's."""
+    facts = _common_rates_page_facts(year)
+    territory = _bracket_facts(year, prefix, _params(year, package, "brackets")["brackets"])
+    territory[f"{prefix}_bpa"] = _params(year, package, bpa_family)["amount"]
+    territory[f"{prefix}_credit_rate"] = _params(year, package, "credit_rate")["rate"]
+    territory["shift_fed_bracket_2"] = _shift(facts, "fed_bracket_2")
+    territory[f"shift_{prefix}_bracket_2"] = _shift(territory, f"{prefix}_bracket_2")
+    return {**facts, **territory}
+
+
+def _yukon_rates_page_facts(year: int) -> dict[str, str]:
+    return _territory_rates_page_facts(year, "ca_yt", "yt", "basic_personal_amount_maximum")
+
+
+def _northwest_territories_rates_page_facts(year: int) -> dict[str, str]:
+    return _territory_rates_page_facts(year, "ca_nt", "nt", "basic_personal_amount")
+
+
+def _nunavut_rates_page_facts(year: int) -> dict[str, str]:
+    return _territory_rates_page_facts(year, "ca_nu", "nu", "basic_personal_amount")
+
+
 def _nearest_salary_of_taxable(year: int, taxable: Decimal) -> Decimal:
     """The whole salary nearest the one where taxable income reaches `taxable` (half up), for the wording "from about".
     The engine's own edge lies between the whole salary below and the one above, so this is one of the two."""
@@ -723,6 +747,9 @@ RATES_PAGE_FACTS = {
     "CA-NB": _new_brunswick_rates_page_facts,
     "CA-NS": _nova_scotia_rates_page_facts,
     "CA-PE": _prince_edward_island_rates_page_facts,
+    "CA-YT": _yukon_rates_page_facts,
+    "CA-NT": _northwest_territories_rates_page_facts,
+    "CA-NU": _nunavut_rates_page_facts,
     # Québec has its own pension plan, so it does not start from the common (Canada Pension Plan) figures.
     "CA-QC": _quebec_rates_page_facts,
 }

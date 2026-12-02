@@ -50,6 +50,9 @@ export const FOOTER_PROVINCE_SLUGS = [
   'ca-ns',
   'ca-pe',
   'ca-qc',
+  'ca-yt',
+  'ca-nt',
+  'ca-nu',
 ] as const;
 
 /** The province pages the footer links to, by slug. */
