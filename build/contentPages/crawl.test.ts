@@ -52,6 +52,9 @@ describe('crawl of a built one-entry content page folder', () => {
       'ca-ns/index.html',
       'ca-pe/index.html',
       'ca-qc/index.html',
+      'ca-yt/index.html',
+      'ca-nt/index.html',
+      'ca-nu/index.html',
     ]);
   });
 
