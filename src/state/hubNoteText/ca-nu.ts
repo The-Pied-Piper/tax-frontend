@@ -8,46 +8,75 @@ import {
   type SharedFigures,
 } from './shared';
 
-const shared: SharedFigures = { flatFrom: '255000' };
+const shared: SharedFigures = { flatFrom: '265000' };
 
-/**
- * The New Brunswick marginal-rate notes (copy thread, CRA-reviewed): the take-home and average-rate notes are the shared
- * ones. Rates are read to one decimal (`h:`), because the wording names the engine's own figure, 32.2% and 29.2%, not
- * the half point. The province has four brackets, all inside the chart, so there is no sentence about higher rates.
- */
 const pool: Record<string, string> = {
   ...POOL,
+  // Nunavut income tax starts much later than the federal 14% alone would suggest: the northern residents deduction.
+  fedStart: 'e:24000',
+  fedFirst: 'r:marginal@25000',
+  deductionShare: 'l:20%',
+  nuStart: 'e:26000',
+  nuStartRate: 'r:marginal@27000',
+  nuLowRate: 'p:nu_bracket_1_rate',
+  deductionEnd: 'e:40000',
+  afterDeduction: 'r:marginal@41000',
+  nuSecond: 'r:marginal@65000',
+  nuSecondAt: 'e:64000',
+  fedSecond: 'r:marginal@68000',
+  fedSecondAt: 'e:67000',
+  nuThird: 'r:marginal@121000',
+  nuThirdAt: 'e:120000',
+  fedThird: 'r:marginal@127000',
+  fedThirdAt: 'e:126000',
+  taperStart: 'e:182000',
+  taperRate: 'r:marginal@183000',
+  fourth: 'r:marginal@191000',
+  fourthAt: 'e:190000',
+  taperEnd: 'e:255000',
+  taperEndRate: 'r:marginal@260000',
+  fedTop: 'r:marginal@270000',
+  fedTopAt: 'e:265000',
   flatFrom: `e:${shared.flatFrom}`,
-  fedOnly: 'h:marginal@22000',
-  fedOnlyEnd: 'e:23000',
-  n1: 'e:23000',
-  n2: 'o:50000',
-  inside: 'h:marginal@30000',
-  reductionRate: 'p:reduction_rate',
-  reductionStart: 'f:reduction_start',
-  gone: 'o:50000',
-  after: 'h:marginal@51000',
-  second: 'h:marginal@53000',
-  secondAt: 'e:52000',
-  fedRate: 'h:marginal@60000',
-  topRate: 'h:marginal@300000',
 };
 
 export const nunavut: ProvinceNotes = {
   takeHome: takeHomeNotes(shared),
-  averageRate: averageRateNotes(),
+  averageRate: averageRateNotes([
+    note(
+      'Up to about {fedStart} you pay no income tax, only Canada Pension Plan and Employment Insurance. The average is {avg10} at $10,000 and {avg20} at $20,000.',
+      pool,
+    ),
+  ]),
   marginalRate: [
-    ...marginalLowNotes(),
+    ...marginalLowNotes([
+      note(
+        'From $4,000 to about {fedStart} the rate is {low}: Canada Pension Plan and Employment Insurance, with no income tax yet. It is {fedFirst} from {fedStart}, when federal income tax starts. Federal tax starts at this salary because the northern residents deduction takes off up to {deductionShare} of your income before tax is worked out.',
+        pool,
+      ),
+    ]),
     note(
-      'The rate stays {fedOnly} until about {fedOnlyEnd}: it is the pension and insurance payments plus federal tax, because New Brunswick’s low-income tax reduction and credits cover the provincial tax at low incomes.',
+      'Nunavut’s own {nuLowRate} tax starts at about {nuStart}, and the rate steps up to {nuStartRate}.',
       pool,
     ),
     note(
-      'From {n1} to {n2} the rate is {inside}, much higher than before. The reduction shrinks by {reductionRate} for every dollar of income above {reductionStart}, but it covers all your provincial tax until {n1}. From then you pay provincial tax and lose the reduction at the same time. It is gone at about {gone}.',
+      'It steps up again to {afterDeduction} from {deductionEnd}. The northern residents deduction grows with your pay up to there, which holds back the tax on each extra dollar. From there it stops growing.',
       pool,
     ),
     note(
-      'Once the reduction is gone the rate falls to {after} from about {gone}. It steps up to {second} from {secondAt} (the second bracket) and {fedRate} from {fedBracket} (the federal {fedBracketRate} bracket), then down as pension and insurance stop. The top rate in this chart is {topRate}, from {flatFrom}, where the line is straight.',
+      'It is {nuSecond} from {nuSecondAt} (the second Nunavut bracket) and {fedSecond} from {fedSecondAt} (the federal {fedBracketRate} bracket). Then it falls as Employment Insurance and the Canada Pension Plan stop: {afterEi} at {eiStop}, {afterCpp} at {cppStop} and {afterCpe} at {cpeStop}.',
+      pool,
+    ),
+    note(
+      'The third Nunavut bracket brings it to {nuThird} from {nuThirdAt}, and the third federal bracket to {fedThird} from {fedThirdAt}.',
+      pool,
+    ),
+    note(
+      'It is {taperRate} from {taperStart}, where the federal basic personal amount starts to shrink. It reaches {fourth} from {fourthAt}, when the fourth bracket starts both federally and in Nunavut. It eases to {taperEndRate} from {taperEnd}, once the basic personal amount has stopped shrinking.',
+      pool,
+    ),
+    note(
+      'After that it climbs to a top rate of {fedTop} from {fedTopAt} (the top federal bracket), where the line is straight.',
       pool,
     ),
   ],

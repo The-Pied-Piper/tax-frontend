@@ -8,46 +8,78 @@ import {
   type SharedFigures,
 } from './shared';
 
-const shared: SharedFigures = { flatFrom: '255000' };
+const shared: SharedFigures = { flatFrom: '265000' };
 
-/**
- * The New Brunswick marginal-rate notes (copy thread, CRA-reviewed): the take-home and average-rate notes are the shared
- * ones. Rates are read to one decimal (`h:`), because the wording names the engine's own figure, 32.2% and 29.2%, not
- * the half point. The province has four brackets, all inside the chart, so there is no sentence about higher rates.
- */
 const pool: Record<string, string> = {
   ...POOL,
-  flatFrom: `e:${shared.flatFrom}`,
-  fedOnly: 'h:marginal@22000',
-  fedOnlyEnd: 'e:23000',
-  n1: 'e:23000',
-  n2: 'o:50000',
-  inside: 'h:marginal@30000',
-  reductionRate: 'p:reduction_rate',
-  reductionStart: 'f:reduction_start',
-  gone: 'o:50000',
-  after: 'h:marginal@51000',
-  second: 'h:marginal@53000',
-  secondAt: 'e:52000',
-  fedRate: 'h:marginal@60000',
-  topRate: 'h:marginal@300000',
+  // Federal tax starts here, not near $19,000: the northern residents deduction takes part of the income off first.
+  fedStart: 'e:24445',
+  fedRate: 'r:marginal@24445',
+  ntStart: 'e:24783',
+  ntRate: 'r:marginal@25000',
+  ntFirst: 'p:nt_bracket_1_rate',
+  cap: 'l:20%',
+  capAt: 'e:40000',
+  capRate: 'r:marginal@41000',
+  t2: 'r:marginal@62000',
+  t2a: 'e:61000',
+  ntSecond: 'p:nt_bracket_2_rate',
+  t3: 'r:marginal@68000',
+  t3a: 'e:67000',
+  t4: 'r:marginal@120000',
+  t4a: 'e:115000',
+  ntThird: 'p:nt_bracket_3_rate',
+  fedThird: 'p:fed_bracket_3_rate',
+  t5: 'r:marginal@130000',
+  t5a: 'e:126000',
+  t6: 'r:marginal@182000',
+  t6a: 'e:181000',
+  ntTop: 'p:nt_bracket_4_rate',
+  t7: 'r:marginal@184000',
+  t7a: 'e:182000',
+  fedFourth: 'p:fed_bracket_4_rate',
+  t8: 'r:marginal@191000',
+  t8a: 'e:190000',
+  t9: 'r:marginal@260000',
+  t9a: 'e:255000',
+  fedFifth: 'p:fed_bracket_5_rate',
+  t10: 'r:marginal@270000',
+  t10a: 'e:265000',
 };
 
 export const northwestTerritories: ProvinceNotes = {
   takeHome: takeHomeNotes(shared),
-  averageRate: averageRateNotes(),
+  averageRate: averageRateNotes([
+    note(
+      'Up to about {fedStart} you pay no income tax, only Canada Pension Plan and Employment Insurance. The average is {avg10} at $10,000 and {avg20} at $20,000.',
+      pool,
+    ),
+  ]),
   marginalRate: [
-    ...marginalLowNotes(),
+    ...marginalLowNotes([
+      note(
+        'From $4,000 to about {fedStart} the rate is {low}: Canada Pension Plan and Employment Insurance, with no income tax yet. It is {fedRate} from {fedStart}, when federal income tax starts. It starts at this salary because the northern residents deduction takes part of your income off first, and your credits cover the rest.',
+        pool,
+      ),
+    ]),
     note(
-      'The rate stays {fedOnly} until about {fedOnlyEnd}: it is the pension and insurance payments plus federal tax, because New Brunswick’s low-income tax reduction and credits cover the provincial tax at low incomes.',
+      'The Northwest Territories’ own {ntFirst} tax starts at {ntStart}, and the rate is {ntRate} from there. The northern residents deduction can be at most {cap} of your income, so it grows as your income does. That keeps the rate lower. It is {capRate} from {capAt}, where the deduction reaches its set amount and stops growing. The Northwest Territories have no tax reduction or premium that bends the line.',
       pool,
     ),
     note(
-      'From {n1} to {n2} the rate is {inside}, much higher than before. The reduction shrinks by {reductionRate} for every dollar of income above {reductionStart}, but it covers all your provincial tax until {n1}. From then you pay provincial tax and lose the reduction at the same time. It is gone at about {gone}.',
+      'It steps up to {t2} at {t2a} (the second Northwest Territories bracket, {ntSecond}) and {t3} at {t3a} (the federal {fedBracketRate} bracket). From there it falls as Employment Insurance and the Canada Pension Plan stop: {afterEi} at {eiStop}, {afterCpp} at {cppStop} and {afterCpe} at {cpeStop}.',
       pool,
     ),
     note(
-      'Once the reduction is gone the rate falls to {after} from about {gone}. It steps up to {second} from {secondAt} (the second bracket) and {fedRate} from {fedBracket} (the federal {fedBracketRate} bracket), then down as pension and insurance stop. The top rate in this chart is {topRate}, from {flatFrom}, where the line is straight.',
+      'After that it only climbs, with two small steps: {t4} from {t4a} (the third Northwest Territories bracket, {ntThird}), {t5} from {t5a} (the federal {fedThird} bracket), and {t6} from {t6a} (the top Northwest Territories bracket, {ntTop}).',
+      pool,
+    ),
+    note(
+      'From {t7a} the federal basic personal amount starts to shrink, which takes the rate to {t7}. The federal {fedFourth} bracket starts at {t8a} and takes it to {t8}. The shrinking ends at {t9a}, and the rate eases to {t9}.',
+      pool,
+    ),
+    note(
+      'The federal {fedFifth} bracket starts at {t10a}, which takes the rate to a top of {t10}. From there the line is straight.',
       pool,
     ),
   ],
