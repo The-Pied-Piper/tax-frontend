@@ -2,21 +2,24 @@ import { note } from '../hubNoteText/shared';
 import type { CauseForm, RatesNote, RatesPageText } from '../ratesPageTypes';
 
 /**
- * The New Brunswick rates page: the wording of the rates page (copy thread, CRA-reviewed), with every figure a spec the
- * New Brunswick sweep resolves (see `hubNotes.ts`). The words say "about" where the copy thread's text does: in the
- * prose a salary where a rate changes is the nearest whole dollar to the exact one (`o:` reads the last salary at the
- * old rate, `e:` the first at the new rate), and in the tables it is the first whole salary at the new rate, which is what
- * the chart shows. The province has no health premium and no surtax, so there are no spike notes; its low-income tax
- * reduction is lost while the provincial tax shows, which makes one wider band.
+ * The Nunavut rates page: the wording of the rates page, with every figure a spec the Nunavut sweep resolves
+ * (see `hubNotes.ts`). Nunavut has no health premium, surtax or tax reduction, so its notes are the federal brackets,
+ * Nunavut's four brackets, the northern residents deduction and the Employment Insurance and Canada Pension Plan steps.
+ * The deduction moves every threshold: the form's taxable income is the salary less the deduction, so the salary where a
+ * bracket starts is not the dataset's `_salary` fact (which leaves the deduction out) but the engine's own edge (the
+ * salary specs `e:` and `y:`), and the words say "about" where the copy thread's text does.
  */
 const pool: Record<string, string> = {
   // Rules the forms print as words or round numbers, which no data of ours holds: declared, so a test can see them.
+  cpp2Cents: 'l:4 cents',
   oneDollar: 'l:$1',
+  deductionShare: 'l:20%',
+  fedLowestPct: 'p:fed_bracket_1_rate',
   // The two rates, at sweep salaries just after each change.
   lowMarginal: 'h:marginal@4000',
-  topMarginal: 'h:marginal@300000',
-  keepTop: 'u:marginal@300000',
-  topStart: 'f:fed_bracket_5_salary',
+  topMarginal: 'h:marginal@375000',
+  keepTop: 'u:marginal@375000',
+  topStart: 'e:265000',
   avgAt500k: 'h:average@500000',
   salary500k: 'd:500000',
   cppStart: 'f:cpp_start',
@@ -33,53 +36,50 @@ const pool: Record<string, string> = {
   eiStop: 'f:ei_stop',
   eiMax: 'n:ei_max_premium',
   afterEiRate: 'h:marginal@69000',
-  // Federal tax starts: about $19,200 in words, $19,201 in the table.
-  fedStartSalary: 'o:19000',
-  fedStartTable: 'e:19000',
-  fedFirstRate: 'h:marginal@20000',
-  fedTaxPart: 'w:marginal@20000-12000',
-  fedLowestRate: 'p:fed_bracket_1_rate',
+  // Federal tax starts, and the federal brackets.
+  fedStartSalary: 'e:24000',
+  fedFirstRate: 'h:marginal@25000',
+  fedTaxPart: 'w:marginal@25000-12000',
+  fedBasicAmount: 'f:fed_bpa',
   fedBracket2: 'p:fed_bracket_2_rate',
-  // The provincial low-income tax reduction.
-  reductionMax: 'f:reduction_max',
-  reductionStartNi: 'f:reduction_start',
-  reductionStartSalary: 'f:reduction_start_salary',
-  reductionRate: 'p:reduction_rate',
-  nbTaxShowsSalary: 'e:23000',
-  lowIncomeBandRate: 'h:marginal@30000',
-  nbTaxPart: 'v:nb_tax_part',
-  nb1: 'p:nb_bracket_1_rate',
-  reductionEndSalary: 'o:50000',
-  reductionEndTable: 'e:50000',
-  reductionEndNi: 'f:reduction_end_ni',
-  afterReductionRate: 'h:marginal@51000',
-  // The brackets, federal and provincial.
-  nbBracket2Salary: 'o:52000',
-  nbBracket2Rate: 'h:marginal@53000',
-  nbBracket2: 'p:nb_bracket_2_rate',
-  nbBracket2Ti: 'f:nb_bracket_2_ti',
-  fedBracket2Salary: 'f:fed_bracket_2_salary',
-  fedBracket2Rate: 'h:marginal@60000',
   fedBracket2Ti: 'f:fed_bracket_2_ti',
-  nbBracket3Salary: 'f:nb_bracket_3_salary',
-  nbBracket3Rate: 'h:marginal@106000',
-  nbBracket3: 'p:nb_bracket_3_rate',
-  nbBracket3Ti: 'f:nb_bracket_3_ti',
-  fedBracket3Salary: 'f:fed_bracket_3_salary',
-  fedBracket3Rate: 'h:marginal@119000',
+  fedBracket2Salary: 'e:67000',
+  fedBracket2Rate: 'h:marginal@68000',
   fedBracket3: 'p:fed_bracket_3_rate',
   fedBracket3Ti: 'f:fed_bracket_3_ti',
-  fedBracket4Salary: 'f:fed_bracket_4_salary',
-  fedBracket4Rate: 'h:marginal@183000',
+  fedBracket3Salary: 'e:126000',
+  fedBracket3Rate: 'h:marginal@127000',
   fedBracket4: 'p:fed_bracket_4_rate',
+  fedBracket4Ti: 'f:fed_bracket_4_ti',
+  fedBracket4Salary: 'e:190000',
+  fedBracket4Rate: 'h:marginal@191000',
+  bpaTaperSalary: 'e:182000',
+  bpaTaperRate: 'h:marginal@183000',
   bpaTaperPoint: 'x:fed_bpa_taper_points',
-  nbBracket4Salary: 'f:nb_bracket_4_salary',
-  nbBracket4Rate: 'h:marginal@195000',
-  nbBracket4: 'p:nb_bracket_4_rate',
-  nbBracket4Ti: 'f:nb_bracket_4_ti',
-  fedBracket5Rate: 'h:marginal@260000',
+  bpaTaperEnd: 'e:255000',
+  bpaTaperEndRate: 'h:marginal@260000',
   fedBracket5: 'p:fed_bracket_5_rate',
   fedBracket5Ti: 'f:fed_bracket_5_ti',
+  fedBracket5Salary: 'e:265000',
+  fedBracket5Rate: 'h:marginal@270000',
+  // Nunavut tax starts, the northern residents deduction stops growing, and Nunavut's brackets.
+  nuStartSalary: 'e:26000',
+  nuStartRate: 'y:26000',
+  nu1: 'p:nu_bracket_1_rate',
+  nuCreditRate: 'p:nu_credit_rate',
+  nuBasicAmount: 'f:nu_bpa',
+  deductionEnd: 'e:40000',
+  afterDeductionRate: 'h:marginal@41000',
+  nuBracket2: 'p:nu_bracket_2_rate',
+  nuBracket2Ti: 'f:nu_bracket_2_ti',
+  nuBracket2Salary: 'e:64000',
+  nuBracket2Rate: 'h:marginal@65000',
+  nuBracket3: 'p:nu_bracket_3_rate',
+  nuBracket3Ti: 'f:nu_bracket_3_ti',
+  nuBracket3Salary: 'e:120000',
+  nuBracket3Rate: 'h:marginal@121000',
+  nuBracket4: 'p:nu_bracket_4_rate',
+  nuBracket4Ti: 'f:nu_bracket_4_ti',
   // The Canada Pension Plan.
   cppYmpe: 'f:cpp_ympe',
   yampe: 'f:yampe',
@@ -92,13 +92,60 @@ const pool: Record<string, string> = {
   taxableFactor2: 'x:taxable_factor_2',
   taxableConstant2: 'f:taxable_constant_2',
   taxableCut: 'f:taxable_cut',
-  shiftReduction: 'f:shift_reduction',
-  shiftNbBracket2: 'f:shift_nb_bracket_2',
 };
 
 function words(text: string, forms: CauseForm[] = []): RatesNote {
   return { ...note(text, pool), forms };
 }
+
+/** A figure each table cell needs and the notes do not: the rows of the brackets, and the limits. */
+const tablePool: Record<string, string> = {
+  fed1: 'p:fed_bracket_1_rate',
+  fed1Ti: 'f:fed_bracket_1_ti',
+  fed2Ti: 'f:fed_bracket_2_ti',
+  fed2: 'p:fed_bracket_2_rate',
+  fed2Sal: 'e:67000',
+  fed3Ti: 'f:fed_bracket_3_ti',
+  fed3: 'p:fed_bracket_3_rate',
+  fed3Sal: 'e:126000',
+  fed4Ti: 'f:fed_bracket_4_ti',
+  fed4: 'p:fed_bracket_4_rate',
+  fed4Sal: 'e:190000',
+  fed5Ti: 'f:fed_bracket_5_ti',
+  fed5: 'p:fed_bracket_5_rate',
+  fed5Sal: 'e:265000',
+  fed2After: 'a:marginal@68000',
+  fed3After: 'a:marginal@127000',
+  fed4After: 'a:marginal@191000',
+  fed5After: 'a:marginal@270000',
+  nu1Ti: 'f:nu_bracket_1_ti',
+  nu2Ti: 'f:nu_bracket_2_ti',
+  nu2: 'p:nu_bracket_2_rate',
+  nu2Sal: 'e:64000',
+  nu3Ti: 'f:nu_bracket_3_ti',
+  nu3: 'p:nu_bracket_3_rate',
+  nu3Sal: 'e:120000',
+  nu4Ti: 'f:nu_bracket_4_ti',
+  nu4: 'p:nu_bracket_4_rate',
+  nu4Sal: 'e:190000',
+  nu2After: 'a:marginal@65000',
+  nu3After: 'a:marginal@121000',
+  nu4After: 'a:marginal@191000',
+  fedBpa: 'f:fed_bpa',
+  fedBpaMin: 'f:fed_bpa_min',
+  fedBpaStart: 'f:fed_bpa_taper_start',
+  fedBpaEnd: 'f:fed_bpa_taper_end',
+  fedLowest: 'p:fed_bracket_1_rate',
+  fedLowestRatePrior: 'p:fed_lowest_rate_prior',
+  cea: 'f:cea',
+  nuBpa: 'f:nu_bpa',
+  eiMaxPay: 'f:ei_stop',
+  eiPremiumMax: 'n:ei_max_premium',
+  cppMax: 'n:cpp_max',
+  cpp2Max: 'f:cpp2_max',
+  cppBase: 'p:cpp_base_rate',
+  cppExtra: 'p:cpp_enhanced_rate',
+};
 
 /** A table whose cells are words; its figures are the ones its cells use. */
 function cells(rows: string[][]): {
@@ -116,71 +163,18 @@ function cells(rows: string[][]): {
   return { rows, figures };
 }
 
-/** A figure each table cell needs and the notes do not: the rows of the brackets. */
-const tablePool: Record<string, string> = {
-  fed1: 'p:fed_bracket_1_rate',
-  fed1Ti: 'f:fed_bracket_1_ti',
-  fed2Ti: 'f:fed_bracket_2_ti',
-  fed2: 'p:fed_bracket_2_rate',
-  fed2Sal: 'f:fed_bracket_2_salary',
-  fed3Ti: 'f:fed_bracket_3_ti',
-  fed3: 'p:fed_bracket_3_rate',
-  fed3Sal: 'f:fed_bracket_3_salary',
-  fed4Ti: 'f:fed_bracket_4_ti',
-  fed4: 'p:fed_bracket_4_rate',
-  fed4Sal: 'f:fed_bracket_4_salary',
-  fed5Ti: 'f:fed_bracket_5_ti',
-  fed5: 'p:fed_bracket_5_rate',
-  fed5Sal: 'f:fed_bracket_5_salary',
-  fed2After: 'a:marginal@60000',
-  fed3After: 'a:marginal@119000',
-  fed4After: 'a:marginal@183000',
-  fed5After: 'a:marginal@260000',
-  nb1Ti: 'f:nb_bracket_1_ti',
-  nb2Ti: 'f:nb_bracket_2_ti',
-  nb2: 'p:nb_bracket_2_rate',
-  nb2Sal: 'f:nb_bracket_2_salary',
-  nb3Ti: 'f:nb_bracket_3_ti',
-  nb3: 'p:nb_bracket_3_rate',
-  nb3Sal: 'f:nb_bracket_3_salary',
-  nb4Ti: 'f:nb_bracket_4_ti',
-  nb4: 'p:nb_bracket_4_rate',
-  nb4Sal: 'f:nb_bracket_4_salary',
-  nb2After: 'a:marginal@53000',
-  nb3After: 'a:marginal@106000',
-  nb4After: 'a:marginal@195000',
-  fedBpa: 'f:fed_bpa',
-  fedBpaMin: 'f:fed_bpa_min',
-  fedBpaStart: 'f:fed_bpa_taper_start',
-  fedBpaEnd: 'f:fed_bpa_taper_end',
-  fedLowest: 'p:fed_bracket_1_rate',
-  fedLowestRatePrior: 'p:fed_lowest_rate_prior',
-  cea: 'f:cea',
-  nbBpa: 'f:nb_bpa',
-  nbCreditRate: 'p:nb_credit_rate',
-  eiMaxPay: 'f:ei_stop',
-  eiPremiumMax: 'n:ei_max_premium',
-  cppMax: 'n:cpp_max',
-  cpp2Max: 'f:cpp2_max',
-  cppBase: 'p:cpp_base_rate',
-  cppExtra: 'p:cpp_enhanced_rate',
-};
-
-const federalRows = [1, 2, 3, 4, 5].map((n) => [
-  `{fed${n.toString()}Ti}`,
-  `{fed${n.toString()}}`,
-  n === 1 ? 'tax begins at {fedStartTable}' : `{fed${n.toString()}Sal}`,
-  n === 1 ? '{fedFirstRate}' : `{fed${n.toString()}After}`,
-]);
-
-const provincialRows = [1, 2, 3, 4].map((n) => [
-  `{nb${n.toString()}Ti}`,
-  `{nb${n.toString()}}`,
-  n === 1 ? 'tax starts at about {nbTaxShowsSalary}' : `{nb${n.toString()}Sal}`,
-  n === 1
-    ? '{lowIncomeBandRate}, then {afterReductionRate} from {reductionEndTable}'
-    : `{nb${n.toString()}After}`,
-]);
+/** The first row says where tax starts in salary and the rate there, since its taxable income is $0. */
+const brackets = (kind: 'fed' | 'nu', count: number) =>
+  Array.from({ length: count }, (_, at) => at + 1).map((n) => [
+    `{${kind}${n.toString()}Ti}`,
+    `{${kind}${n.toString()}}`,
+    n === 1
+      ? `tax starts at about {${kind === 'fed' ? 'fedStartSalary' : 'nuStartSalary'}}`
+      : `{${kind}${n.toString()}Sal}`,
+    n === 1
+      ? `{${kind === 'fed' ? 'fedFirstRate' : 'nuStartRate'}}`
+      : `{${kind}${n.toString()}After}`,
+  ]);
 
 const bracketHead = [
   'Taxable income from',
@@ -190,29 +184,31 @@ const bracketHead = [
 ];
 
 export const nunavutRatesPage: RatesPageText = {
-  title: 'New Brunswick marginal and average tax rate by salary, 2026',
+  title: 'Nunavut marginal and average tax rate by salary, 2026',
   description:
-    'See how much of each extra dollar and of your whole salary goes to tax in New Brunswick in 2026, from $0 to $500,000, and what causes every step.',
-  heading: 'New Brunswick marginal and average tax rate by salary, 2026',
+    'See how much of each extra dollar and of your whole salary goes to tax in Nunavut in 2026, and what causes every step.',
+  heading: 'Nunavut marginal and average tax rate by salary, 2026',
   intro: [
     words(
-      'In New Brunswick the marginal rate is the share of your next dollar that goes to income tax, Canada Pension Plan and Employment Insurance. It climbs from about {lowMarginal} once you pay into the Canada Pension Plan (from {cppStart}) to {topMarginal} above {topStart}, with a higher stretch from {nbTaxShowsSalary} to {reductionEndSalary} where the provincial low-income tax reduction is lost. The average rate climbs more slowly, to {avgAt500k} at {salary500k}. There are no health premium or surtax steps.',
+      'In Nunavut the marginal rate is the share of your next dollar that goes to income tax, Canada Pension Plan and Employment Insurance. It climbs from about {lowMarginal} once you pay into the Canada Pension Plan (from {cppStart}) to {topMarginal} above {topStart}. The average rate climbs more slowly, to {avgAt500k} at {salary500k}. Nunavut has no health premium, surtax or tax reduction, so once income tax starts the rate rises only where a federal or Nunavut tax bracket starts, or where the northern residents deduction stops growing. It falls where Employment Insurance or the Canada Pension Plan stops, and where the federal basic personal amount stops shrinking.',
     ),
     words(
-      'Both rates count income tax (federal and New Brunswick, so the provincial low-income tax reduction counts), Canada Pension Plan in both tiers, and Employment Insurance as Form T2204 works it out. Credits paid to you when you file are not counted: the Canada workers benefit, the Employment Insurance refund and New Brunswick’s own benefits paid separately. They are for a single person whose only income is a salary.',
+      'Both rates count income tax (federal and Nunavut), Canada Pension Plan in both tiers, and Employment Insurance as Form T2204 works it out. Credits paid to you when you file are not counted. They are for a single person whose only income is a salary.',
     ),
   ],
   howToRead: [
     words(
-      'The bracket thresholds printed on the tax forms are taxable incomes. The low-income tax reduction uses adjusted family income, and the federal basic personal amount uses net income. None of these is your salary. For a salary only, taxable income, adjusted family income and net income are all the same amount: your salary less the enhanced part of your Canada Pension Plan, which you deduct. The Canada Pension Plan and Employment Insurance limits are on pay, so they are already salaries.',
+      'The bracket thresholds printed on the tax forms are taxable incomes, and the federal basic personal amount uses net income. Neither is your salary. Net income is your salary less the enhanced part of your Canada Pension Plan, which you deduct. Taxable income is that less the northern residents deduction. The Canada Pension Plan and Employment Insurance limits are on pay, so they are already salaries.',
+      ['t1'],
     ),
     words(
-      'From {cppStart} up to {cppYmpe}, taxable income is about {taxableFactor} of your salary plus {taxableConstant}. From {cppYmpe} to {yampe} the first tier has stopped and the second tier takes off {cpp2Rate} of every dollar, so taxable income is about {taxableFactor2} of your salary plus {taxableConstant2}. From {yampe} up it is your salary less {taxableCut}. So a threshold on a form sits a little higher in salary: about {shiftReduction} higher at an income of {reductionStartNi}, about {shiftNbBracket2} higher at a taxable income of {nbBracket2Ti}, and {taxableCut} higher from {yampe}. This page gives the salary.',
+      'The northern residents deduction is {deductionShare} of your net income, up to a limit. It grows with your salary until about {deductionEnd}, then stays at its most. So a threshold on a form sits much higher in salary than the same number would without the deduction: the salary is the threshold plus the deduction plus the pension plan part. Without the deduction, taxable income would be about {taxableFactor} of your salary plus {taxableConstant} from {cppStart} up to {cppYmpe}, about {taxableFactor2} of your salary plus {taxableConstant2} from {cppYmpe} to {yampe} (the second tier takes off {cpp2Cents} for every dollar), and your salary less {taxableCut} from {yampe} up. This page gives the salary.',
+      ['t1'],
     ),
   ],
   groups: [
     {
-      heading: 'Up to $20,000',
+      heading: 'Up to $25,000',
       notes: [
         words(
           'Up to {eiStart} the marginal rate is {zeroRate}. From {eiStart} to about {eiFullSalary} it is {eiBandRate}, because the Employment Insurance counted rises by {oneDollar} for every {oneDollar} of salary, until it reaches about {eiFullAmount}.',
@@ -227,25 +223,21 @@ export const nunavutRatesPage: RatesPageText = {
           ['schedule8', 't2204'],
         ),
         words(
-          'It is {fedFirstRate} from about {fedStartSalary}, when federal income tax starts. That is {cppEiRate} for the pension and insurance payments plus about {fedTaxPart} of federal tax ({fedLowestRate} of each extra dollar, less the credits that grow with it). It is a total, not a tax rate. The federal {fedBracket2} rate starts much higher, at a taxable income of {fedBracket2Ti}. No New Brunswick tax shows yet, because its credits and low-income tax reduction cover it.',
-          ['t1', 'nb428'],
+          'It is {fedFirstRate} from about {fedStartSalary}, when federal income tax starts. That is {cppEiRate} for the pension and insurance payments plus about {fedTaxPart} of federal tax ({fedLowestPct} of each extra dollar, less the credits that grow with it and less the northern residents deduction, which grows too). It is a total, not a tax rate. Federal tax begins at this salary, well above the basic amount of {fedBasicAmount}, because the northern residents deduction takes off up to {deductionShare} of your income. The federal {fedBracket2} rate starts much higher, at a taxable income of {fedBracket2Ti}.',
+          ['t1'],
         ),
       ],
     },
     {
-      heading: '$20,000 to $50,000',
+      heading: '$25,000 to $50,000',
       notes: [
         words(
-          'The New Brunswick low-income tax reduction lowers your provincial tax, by up to {reductionMax} for a single person. It is worked out on adjusted family income. It starts to shrink at {reductionStartNi}, about {reductionStartSalary} of salary, by {reductionRate} of every dollar of income above that. Until about {nbTaxShowsSalary} what is left still cancels all your provincial tax, so the rate does not change.',
-          ['nb428'],
+          'From about {nuStartSalary} the rate is {nuStartRate}: Nunavut’s first tax rate, {nu1}, on top of the federal tax and the payments. Nunavut tax starts when it passes Nunavut’s credits: its basic personal amount of {nuBasicAmount} and its credits for your Canada Pension Plan and Employment Insurance payments, at {nuCreditRate}. Nunavut has no tax reduction, premium or surtax.',
+          ['nu428'],
         ),
         words(
-          'From about {nbTaxShowsSalary} to about {reductionEndSalary} the rate is {lowIncomeBandRate}. That is the {fedFirstRate} from before, plus about {nbTaxPart} for New Brunswick tax ({nb1} of each extra dollar, less the credits that grow with it), plus the reduction you lose, {reductionRate} of each extra dollar of income. It is higher than before and after because provincial tax shows while the reduction is still shrinking.',
-          ['nb428'],
-        ),
-        words(
-          'The reduction is gone at about {reductionEndSalary} of salary (a net income of {reductionEndNi}), and the rate falls to {afterReductionRate}. For a single person the form gives the reduction only to a net income under that amount. New Brunswick has no health premium or surtax.',
-          ['nb428'],
+          'From about {deductionEnd} the rate is {afterDeductionRate}. Until then each extra dollar also raises the northern residents deduction, which lowers the tax on it. At about {deductionEnd} the deduction reaches its most and stops growing.',
+          ['t1'],
         ),
       ],
     },
@@ -253,8 +245,8 @@ export const nunavutRatesPage: RatesPageText = {
       heading: '$50,000 to $100,000',
       notes: [
         words(
-          'From about {nbBracket2Salary} the rate is {nbBracket2Rate}: the second provincial rate, {nbBracket2}, starts at a taxable income of {nbBracket2Ti}.',
-          ['nb428'],
+          'From about {nuBracket2Salary} the rate is {nuBracket2Rate}: Nunavut’s second tax rate, {nuBracket2}, starts at a taxable income of {nuBracket2Ti}.',
+          ['nu428'],
         ),
         words(
           'From about {fedBracket2Salary} the rate is {fedBracket2Rate}: the federal rate rises to {fedBracket2} at a taxable income of {fedBracket2Ti}.',
@@ -271,32 +263,41 @@ export const nunavutRatesPage: RatesPageText = {
       ],
     },
     {
-      heading: '$100,000 to $260,000',
+      heading: '$100,000 to $190,000',
       notes: [
         words(
-          'From about {nbBracket3Salary} the rate is {nbBracket3Rate}: the third provincial rate, {nbBracket3}, starts at a taxable income of {nbBracket3Ti}.',
-          ['nb428'],
+          'From about {nuBracket3Salary} the rate is {nuBracket3Rate}: Nunavut’s third tax rate, {nuBracket3}, starts at a taxable income of {nuBracket3Ti}.',
+          ['nu428'],
         ),
         words(
           'From about {fedBracket3Salary} the rate is {fedBracket3Rate}: the federal rate rises to {fedBracket3} at a taxable income of {fedBracket3Ti}.',
           ['t1'],
         ),
         words(
-          'From about {fedBracket4Salary} the rate is {fedBracket4Rate}: the federal rate rises to {fedBracket4}. The federal basic personal amount also begins to shrink, which adds about {bpaTaperPoint} point to the rate.',
+          'From about {bpaTaperSalary} the rate is {bpaTaperRate}. The federal basic personal amount begins to shrink, which adds about {bpaTaperPoint} point to the rate. It shrinks with net income, which the northern residents deduction does not lower, so it starts before the next bracket does.',
           ['t1'],
-        ),
-        words(
-          'From about {nbBracket4Salary} the rate is {nbBracket4Rate}: the fourth and top provincial rate, {nbBracket4}, starts at a taxable income of {nbBracket4Ti}.',
-          ['nb428'],
         ),
       ],
     },
     {
-      heading: 'About $260,000 and above',
+      heading: '$190,000 to $268,000',
       notes: [
         words(
-          'From about {topStart} the line is straight: the federal rate rises to {fedBracket5} at a taxable income of {fedBracket5Ti}, and the federal basic personal amount has finished shrinking. Of every extra dollar, {topMarginal} goes to tax, and you keep {keepTop}. New Brunswick has no step above this. At {salary500k} the average rate is {avgAt500k}.',
-          ['t1', 'nb428'],
+          'From about {fedBracket4Salary} the rate is {fedBracket4Rate}. The federal rate rises to {fedBracket4} at a taxable income of {fedBracket4Ti}, and at almost the same salary Nunavut’s top rate, {nuBracket4}, starts at a taxable income of {nuBracket4Ti}.',
+          ['t1', 'nu428'],
+        ),
+        words(
+          'From about {bpaTaperEnd} the rate is {bpaTaperEndRate}: the federal basic personal amount has finished shrinking.',
+          ['t1'],
+        ),
+      ],
+    },
+    {
+      heading: 'About $268,000 and above',
+      notes: [
+        words(
+          'From about {fedBracket5Salary} the line is straight at {topMarginal}: the federal rate rises to {fedBracket5} at a taxable income of {fedBracket5Ti}, the top federal bracket. Of every extra dollar, {topMarginal} goes to tax, and you keep {keepTop}. At {salary500k} the average rate is {avgAt500k}.',
+          ['t1'],
         ),
       ],
     },
@@ -309,51 +310,23 @@ export const nunavutRatesPage: RatesPageText = {
       ),
       caption: 'Federal brackets, 2026',
       head: bracketHead,
-      ...cells(federalRows),
+      ...cells(brackets('fed', 5)),
       after: {
         ...note(
-          'The lowest federal rate is {fedLowest} for the whole of 2026. In 2025 it was {fedLowestRatePrior}. The federal basic personal amount is {fedBpa}, and shrinks to {fedBpaMin} between a net income of {fedBpaStart} and {fedBpaEnd}. The Canada employment amount is {cea}. The {fedFirstRate} in the chart from {fedStartSalary} to {nbTaxShowsSalary} is a total ({cppEiRate} of pension and insurance payments plus {fedTaxPart} of federal tax). It is not the federal bracket rate, which is also {fedBracket2} but starts at a taxable income of {fedBracket2Ti}.',
-          { ...pool, ...tablePool },
+          'The lowest federal rate is {fedLowest} for the whole of 2026. In 2025 it was {fedLowestRatePrior}. The federal basic personal amount is {fedBpa}, and shrinks to {fedBpaMin} between a net income of {fedBpaStart} and {fedBpaEnd}. The Canada employment amount is {cea}.',
+          tablePool,
         ),
       },
     },
     {
-      heading: 'New Brunswick brackets, 2026 (Form NB428)',
-      caption: 'New Brunswick brackets, 2026',
+      heading: 'Nunavut brackets, 2026 (Form NU428)',
+      caption: 'Nunavut brackets, 2026',
       head: bracketHead,
-      ...cells(provincialRows),
+      ...cells(brackets('nu', 4)),
       after: note(
-        'New Brunswick’s basic personal amount is {nbBpa}, and the credit rate is the lowest tax rate, {nbCreditRate}. There is no New Brunswick Canada employment amount.',
-        tablePool,
+        'Nunavut’s basic personal amount is {nuBpa}, the same at every income. Nunavut’s credits are worth {nuCreditRate} even above the {nu2} bracket.',
+        { ...pool, ...tablePool },
       ),
-    },
-    {
-      heading: 'Low-income tax reduction, 2026 (Form NB428)',
-      before: words(
-        'The reduction is taken off your provincial tax if your income is low. It cannot take the tax below zero, and it is not paid to you as cash. A single filer gets the basic amount without the extra for a spouse or dependant.',
-      ),
-      caption: 'Low-income tax reduction, 2026',
-      head: ['Item', 'Figure'],
-      ...cells([
-        ['Most it can be', '{reductionMax}'],
-        [
-          'Starts to shrink at an adjusted family income of',
-          '{reductionStartNi} (salary about {reductionStartSalary})',
-        ],
-        ['Shrinks by', '{reductionRate} of every dollar above that'],
-        [
-          'Provincial tax first shows at a salary of about',
-          '{nbTaxShowsSalary}',
-        ],
-        [
-          'Gone at a net income of',
-          '{reductionEndNi} (salary about {reductionEndTable})',
-        ],
-        [
-          'Rate from {nbTaxShowsSalary} until it is gone',
-          '{lowIncomeBandRate}, then {afterReductionRate}',
-        ],
-      ]),
     },
     {
       heading:
