@@ -67,7 +67,7 @@ export const northwestTerritories: ProvinceNotes = {
       ),
     ]),
     note(
-      'The Northwest Territories’ own {ntFirst} tax starts at {ntStart}, and the rate is {ntRate} from there. The northern residents deduction can be at most {cap} of your income, so it grows as your income does. That keeps the rate lower. It is {capRate} from {capAt}, where the deduction reaches its set amount and stops growing. The Northwest Territories have no tax reduction or premium that bends the line.',
+      'The Northwest Territories’ own {ntFirst} tax starts at {ntStart}, and the rate is {ntRate} from there. The northern residents deduction can be at most {cap} of your net income, so it grows as your net income does. That keeps the rate lower. It is {capRate} from {capAt}, where the deduction reaches its set amount and stops growing. The Northwest Territories have no tax reduction or premium that bends the line.',
       pool,
     ),
     note(

@@ -55,7 +55,7 @@ export const nunavut: ProvinceNotes = {
   marginalRate: [
     ...marginalLowNotes([
       note(
-        'From $4,000 to about {fedStart} the rate is {low}: Canada Pension Plan and Employment Insurance, with no income tax yet. It is {fedFirst} from {fedStart}, when federal income tax starts. Federal tax starts at this salary because the northern residents deduction takes off up to {deductionShare} of your income before tax is worked out. This assumes you lived in your own home in the north all year and made no trips.',
+        'From $4,000 to about {fedStart} the rate is {low}: Canada Pension Plan and Employment Insurance, with no income tax yet. It is {fedFirst} from {fedStart}, when federal income tax starts. Federal tax starts at this salary because the northern residents deduction takes off up to {deductionShare} of your net income before tax is worked out. This assumes you lived in your own home in the north all year and made no trips.',
         pool,
       ),
     ]),
