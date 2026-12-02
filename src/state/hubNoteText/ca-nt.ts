@@ -12,6 +12,10 @@ const shared: SharedFigures = { flatFrom: '265000' };
 
 const pool: Record<string, string> = {
   ...POOL,
+  afterEi: 'h:marginal@69000',
+  afterCpp: 'h:marginal@75000',
+  afterCpe: 'h:marginal@85000',
+  topRate: 'h:marginal@300000',
   // Federal tax starts here, not near $19,000: the northern residents deduction takes part of the income off first.
   fedStart: 'e:24445',
   fedRate: 'h:marginal@24445',
@@ -58,7 +62,7 @@ export const northwestTerritories: ProvinceNotes = {
   marginalRate: [
     ...marginalLowNotes([
       note(
-        'From $4,000 to about {fedStart} the rate is {low}: Canada Pension Plan and Employment Insurance, with no income tax yet. It is {fedRate} from {fedStart}, when federal income tax starts. It starts at this salary because the northern residents deduction takes part of your income off first, and your credits cover the rest.',
+        'From $4,000 to about {fedStart} the rate is {low}: Canada Pension Plan and Employment Insurance, with no income tax yet. It is {fedRate} from {fedStart}, when federal income tax starts. It starts at this salary because the northern residents deduction takes part of your income off first, and your credits cover the rest. This assumes you lived in your own home in the north all year and made no trips.',
         pool,
       ),
     ]),

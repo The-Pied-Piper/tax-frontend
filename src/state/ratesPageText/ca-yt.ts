@@ -188,7 +188,7 @@ export const yukonRatesPage: RatesPageText = {
   ],
   howToRead: [
     words(
-      'The bracket thresholds printed on the tax forms are taxable incomes, not salaries. Two things come off your salary before it becomes taxable income: the enhanced part of your Canada Pension Plan, and the northern residents deduction (Form T2222). So a threshold on a form sits well above that amount in salary. For example, the second bracket starts at a taxable income of {bracket2Ti}, which is a salary of about {bracket2Salary}. The Canada Pension Plan and Employment Insurance limits are on pay, so they are already salaries. This page gives the salary.',
+      'The bracket thresholds printed on the tax forms are taxable incomes, not salaries. Two things come off your salary before it becomes taxable income: the enhanced part of your Canada Pension Plan, and the northern residents deduction (Form T2222). This page assumes you lived in your own home in the north all year and made no trips. So a threshold on a form sits well above that amount in salary. For example, the second bracket starts at a taxable income of {bracket2Ti}, which is a salary of about {bracket2Salary}. The Canada Pension Plan and Employment Insurance limits are on pay, so they are already salaries. This page gives the salary.',
     ),
   ],
   groups: [

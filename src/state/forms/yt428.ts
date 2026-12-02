@@ -41,7 +41,7 @@ export const yt428: FormPageSpec = {
     {
       id: 'brackets',
       heading: 'Tax on your income, slice by slice',
-      lines: 'Lines 3–8',
+      lines: 'Lines 2–8',
       paragraph:
         'Yukon does not tax all of your income at one rate. It cuts your income into slices, called brackets, and each slice has its own rate. The form finds the top slice your income reaches. It adds up the tax on all the slices below that one, then charges the top slice’s rate on the rest of your income.',
       example:

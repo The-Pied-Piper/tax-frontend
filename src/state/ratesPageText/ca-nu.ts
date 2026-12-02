@@ -198,7 +198,7 @@ export const nunavutRatesPage: RatesPageText = {
   ],
   howToRead: [
     words(
-      'The bracket thresholds printed on the tax forms are taxable incomes, and the federal basic personal amount uses net income. Neither is your salary. Net income is your salary less the enhanced part of your Canada Pension Plan, which you deduct. Taxable income is that less the northern residents deduction. The Canada Pension Plan and Employment Insurance limits are on pay, so they are already salaries.',
+      'The bracket thresholds printed on the tax forms are taxable incomes, and the federal basic personal amount uses net income. Neither is your salary. Net income is your salary less the enhanced part of your Canada Pension Plan, which you deduct. Taxable income is that less the northern residents deduction. This page assumes you lived in your own home in the north all year and made no trips. The Canada Pension Plan and Employment Insurance limits are on pay, so they are already salaries.',
       ['t1'],
     ),
     words(

@@ -209,7 +209,7 @@ export const northwestTerritoriesRatesPage: RatesPageText = {
       'From {cppStart} up to {cppYmpe}, net income is about {taxableFactor} of your salary plus {taxableConstant}. From {cppYmpe} to {yampe} the first tier has stopped and the second tier takes off {cpp2Cents} for every dollar, so net income is about {taxableFactor2} of your salary plus {taxableConstant2}. From {yampe} up it is your salary less {taxableCut}. So a threshold on a form sits a little higher in salary: about {shiftFedBracket2} higher at a taxable income of {fedBracket2Ti}, about {shiftNtBracket2} higher at {ntBracket2Ti}, and {taxableCut} higher from {yampe}.',
     ),
     words(
-      'Taxable income is net income less the northern residents deduction. The deduction can be at most {deductionShare} of your net income, and above {deductionEnds} it stays at a set amount. Once it is at that amount, every bracket starts at a salary higher by the same amount than the shift above alone gives. This page gives the salary where the rate really changes, as the engine finds it.',
+      'Taxable income is net income less the northern residents deduction. This page assumes you lived in your own home in the north all year and made no trips. The deduction can be at most {deductionShare} of your net income, and above {deductionEnds} it stays at a set amount. Once it is at that amount, every bracket starts at a salary higher by the same amount than the shift above alone gives. This page gives the salary where the rate really changes, as the engine finds it.',
     ),
   ],
   groups: [
