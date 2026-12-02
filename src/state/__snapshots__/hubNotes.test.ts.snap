@@ -121,6 +121,51 @@ From $15,901 to about $21,177 the rate is higher. Provincial tax starts while th
 Once the reduction is gone the rate falls to 28.6% from $21,177. It steps up to 34.7% from $31,273 (the second bracket) and 41.2% from $59,079 (the federal 20.5% bracket), then down as pension and insurance stop. The top rate in this chart is 54%, from $259,609, where the line is straight."
 `;
 
+exports[`the text of the hub charts > writes every province and chart as one reviewed text, so a change in wording or in a figure shows in review > ca-nt 1`] = `
+"takeHome
+Canada Pension Plan and Employment Insurance together stop growing at $85,000, at most $5,770 a year. Employment Insurance stops growing at about $68,900, and the Canada Pension Plan at about $74,600. Above that, each extra dollar loses only income tax.
+From $267,639 up, the line is straight: you keep 52.95% of every extra dollar. At $500,000 you keep 60.41% of your salary.
+
+averageRate
+Up to $2,000 the average is 0%. Employment Insurance starts just above $2,000 and counts for more as your salary rises, until the full rate applies by about $2,033. The average is about 1.6% from about $2,034.
+Up to about $24,445 you pay no income tax, only Canada Pension Plan and Employment Insurance. The average is 5.5% at $10,000 and 6.5% at $20,000.
+After that the average climbs: 9.5% at $30,000, 15.3% at $50,000, 18.9% at $70,000 and 22.5% at $100,000.
+It climbs more slowly than the marginal rate, because each higher rate applies only to the dollars above its bracket. At $500,000 the average is 39.6%, while the top marginal rate is 47%.
+
+marginalRate
+Below $2,000 the rate is 0%. From $2,000 to about $2,033 the rate is 100%, because the Employment Insurance counted rises by $1 for every $1 of salary, until it reaches about $33. After that it takes 1.63 cents of each extra dollar.
+From $4,000 to about $24,445 the rate is 7.5%: Canada Pension Plan and Employment Insurance, with no income tax yet. It is 17.5% from $24,445, when federal income tax starts. It starts at this salary because the northern residents deduction takes part of your income off first, and your credits cover the rest.
+Canada Pension Plan and Employment Insurance take about 7.5 cents of each dollar. Employment Insurance stops at about $68,900, and the main Canada Pension Plan amount at $74,600. A second Canada Pension Plan tier takes 4 cents of each dollar from $74,600 to $85,000, so the rate falls less at $74,600 than at $85,000.
+The Northwest Territories’ own 5.9% tax starts at $24,783, and the rate is 22% from there. The northern residents deduction can be at most 20% of your income, so it grows as your income does. That keeps the rate lower. It is 26% from $40,521, where the deduction reaches its set amount and stops growing. The Northwest Territories have no tax reduction or premium that bends the line.
+It steps up to 28.5% at $61,615 (the second Northwest Territories bracket, 8.6%) and 35% at $67,190 (the federal 20.5% bracket). From there it falls as Employment Insurance and the Canada Pension Plan stop: 34% at $68,900, 32% at $74,600 and 29% at $85,000.
+After that it only climbs, with two small steps: 32.5% from $115,166 (the third Northwest Territories bracket, 12.2%), 38% from $126,202 (the federal 26% bracket), and 40% from $181,503 (the top Northwest Territories bracket, 14.05%).
+From $182,567 the federal basic personal amount starts to shrink, which takes the rate to 40.5%. The federal 29% bracket starts at $190,597 and takes it to 43.5%. The shrinking ends at $259,609, and the rate eases to 43%.
+The federal 33% bracket starts at $267,639, which takes the rate to a top of 47%. From there the line is straight."
+`;
+
+exports[`the text of the hub charts > writes every province and chart as one reviewed text, so a change in wording or in a figure shows in review > ca-nu 1`] = `
+"takeHome
+Canada Pension Plan and Employment Insurance together stop growing at $85,000, at most $5,770 a year. Employment Insurance stops growing at about $68,900, and the Canada Pension Plan at about $74,600. Above that, each extra dollar loses only income tax.
+From $267,639 up, the line is straight: you keep 55.5% of every extra dollar. At $500,000 you keep 62.84% of your salary.
+
+averageRate
+Up to $2,000 the average is 0%. Employment Insurance starts just above $2,000 and counts for more as your salary rises, until the full rate applies by about $2,033. The average is about 1.6% from about $2,034.
+Up to about $24,445 you pay no income tax, only Canada Pension Plan and Employment Insurance. The average is 5.5% at $10,000 and 6.5% at $20,000.
+After that the average climbs: 9.1% at $30,000, 14.4% at $50,000, 17.7% at $70,000 and 21.1% at $100,000.
+It climbs more slowly than the marginal rate, because each higher rate applies only to the dollars above its bracket. At $500,000 the average is 37.2%, while the top marginal rate is 44.5%.
+
+marginalRate
+Below $2,000 the rate is 0%. From $2,000 to about $2,033 the rate is 100%, because the Employment Insurance counted rises by $1 for every $1 of salary, until it reaches about $33. After that it takes 1.63 cents of each extra dollar.
+From $4,000 to about $24,445 the rate is 7.5%: Canada Pension Plan and Employment Insurance, with no income tax yet. It is 17.5% from $24,445, when federal income tax starts. Federal tax starts at this salary because the northern residents deduction takes off up to 20% of your income before tax is worked out.
+Canada Pension Plan and Employment Insurance take about 7.5 cents of each dollar. Employment Insurance stops at about $68,900, and the main Canada Pension Plan amount at $74,600. A second Canada Pension Plan tier takes 4 cents of each dollar from $74,600 to $85,000, so the rate falls less at $74,600 than at $85,000.
+Nunavut’s own 4% tax starts at about $26,795, and the rate steps up to 20.5%.
+It steps up again to 24% from $40,521. The northern residents deduction grows with your pay up to there, which holds back the tax on each extra dollar. From there it stops growing.
+It is 27% from $64,441 (the second Nunavut bracket) and 33.5% from $67,190 (the federal 20.5% bracket). Then it falls as Employment Insurance and the Canada Pension Plan stop: 32.5% at $68,900, 30.5% at $74,600 and 27.5% at $85,000.
+The third Nunavut bracket brings it to 29.5% from $120,759, and the third federal bracket to 35% from $126,202.
+It is 35.5% from $182,567, where the federal basic personal amount starts to shrink. It reaches 41% from $190,598, when the fourth bracket starts both federally and in Nunavut. It eases to 40.5% from $259,609, once the basic personal amount has stopped shrinking.
+After that it climbs to a top rate of 44.5% from $267,639 (the top federal bracket), where the line is straight."
+`;
+
 exports[`the text of the hub charts > writes every province and chart as one reviewed text, so a change in wording or in a figure shows in review > ca-on 1`] = `
 "takeHome
 Canada Pension Plan and Employment Insurance together stop growing at $85,000, at most $5,770 a year. Employment Insurance stops growing at about $68,900, and the Canada Pension Plan at about $74,600. Above that, each extra dollar loses only income tax.
@@ -202,4 +247,24 @@ Canada Pension Plan and Employment Insurance take about 7.5 cents of each dollar
 Saskatchewan’s tax starts at about $21,828. The rate is 30% from $21,828 to $55,047.
 It is 32% from $55,048 (the second bracket) and 38.5% from $59,079 (the federal 20.5% bracket), then falls as Employment Insurance and the Canada Pension Plan stop: 37.5% at $68,900, 35.5% at $74,600 and 33% at $85,000.
 After that it climbs to a top rate of 47.5% from $259,609, where the line is straight."
+`;
+
+exports[`the text of the hub charts > writes every province and chart as one reviewed text, so a change in wording or in a figure shows in review > ca-yt 1`] = `
+"takeHome
+Canada Pension Plan and Employment Insurance together stop growing at $85,000, at most $5,770 a year. Employment Insurance stops growing at about $68,900, and the Canada Pension Plan at about $74,600. Above that, each extra dollar loses only income tax.
+From $267,639 up, the line is straight: you keep 54.2% of every extra dollar. At $500,000 you keep 61.38% of your salary.
+
+averageRate
+Up to $2,000 the average is 0%. Employment Insurance starts just above $2,000 and counts for more as your salary rises, until the full rate applies by about $2,033. The average is about 1.6% from about $2,034.
+Up to about $24,445 you pay no income tax, only Canada Pension Plan and Employment Insurance. The average is 5.5% at $10,000 and 6.5% at $20,000.
+After that the average climbs: 9.6% at $30,000, 15.5% at $50,000, 19% at $70,000 and 22.6% at $100,000.
+It climbs more slowly than the marginal rate, because each higher rate applies only to the dollars above its bracket. At $500,000 the average is 38.6%, while the top marginal rate is 46%.
+
+marginalRate
+Below $2,000 the rate is 0%. From $2,000 to about $2,033 the rate is 100%, because the Employment Insurance counted rises by $1 for every $1 of salary, until it reaches about $33. After that it takes 1.63 cents of each extra dollar.
+From $4,000 to about $24,445 the rate is 7.5%: Canada Pension Plan and Employment Insurance, with no income tax yet.
+Canada Pension Plan and Employment Insurance take about 7.5 cents of each dollar. Employment Insurance stops at about $68,900, and the main Canada Pension Plan amount at $74,600. A second Canada Pension Plan tier takes 4 cents of each dollar from $74,600 to $85,000, so the rate falls less at $74,600 than at $85,000.
+Income tax starts at about $24,445. The rate is 22.4% from $24,445. Yukon has no low-income tax reduction that bends the line, so there are no spikes.
+It steps up to 26.4% from $40,521 and to 35.4% from $67,190. From there it falls as Employment Insurance and the Canada Pension Plan stop: 34.1% at $68,900, 32.3% at $74,600 and 29.5% at $85,000.
+After that it climbs: 36.9% from $126,202, 37.3% from $182,567 and 42.2% from $190,597. It dips to 41.8% from $259,609, then reaches its top rate of 45.8% from $267,639, where the line is straight."
 `;
