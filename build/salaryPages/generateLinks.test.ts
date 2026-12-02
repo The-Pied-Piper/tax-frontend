@@ -167,6 +167,9 @@ describe('generateSalaryPages links', () => {
       'CA-NS',
       'CA-PE',
       'CA-QC',
+      'CA-YT',
+      'CA-NT',
+      'CA-NU',
       'CA-XX',
     ]);
     expect(written.some((f) => f.startsWith('ca-xx/'))).toBe(false);

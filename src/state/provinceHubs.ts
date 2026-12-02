@@ -345,6 +345,40 @@ export const provinceHubs: ProvinceHubText[] = [
       },
     ],
   },
+  {
+    slug: 'ca-yt',
+    taxReduction: false,
+    own: [
+      {
+        id: 'yt428',
+        name: 'Form YT428: Yukon Tax',
+        description: 'Works out how much income tax you owe Yukon.',
+      },
+    ],
+  },
+  {
+    slug: 'ca-nt',
+    taxReduction: false,
+    own: [
+      {
+        id: 'nt428',
+        name: 'Form NT428: Northwest Territories Tax',
+        description:
+          'Works out how much income tax you owe Northwest Territories.',
+      },
+    ],
+  },
+  {
+    slug: 'ca-nu',
+    taxReduction: false,
+    own: [
+      {
+        id: 'nu428',
+        name: 'Form NU428: Nunavut Tax',
+        description: 'Works out how much income tax you owe Nunavut.',
+      },
+    ],
+  },
 ];
 
 /** A form as a list entry: linked only when its page is published. */

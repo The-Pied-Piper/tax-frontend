@@ -111,6 +111,9 @@ describe('comparisonRows', () => {
   it('puts the highest take-home first, with the figure as the engine wrote it', () => {
     const rows = comparisonRows(sampleSweeps, at70000, 'takeHome');
     expect(rows.map((row) => [row.slug, row.value])).toEqual([
+      ['ca-nu', '57633.77'],
+      ['ca-nt', '56781.15'],
+      ['ca-yt', '56723.83'],
       ['ca-bc', '54348.15'],
       ['ca-ab', '54107.20'],
       ['ca-on', '53786.25'],
@@ -126,6 +129,9 @@ describe('comparisonRows', () => {
   it('puts the least taken off first, income tax and contributions together', () => {
     const rows = comparisonRows(sampleSweeps, at70000, 'takenOff');
     expect(rows.map((row) => [row.slug, row.value])).toEqual([
+      ['ca-nu', '12366.23'],
+      ['ca-nt', '13218.85'],
+      ['ca-yt', '13276.17'],
       ['ca-bc', '15651.85'],
       ['ca-ab', '15892.80'],
       ['ca-on', '16213.75'],
@@ -141,6 +147,9 @@ describe('comparisonRows', () => {
   it('ranks the average rate by what is taken off too, lowest first, in the rate unit', () => {
     const rows = comparisonRows(sampleSweeps, at70000, 'averageRate');
     expect(rows.map((row) => [row.slug, row.value])).toEqual([
+      ['ca-nu', '0.1766604'],
+      ['ca-nt', '0.1888407'],
+      ['ca-yt', '0.1896596'],
       ['ca-bc', '0.2236'],
       ['ca-ab', '0.2270'],
       ['ca-on', '0.2316'],
@@ -159,8 +168,8 @@ describe('comparisonRows', () => {
   it('draws the longest bar at 100 and the others in proportion, to a tenth', () => {
     const rows = comparisonRows(sampleSweeps, at70000, 'takeHome');
     expect(rows[0]?.width).toBe('100.0');
-    // 51703.00 / 54348.15 = 95.13 %
-    expect(rows[6]?.width).toBe('95.1');
+    // 51703.00 / 57633.77 = 89.71 %
+    expect(rows[9]?.width).toBe('89.7');
   });
 
   it('keeps the order of the list for provinces with the same amount taken off', () => {

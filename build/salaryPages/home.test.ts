@@ -53,6 +53,9 @@ describe('rewriteHome (dist/index.html)', () => {
       '/ca-ns/',
       '/ca-pe/',
       '/ca-qc/',
+      '/ca-yt/',
+      '/ca-nt/',
+      '/ca-nu/',
       '/contact-us/',
     ]);
   });

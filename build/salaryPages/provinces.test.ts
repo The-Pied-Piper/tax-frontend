@@ -112,6 +112,33 @@ describe('the province list', () => {
         step: 5000,
         extra: expect.arrayContaining([2026, 56324, 259608]) as unknown,
       },
+      {
+        code: 'CA-YT',
+        slug: 'ca-yt',
+        year: TAX_YEAR,
+        from: 30000,
+        to: 150000,
+        step: 5000,
+        extra: expect.arrayContaining([24445, 40521, 190597]) as unknown,
+      },
+      {
+        code: 'CA-NT',
+        slug: 'ca-nt',
+        year: TAX_YEAR,
+        from: 30000,
+        to: 150000,
+        step: 5000,
+        extra: expect.arrayContaining([24783, 61615, 115166]) as unknown,
+      },
+      {
+        code: 'CA-NU',
+        slug: 'ca-nu',
+        year: TAX_YEAR,
+        from: 30000,
+        to: 150000,
+        step: 5000,
+        extra: expect.arrayContaining([26795, 64441, 120759]) as unknown,
+      },
     ]);
   });
 

@@ -1035,6 +1035,9 @@ describe.each(['light', 'dark'] as const)(
         ['Nova Scotia', '/ca-ns/'],
         ['Prince Edward Island', '/ca-pe/'],
         ['Québec', '/ca-qc/'],
+        ['Yukon', '/ca-yt/'],
+        ['Northwest Territories', '/ca-nt/'],
+        ['Nunavut', '/ca-nu/'],
         ['Contact us', '/contact-us/'],
       ]);
       expect(nav).toHaveTextContent('Provinces');
@@ -1072,6 +1075,9 @@ describe.each(['light', 'dark'] as const)(
         '/ca-ns/',
         '/ca-pe/',
         '/ca-qc/',
+        '/ca-yt/',
+        '/ca-nt/',
+        '/ca-nu/',
         '/contact-us/',
       ]);
       expect(page.querySelector('footer')?.textContent).toContain(

@@ -33,6 +33,9 @@ describe('ratesPageView', () => {
       'ca-ns',
       'ca-pe',
       'ca-qc',
+      'ca-yt',
+      'ca-nt',
+      'ca-nu',
     ]);
   });
 
@@ -1478,5 +1481,443 @@ describe('the New Brunswick rates page', () => {
       const near = edges.some((edge) => within(edge[1]) || within(edge[2]));
       expect(near, name).toBe(true);
     }
+  });
+});
+
+describe('the Yukon rates page', () => {
+  const ytSweep = () => {
+    const found = fullHubCharts(['ca-yt']).provinces[0];
+    if (!found) throw new Error('no sweep');
+    return found;
+  };
+  const view = () => {
+    const found = ratesPageView('ca-yt', ytSweep());
+    if (!found) throw new Error('no view');
+    return found;
+  };
+
+  it('fills every figure from the Yukon sweep and leaves no brace behind', () => {
+    const found = view();
+    const everyWord = [
+      ...found.intro,
+      ...found.howToRead,
+      ...found.groups.flatMap((group) => group.notes.map((n) => n.words)),
+      ...found.tables.flatMap((table) => [
+        table.before ?? '',
+        table.after ?? '',
+        ...table.rows.flat(),
+      ]),
+    ];
+    expect(everyWord.length).toBeGreaterThan(20);
+    for (const words of everyWord) {
+      expect(words).not.toMatch(/[{}]|undefined|NaN/);
+    }
+  });
+
+  it('gives the engine’s salaries and one-decimal rates at each step', () => {
+    const all = view()
+      .groups.flatMap((group) => group.notes.map((n) => n.words))
+      .join('\n');
+    expect(view().intro[0]).toContain('from about 7.6%');
+    expect(view().intro[0]).toContain('to 45.8% above $267,639');
+    expect(view().intro[0]).toContain('38.6% at $500,000');
+    expect(all).toContain('From about $24,445 the rate is 22.4%');
+    expect(all).toContain('From about $40,521 the rate rises to 26.4%');
+    expect(all).toContain('From about $67,190 the rate is 35.4%');
+    expect(all).toContain('falls to 34.1%');
+    expect(all).toContain('32.3%');
+    expect(all).toContain('29.5% at $85,000');
+    expect(all).toContain('From about $126,202 the rate is 36.9%');
+    expect(all).toContain('From about $182,567 the rate is 37.3%');
+    expect(all).toContain('From about $190,597 the rate is 42.2%');
+    expect(all).toContain('From about $259,609 the rate falls to 41.8%');
+    expect(all).toContain('From about $267,639 the line is straight');
+  });
+
+  it('has the Yukon and federal bracket rows, with salaries read from the engine’s edges', () => {
+    const [federal, yukon] = view().tables;
+    expect(federal?.rows[0]).toEqual([
+      '$0',
+      '14%',
+      'tax starts at about $24,445',
+      '22.4%',
+    ]);
+    expect(federal?.rows[1]).toEqual(['$58,523', '20.5%', '$67,190', '35.4%']);
+    expect(federal?.rows[4]).toEqual(['$258,482', '33%', '$267,639', '45.8%']);
+    expect(yukon?.rows[0]).toEqual([
+      '$0',
+      '6.4%',
+      'tax starts at about $24,445',
+      '22.4%',
+    ]);
+    expect(yukon?.rows[1]).toEqual(['$58,523', '9%', '$67,190', '35.4%']);
+    expect(yukon?.rows[3]).toEqual(['$181,440', '12.8%', '$190,597', '42.2%']);
+    expect(yukon?.rows[4]?.slice(0, 2)).toEqual(['$500,000', '15%']);
+    expect(yukon?.rows).toHaveLength(5);
+  });
+
+  it('names a cause form for every note and links the Yukon form', () => {
+    for (const group of ratesPageText['ca-yt']?.groups ?? []) {
+      for (const n of group.notes)
+        expect(n.forms.length, n.text).toBeGreaterThan(0);
+    }
+    expect(causeChip('yt428').href).toBe('/forms/yt428/');
+    expect(causeChip('yt428').label).toBe('Form YT428');
+  });
+
+  it('takes every salary the page names from an engine edge, to the dollar', () => {
+    const { edges } = ytSweep();
+    const firsts = edges.map((edge) => edge[2]);
+    const all = [
+      ...view().groups.flatMap((group) => group.notes.map((n) => n.words)),
+      ...view().tables.flatMap((table) => table.rows.flat()),
+    ].join('\n');
+    // Every salary after "from about" is the first salary at a new rate.
+    for (const match of all.matchAll(/from about \$([\d,]+)/g)) {
+      const salary = (match[1] ?? '').replace(/,/g, '');
+      expect(firsts, salary).toContain(salary);
+    }
+    // Each bracket starts at the edge after its taxable income: both brackets of a pair start at one salary.
+    for (const salary of ['67190', '126202', '190597', '267639']) {
+      expect(firsts, salary).toContain(salary);
+    }
+  });
+
+  it('has a sample point at the first salary of every change of the rate, so the step is drawn', () => {
+    const points = ytSweep().points;
+    for (const [, , first] of ytSweep().edges) {
+      expect(
+        points.some((point) => point[0] === `${first}.00`),
+        first,
+      ).toBe(true);
+    }
+  });
+
+  it('puts the last group heading just above the salary where the top rate starts', () => {
+    const groups = ratesPageText['ca-yt']?.groups ?? [];
+    const last = groups[groups.length - 1]?.heading ?? '';
+    const top = ytSweep().edges.at(-1)?.[2] ?? '';
+    const gap = subtractAmounts(last.replace(/\D/g, ''), top);
+    expect(compareAmounts(gap, '0')).toBeGreaterThanOrEqual(0);
+    expect(compareAmounts(gap, '1000')).toBeLessThan(0);
+  });
+
+  it('types no dollar or cents figure in a note or a table cell', () => {
+    const text = ratesPageText['ca-yt'];
+    const lines = [
+      ...(text?.intro ?? []).map((n) => n.text),
+      ...(text?.howToRead ?? []).map((n) => n.text),
+      ...(text?.groups ?? []).flatMap((g) => g.notes.map((n) => n.text)),
+      ...(text?.tables ?? []).flatMap((t) => [
+        t.before?.text ?? '',
+        t.after?.text ?? '',
+        ...t.rows.flat(),
+      ]),
+    ];
+    for (const line of lines) expect(line).not.toMatch(/\$\d|\d cents/);
+    expect(text?.title.length).toBeLessThan(64);
+    expect(text?.description.length).toBeLessThan(160);
+  });
+});
+
+describe('the Northwest Territories rates page', () => {
+  const ntSweep = () => {
+    const found = fullHubCharts(['ca-nt']).provinces[0];
+    if (!found) throw new Error('no sweep');
+    return found;
+  };
+  const view = () => {
+    const found = ratesPageView('ca-nt', ntSweep());
+    if (!found) throw new Error('no view');
+    return found;
+  };
+  const everyWord = () => [
+    ...view().intro,
+    ...view().howToRead,
+    ...view().groups.flatMap((group) => group.notes.map((note) => note.words)),
+    ...view().tables.flatMap((table) => [
+      table.before ?? '',
+      table.after ?? '',
+      ...table.rows.flat(),
+    ]),
+  ];
+
+  it('fills every figure from the sweep and leaves no brace behind', () => {
+    expect(everyWord().length).toBeGreaterThan(20);
+    for (const words of everyWord()) {
+      expect(words).not.toMatch(/[{}]|undefined|NaN/);
+    }
+  });
+
+  it('opens with the engine’s figures', () => {
+    expect(view().intro[0]).toContain(
+      'from about 7.6% once you pay into the Canada Pension Plan (from $3,500) to 47.1% above $267,639.',
+    );
+    expect(view().intro[0]).toContain('to 39.6% at $500,000');
+  });
+
+  it('says where tax starts in the first row of each bracket table', () => {
+    const [federal, territory] = view().tables;
+    expect(federal?.rows[0]).toEqual([
+      '$0',
+      '14%',
+      'tax starts at about $24,445',
+      '17.7%',
+    ]);
+    expect(territory?.rows[0]).toEqual([
+      '$0',
+      '5.9%',
+      'tax starts at about $24,783',
+      '22.0%',
+    ]);
+  });
+
+  it('has the four Northwest Territories brackets and the five federal ones, at the engine’s salaries', () => {
+    const [federal, territory] = view().tables;
+    expect(federal?.rows).toHaveLength(5);
+    expect(territory?.rows).toEqual([
+      ['$0', '5.9%', 'tax starts at about $24,783', '22.0%'],
+      ['$53,003', '8.6%', '$61,615', '28.6%'],
+      ['$106,009', '12.2%', '$115,166', '32.7%'],
+      ['$172,346', '14.05%', '$181,503', '40.1%'],
+    ]);
+    expect(federal?.rows[1]).toEqual(['$58,523', '20.5%', '$67,190', '35.1%']);
+    expect(federal?.rows[4]).toEqual(['$258,482', '33%', '$267,639', '47.1%']);
+  });
+
+  it('says where the northern residents deduction stops growing', () => {
+    const all = everyWord().join('\n');
+    expect(all).toContain('From about $40,521 the rate is 26%');
+    expect(all).toContain('above $40,521 it stays at a set amount');
+  });
+
+  it('reads the top rate at the top bracket, and what you keep from it', () => {
+    const last = view().groups[view().groups.length - 1];
+    const top = last?.notes[last.notes.length - 1]?.words ?? '';
+    expect(top).toContain('straight at 47.1%');
+    expect(top).toContain('rate, 33%, starts at a taxable income of $258,482');
+    expect(top).toContain('you keep 53%');
+  });
+
+  it('names every salary where the rate changes after the pension plan starts', () => {
+    const all = everyWord().join('\n');
+    for (const [, , settled] of ntSweep().edges) {
+      if (compareAmounts(settled, '3500') <= 0) continue;
+      const dollars = settled.replace(/\B(?=(\d{3})+$)/g, ',');
+      expect(all, settled).toContain(`$${dollars}`);
+    }
+  });
+
+  it('draws every change of the rate as a step: the next sample point after each edge is within $2 of it', () => {
+    const points = ntSweep().points;
+    for (const [, moves] of ntSweep().edges) {
+      const at = points.findIndex((point) => point[0] === `${moves}.00`);
+      expect(at, moves).toBeGreaterThanOrEqual(0);
+      const next = points[at + 1]?.[0] ?? '0';
+      expect(
+        compareAmounts(subtractAmounts(next, moves), '2'),
+        `${moves} then ${next}`,
+      ).toBeLessThanOrEqual(0);
+    }
+  });
+
+  it('puts the last group heading at the salary the federal top bracket starts at', () => {
+    const groups = ratesPageText['ca-nt']?.groups ?? [];
+    const heading = (groups[groups.length - 1]?.heading ?? '').replace(
+      /\D/g,
+      '',
+    );
+    const edges = ntSweep().edges;
+    const last = edges[edges.length - 1];
+    const gap = subtractAmounts(heading, last?.[2] ?? '0');
+    expect(compareAmounts(gap, '0')).toBeGreaterThanOrEqual(0);
+    expect(compareAmounts(gap, '1000')).toBeLessThan(0);
+  });
+
+  it('names a cause form for every note, and links the Northwest Territories form page', () => {
+    for (const group of ratesPageText['ca-nt']?.groups ?? []) {
+      for (const note of group.notes) {
+        expect(note.forms.length, note.text).toBeGreaterThan(0);
+      }
+    }
+    expect(causeChip('nt428').label).toBe('Form NT428');
+    expect(causeChip('nt428').href).toBe('/forms/nt428/');
+  });
+
+  it('types no dollar figure or cents figure in a note or a table cell', () => {
+    const text = ratesPageText['ca-nt'];
+    const typed = [
+      ...(text?.intro ?? []).map((note) => note.text),
+      ...(text?.howToRead ?? []).map((note) => note.text),
+      ...(text?.groups ?? []).flatMap((group) =>
+        group.notes.map((note) => note.text),
+      ),
+      ...(text?.tables ?? []).flatMap((table) => [
+        table.before?.text ?? '',
+        table.after?.text ?? '',
+        ...table.rows.flat(),
+      ]),
+    ];
+    for (const line of typed) {
+      expect(line).not.toMatch(/\$\d|\d cents/);
+    }
+  });
+
+  it('keeps the tab title under 64 characters and the description under 160', () => {
+    const text = ratesPageText['ca-nt'];
+    expect(text?.title.length).toBeLessThan(64);
+    expect(text?.description.length).toBeLessThan(160);
+  });
+});
+
+describe('the Nunavut rates page', () => {
+  const nuSweep = () => {
+    const found = fullHubCharts(['ca-nu']).provinces[0];
+    if (!found) throw new Error('no sweep');
+    return found;
+  };
+  const view = () => {
+    const found = ratesPageView('ca-nu', nuSweep());
+    if (!found) throw new Error('no view');
+    return found;
+  };
+  const everyWord = () => [
+    ...view().intro,
+    ...view().howToRead,
+    ...view().groups.flatMap((group) => group.notes.map((note) => note.words)),
+    ...view().tables.flatMap((table) => [
+      table.before ?? '',
+      table.after ?? '',
+      ...table.rows.flat(),
+    ]),
+  ];
+
+  it('fills every figure from the sweep and leaves no brace behind', () => {
+    expect(everyWord().length).toBeGreaterThan(20);
+    for (const words of everyWord()) {
+      expect(words).not.toMatch(/[{}]|undefined|NaN/);
+    }
+  });
+
+  it('opens with the engine’s figures to one decimal', () => {
+    expect(view().intro[0]).toContain(
+      'from about 7.6% once you pay into the Canada Pension Plan (from $3,500) to 44.5% above $267,639.',
+    );
+    expect(view().intro[0]).toContain('to 37.2% at $500,000');
+    expect(view().intro[0]).not.toMatch(/\d+\.\d\d%/);
+  });
+
+  it('says where tax starts in the first row of each bracket table', () => {
+    const [federal, nunavut] = view().tables;
+    expect(federal?.rows[0]).toEqual([
+      '$0',
+      '14%',
+      'tax starts at about $24,445',
+      '17.7%',
+    ]);
+    expect(nunavut?.rows[0]).toEqual([
+      '$0',
+      '4%',
+      'tax starts at about $26,795',
+      '20.7%',
+    ]);
+  });
+
+  it('puts every bracket salary where the engine’s edge is, with the northern residents deduction counted', () => {
+    const [federal, nunavut] = view().tables;
+    expect(federal?.rows.map((row) => row[2])).toEqual([
+      'tax starts at about $24,445',
+      '$67,190',
+      '$126,202',
+      '$190,598',
+      '$267,639',
+    ]);
+    expect(nunavut?.rows.map((row) => row[2])).toEqual([
+      'tax starts at about $26,795',
+      '$64,441',
+      '$120,759',
+      '$190,598',
+    ]);
+    expect(nunavut?.rows[1]).toEqual(['$55,801', '7%', '$64,441', '27.2%']);
+  });
+
+  it('says where the northern residents deduction stops growing', () => {
+    const words = view().groups.flatMap((group) =>
+      group.notes.map((note) => note.words),
+    );
+    expect(words.join(' ')).toContain('From about $40,521 the rate is 24.2%');
+  });
+
+  it('reads the top rate at the top bracket, and what you keep from it', () => {
+    const last = view().groups[view().groups.length - 1];
+    const top = last?.notes[last.notes.length - 1]?.words ?? '';
+    expect(top).toContain('straight at 44.5%');
+    expect(top).toContain('taxable income of $258,482');
+    expect(top).toContain('you keep 55.5%');
+  });
+
+  it('puts each derived bracket salary inside an engine edge', () => {
+    const { edges } = nuSweep();
+    for (const salary of [
+      '64441',
+      '67190',
+      '120759',
+      '126202',
+      '190598',
+      '267639',
+    ]) {
+      const edge = edges.find(
+        (found) =>
+          compareAmounts(found[1], salary) <= 0 &&
+          compareAmounts(salary, found[2]) <= 0,
+      );
+      expect(edge, salary).toBeDefined();
+    }
+  });
+
+  it('puts the last group heading at the salary the top federal bracket starts at', () => {
+    const groups = ratesPageText['ca-nu']?.groups ?? [];
+    const heading = (groups[groups.length - 1]?.heading ?? '').replace(
+      /\D/g,
+      '',
+    );
+    const gap = subtractAmounts(heading, '267639');
+    expect(compareAmounts(gap, '0')).toBeGreaterThanOrEqual(0);
+    expect(compareAmounts(gap, '1000')).toBeLessThan(0);
+  });
+
+  it('names a cause form for every note, and links the Nunavut form page', () => {
+    for (const group of ratesPageText['ca-nu']?.groups ?? []) {
+      for (const note of group.notes) {
+        expect(note.forms.length, note.text).toBeGreaterThan(0);
+      }
+    }
+    expect(causeChip('nu428').label).toBe('Form NU428');
+    expect(causeChip('nu428').href).toBe('/forms/nu428/');
+  });
+
+  it('types no dollar figure or cents figure in a note or a table cell', () => {
+    const text = ratesPageText['ca-nu'];
+    const typed = [
+      ...(text?.intro ?? []).map((note) => note.text),
+      ...(text?.howToRead ?? []).map((note) => note.text),
+      ...(text?.groups ?? []).flatMap((group) =>
+        group.notes.map((note) => note.text),
+      ),
+      ...(text?.tables ?? []).flatMap((table) => [
+        table.before?.text ?? '',
+        table.after?.text ?? '',
+        ...table.rows.flat(),
+      ]),
+    ];
+    for (const line of typed) {
+      expect(line).not.toMatch(/\$\d|\d cents/);
+    }
+  });
+
+  it('keeps the tab title under 64 characters and the description under 160', () => {
+    const text = ratesPageText['ca-nu'];
+    expect(text?.title.length).toBeLessThan(64);
+    expect(text?.description.length).toBeLessThan(160);
   });
 });

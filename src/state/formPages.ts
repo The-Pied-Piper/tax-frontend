@@ -18,6 +18,9 @@ import { nl428 } from './forms/nl428';
 import { nb428 } from './forms/nb428';
 import { ns428 } from './forms/ns428';
 import { pe428 } from './forms/pe428';
+import { yt428 } from './forms/yt428';
+import { nt428 } from './forms/nt428';
+import { nu428 } from './forms/nu428';
 import { scheduleB } from './forms/scheduleB';
 import { scheduleF } from './forms/scheduleF';
 import { tp1 } from './forms/tp1';
@@ -45,6 +48,9 @@ export const formPages: FormPageSpec[] = [
   nb428,
   ns428,
   pe428,
+  yt428,
+  nt428,
+  nu428,
   scheduleB,
   scheduleF,
   tp1,

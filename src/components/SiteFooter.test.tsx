@@ -69,6 +69,9 @@ describe.each(['light', 'dark'] as const)(
         ['Nova Scotia', '/ca-ns/'],
         ['Prince Edward Island', '/ca-pe/'],
         ['Québec', '/ca-qc/'],
+        ['Yukon', '/ca-yt/'],
+        ['Northwest Territories', '/ca-nt/'],
+        ['Nunavut', '/ca-nu/'],
         ['Contact us', '/contact-us/'],
       ]);
       expect(
@@ -86,6 +89,9 @@ describe.each(['light', 'dark'] as const)(
         'Nova Scotia',
         'Prince Edward Island',
         'Québec',
+        'Yukon',
+        'Northwest Territories',
+        'Nunavut',
       ]);
     });
 
@@ -112,7 +118,7 @@ describe.each(['light', 'dark'] as const)(
         ]),
       ).toEqual([
         ['About', 3],
-        ['Provinces', 10],
+        ['Provinces', 13],
         ['Help', 1],
       ]);
     });

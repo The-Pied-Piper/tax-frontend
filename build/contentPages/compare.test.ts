@@ -80,6 +80,9 @@ describe('the written compare page', () => {
       (li) => li.textContent,
     );
     expect(bars).toEqual([
+      `${names['ca-nu']}$57,633.77`,
+      `${names['ca-nt']}$56,781.15`,
+      `${names['ca-yt']}$56,723.83`,
       `${names['ca-bc']}$54,348.15`,
       `${names['ca-ab']}$54,107.20`,
       `${names['ca-on']}$53,786.25`,
@@ -114,6 +117,9 @@ describe('the written compare page', () => {
         a.getAttribute('href'),
       ),
     ).toEqual([
+      '/ca-nu/',
+      '/ca-nt/',
+      '/ca-yt/',
       '/ca-bc/',
       '/ca-ab/',
       '/ca-on/',
@@ -141,6 +147,9 @@ describe('the written compare page', () => {
       '/ca-nb/',
       '/ca-ns/',
       '/ca-pe/',
+      '/ca-yt/',
+      '/ca-nt/',
+      '/ca-nu/',
     ]);
   });
 

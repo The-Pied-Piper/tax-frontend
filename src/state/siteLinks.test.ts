@@ -83,7 +83,7 @@ describe('footer targets', () => {
     expect(METHODOLOGY_SLUG).toBe('methodology');
   });
 
-  it('lists Ontario, Alberta, British Columbia, Manitoba, Saskatchewan, Newfoundland and Labrador, New Brunswick, Nova Scotia, Prince Edward Island and Québec, in that order', () => {
+  it('lists Ontario, Alberta, British Columbia, Manitoba, Saskatchewan, Newfoundland and Labrador, New Brunswick, Nova Scotia, Prince Edward Island, Québec, Yukon, the Northwest Territories and Nunavut, in that order', () => {
     expect([...FOOTER_PROVINCE_SLUGS]).toEqual([
       'ca-on',
       'ca-ab',
@@ -95,6 +95,9 @@ describe('footer targets', () => {
       'ca-ns',
       'ca-pe',
       'ca-qc',
+      'ca-yt',
+      'ca-nt',
+      'ca-nu',
     ]);
   });
 

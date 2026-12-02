@@ -136,6 +136,9 @@ describe('a form page', () => {
       ['Nova Scotia forms and salary pages', '/ca-ns/'],
       ['Prince Edward Island forms and salary pages', '/ca-pe/'],
       ['Québec forms and salary pages', '/ca-qc/'],
+      ['Yukon forms and salary pages', '/ca-yt/'],
+      ['Northwest Territories forms and salary pages', '/ca-nt/'],
+      ['Nunavut forms and salary pages', '/ca-nu/'],
       ['How we calculate', '/methodology/'],
       ['See an Ontario $70,000 example', '/ca-on/70000/'],
     ]);
@@ -166,6 +169,9 @@ describe('a form page', () => {
         ['Nova Scotia forms and salary pages', '/ca-ns/'],
         ['Prince Edward Island forms and salary pages', '/ca-pe/'],
         ['Québec forms and salary pages', '/ca-qc/'],
+        ['Yukon forms and salary pages', '/ca-yt/'],
+        ['Northwest Territories forms and salary pages', '/ca-nt/'],
+        ['Nunavut forms and salary pages', '/ca-nu/'],
         ['How we calculate', '/methodology/'],
       ]);
     },
