@@ -33,6 +33,9 @@ describe('ratesPageView', () => {
       'ca-ns',
       'ca-pe',
       'ca-qc',
+      'ca-yt',
+      'ca-nt',
+      'ca-nu',
     ]);
   });
 

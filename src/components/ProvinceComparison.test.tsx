@@ -31,6 +31,9 @@ describe('ProvinceComparison at the start', () => {
   it('shows take-home pay at $70,000, lowest tax and contributions first, every province once', () => {
     show();
     expect(barTexts()).toEqual([
+      `${names['ca-nu']}$57,633.77`,
+      `${names['ca-nt']}$56,781.15`,
+      `${names['ca-yt']}$56,723.83`,
       `${names['ca-bc']}$54,348.15`,
       `${names['ca-ab']}$54,107.20`,
       `${names['ca-on']}$53,786.25`,
@@ -96,6 +99,9 @@ describe('the highlighted province and the links', () => {
       .flatMap((bar) => within(bar).queryAllByRole('link'))
       .map((link) => [link.textContent, link.getAttribute('href')]);
     expect(links).toEqual([
+      [names['ca-nu'], '/ca-nu/'],
+      [names['ca-nt'], '/ca-nt/'],
+      [names['ca-yt'], '/ca-yt/'],
       [names['ca-bc'], '/ca-bc/'],
       [names['ca-on'], '/ca-on/'],
       [names['ca-sk'], '/ca-sk/'],
@@ -126,6 +132,9 @@ describe('the measure toggle', () => {
     show();
     fireEvent.click(measure(copy.measures.takenOff));
     expect(barTexts()).toEqual([
+      `${names['ca-nu']}$12,366.23`,
+      `${names['ca-nt']}$13,218.85`,
+      `${names['ca-yt']}$13,276.17`,
       `${names['ca-bc']}$15,651.85`,
       `${names['ca-ab']}$15,892.80`,
       `${names['ca-on']}$16,213.75`,
@@ -149,6 +158,9 @@ describe('the measure toggle', () => {
     show();
     fireEvent.click(measure(copy.measures.averageRate));
     expect(barTexts()).toEqual([
+      `${names['ca-nu']}17.7%`,
+      `${names['ca-nt']}18.9%`,
+      `${names['ca-yt']}19%`,
       `${names['ca-bc']}22.4%`,
       `${names['ca-ab']}22.7%`,
       `${names['ca-on']}23.2%`,
@@ -183,6 +195,9 @@ describe('the salary controls', () => {
       ),
     ).toBeInTheDocument();
     expect(barTexts()).toEqual([
+      `${names['ca-nu']}$27,276.33`,
+      `${names['ca-nt']}$27,145.90`,
+      `${names['ca-yt']}$27,111.27`,
       `${names['ca-bc']}$26,254.39`,
       `${names['ca-on']}$26,236.88`,
       `${names['ca-ab']}$26,123.66`,
@@ -230,14 +245,17 @@ describe('the bars', () => {
     show();
     expect(widths()).toEqual([
       '100%',
-      '99.6%',
-      '99%',
-      '96.9%',
-      '95.8%',
-      '95.5%',
-      '95.1%',
-      '94.5%',
-      '92.9%',
+      '98.5%',
+      '98.4%',
+      '94.3%',
+      '93.9%',
+      '93.3%',
+      '91.4%',
+      '90.3%',
+      '90.1%',
+      '89.7%',
+      '89.2%',
+      '87.6%',
     ]);
   });
 
@@ -247,7 +265,7 @@ describe('the bars', () => {
     const mine = rows.filter((row) => row.hasAttribute('aria-current'));
     const others = rows.filter((row) => !row.hasAttribute('aria-current'));
     expect(mine).toHaveLength(1);
-    expect(others).toHaveLength(8);
+    expect(others).toHaveLength(11);
     expect(new Set(others.map((row) => row.className)).size).toBe(1);
     expect(mine[0]?.className).not.toBe(others[0]?.className);
   });
@@ -344,20 +362,23 @@ describe('the bars link to the page of the salary shown', () => {
     const hrefs = () =>
       bars().map((bar) => within(bar).getByRole('link').getAttribute('href'));
     expect(
-      within(bars()[0] as HTMLElement)
+      within(bars()[3] as HTMLElement)
         .getByRole('link')
         .getAttribute('aria-label'),
     ).toBe(
       'British Columbia: Take-home pay $54,348.15 for a $70,000 salary. Open the British Columbia page for this salary.',
     );
     expect(
-      within(bars()[1] as HTMLElement)
+      within(bars()[4] as HTMLElement)
         .getByRole('link')
         .getAttribute('aria-label'),
     ).toBe(
       'Alberta: Take-home pay $54,107.20 for a $70,000 salary. Open the Alberta hub page.',
     );
     expect(hrefs()).toEqual([
+      '/ca-nu/',
+      '/ca-nt/',
+      '/ca-yt/',
       '/ca-bc/70000/',
       '/ca-ab/',
       '/ca-on/',
