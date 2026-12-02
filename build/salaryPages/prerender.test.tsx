@@ -355,6 +355,9 @@ describe('renderSiteFooter (the static footer of the home page)', () => {
       '/ca-ns/',
       '/ca-pe/',
       '/ca-qc/',
+      '/ca-yt/',
+      '/ca-nt/',
+      '/ca-nu/',
       '/contact-us/',
     ]);
     expect(document.body).toHaveTextContent(strings.footer);

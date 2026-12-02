@@ -180,6 +180,9 @@ describe('salaryPages closeBundle', () => {
         'ca-ns/tax-rates',
         'ca-pe/tax-rates',
         'ca-qc/tax-rates',
+        'ca-yt/tax-rates',
+        'ca-nt/tax-rates',
+        'ca-nu/tax-rates',
         // The compare page is written whenever a province has salary pages.
         'compare-provinces',
       ]),
@@ -255,6 +258,8 @@ describe('salaryPages closeBundle', () => {
       '/ca-nb/',
       '/ca-nl/',
       '/ca-ns/',
+      '/ca-nt/',
+      '/ca-nu/',
       '/ca-on/',
       '/ca-on/30000/',
       '/ca-on/35000/',
@@ -262,6 +267,7 @@ describe('salaryPages closeBundle', () => {
       '/ca-pe/',
       '/ca-qc/',
       '/ca-sk/',
+      '/ca-yt/',
       '/compare-provinces/',
       '/contact-us/',
       '/forms/ab428/',
@@ -273,6 +279,8 @@ describe('salaryPages closeBundle', () => {
       '/forms/nb428/',
       '/forms/nl428/',
       '/forms/ns428/',
+      '/forms/nt428/',
+      '/forms/nu428/',
       '/forms/on428-a/',
       '/forms/on428/',
       '/forms/pe428/',
@@ -288,13 +296,14 @@ describe('salaryPages closeBundle', () => {
       '/forms/t2204/',
       '/forms/t4/',
       '/forms/tp1/',
+      '/forms/yt428/',
       '/methodology/',
       '/privacy/',
     ]);
 
     const sitemap = await readFile(join(root, 'dist', 'sitemap.xml'), 'utf8');
     const urls = sitemap.match(/<url>[\s\S]*?<\/url>/g) ?? [];
-    expect(urls).toHaveLength(42);
+    expect(urls).toHaveLength(48);
     for (const url of urls) {
       expect(url).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
     }
