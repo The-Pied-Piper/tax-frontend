@@ -5,7 +5,7 @@ import { createElement } from 'react';
 import { SiteFooter } from '../../src/components/SiteFooter';
 import { FOOTER_PROVINCE_SLUGS } from '../../src/state/siteLinks';
 import { strings } from '../../src/strings';
-import { tmpDirs, template } from '../../src/test/generatedSite';
+import { tmpDirs, template, siteUrl } from '../../src/test/generatedSite';
 import { rewriteHome } from './home';
 import { renderSiteFooter } from './prerender';
 
@@ -134,5 +134,63 @@ describe('rewriteHome (dist/index.html)', () => {
     const dir = outDir();
     writeFileSync(join(dir, 'index.html'), '<html><body></body></html>');
     await expect(rewriteHome(dir, renderSiteFooter)).rejects.toThrow(/main/);
+  });
+});
+
+describe('rewriteHome structured data', () => {
+  async function withSite() {
+    const dir = outDir();
+    writeFileSync(join(dir, 'index.html'), template);
+    await rewriteHome(dir, renderSiteFooter, siteUrl);
+    const html = readFileSync(join(dir, 'index.html'), 'utf8');
+    const page = new DOMParser().parseFromString(html, 'text/html');
+    const blocks = [
+      ...page.querySelectorAll('script[type="application/ld+json"]'),
+    ];
+    return { dir, html, page, blocks };
+  }
+
+  it('writes no structured data without the site address', async () => {
+    const { html } = await home();
+    expect(html).not.toContain('ld+json');
+  });
+
+  it('writes one valid block in the head: organization, website, calculator', async () => {
+    const { page, blocks } = await withSite();
+    expect(blocks).toHaveLength(1);
+    expect(blocks[0]?.parentElement?.tagName).toBe('HEAD');
+    const graph = JSON.parse(blocks[0]?.textContent ?? '') as {
+      '@context': string;
+      '@graph': { '@type': string; '@id': string; [key: string]: unknown }[];
+    };
+    expect(graph['@context']).toBe('https://schema.org');
+    expect(graph['@graph'].map((n) => n['@type'])).toEqual([
+      'Organization',
+      'WebSite',
+      'WebApplication',
+    ]);
+    const app = graph['@graph'][2];
+    expect(app?.name).toBe(page.title);
+    expect(app?.description).toBe(
+      page.querySelector('meta[name="description"]')?.getAttribute('content'),
+    );
+    expect(app?.url).toBe(`${siteUrl}/`);
+    expect(app?.isAccessibleForFree).toBe(true);
+  });
+
+  it('only names addresses on the site', async () => {
+    const { blocks } = await withSite();
+    const text = blocks[0]?.textContent ?? '';
+    for (const found of text.match(/https?:\/\/[^"]+/g) ?? []) {
+      if (found.startsWith('https://schema.org')) continue;
+      expect(found.startsWith(`${siteUrl}/`), found).toBe(true);
+    }
+  });
+
+  it('is idempotent: a second call leaves exactly one block and the same bytes', async () => {
+    const { dir, html } = await withSite();
+    await rewriteHome(dir, renderSiteFooter, siteUrl);
+    const again = readFileSync(join(dir, 'index.html'), 'utf8');
+    expect(again).toBe(html);
   });
 });
