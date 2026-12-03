@@ -180,7 +180,7 @@ export function salaryPages(
           siteUrl,
         });
         const sweeps = provinceSweeps(figures.sweeps, built, list);
-        await rewriteHome(outDir, renderSiteFooter);
+        await rewriteHome(outDir, renderSiteFooter, siteUrl);
         const rates = ratesPages(new Set(sweeps.map((sweep) => sweep.slug)));
         const compare = comparePage(sweeps);
         // Every page's footer links to the compare page, so a build without it would leave a broken link.
