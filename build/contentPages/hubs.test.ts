@@ -337,8 +337,8 @@ describe('hubChartBlocks', () => {
     expect(() => hubChartBlocks([bad])).toThrow('does not pass the data guard');
   });
 
-  it('keeps ten full provinces under the size cap', () => {
-    const ten = [
+  it('keeps every full province and territory under the size cap', () => {
+    const all = [
       'ca-on',
       'ca-ab',
       'ca-bc',
@@ -349,8 +349,11 @@ describe('hubChartBlocks', () => {
       'ca-ns',
       'ca-pe',
       'ca-qc',
+      'ca-yt',
+      'ca-nt',
+      'ca-nu',
     ].map((slug) => sweepOf(slug, 370));
-    const block = hubChartBlocks(ten).get('ca-on') ?? '';
+    const block = hubChartBlocks(all).get('ca-on') ?? '';
     expect(block.length).toBeLessThan(MAX_HUB_CHARTS_CHARS);
   });
 

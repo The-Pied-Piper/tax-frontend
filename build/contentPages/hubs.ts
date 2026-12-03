@@ -66,8 +66,8 @@ export function hubPages(
   });
 }
 
-/** The most a hub's chart data block may weigh, in characters of JSON: growing it is a decision. */
-export const MAX_HUB_CHARTS_CHARS = 300000;
+/** The most a hub's chart data block may weigh, in characters of JSON: growing it is a decision. Raised from 300,000 to 400,000 when Yukon, the Northwest Territories and Nunavut joined the ten provinces (all thirteen weighed 357,255 characters). */
+export const MAX_HUB_CHARTS_CHARS = 400000;
 
 /**
  * The data block of each hub that has a sweep, by hub slug: every province's sweep in
