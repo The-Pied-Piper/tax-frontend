@@ -18,6 +18,7 @@ function unescapeHtml(text: string): string {
     .replace(/&quot;/g, '"')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
+    .replace(/&#39;|&apos;/g, "'")
     .replace(/&amp;/g, '&');
 }
 
