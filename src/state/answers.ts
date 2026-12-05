@@ -52,7 +52,14 @@ function readOne(
   const copy = strings.optionalQuestions;
   if (isMoneyField(field)) {
     const value = dollarsText(text);
-    return value === null ? { problem: copy.dollars.invalid } : { value };
+    if (value !== null) return { value };
+    const unsigned = dollarsText(text.trim().replace(/^-/, ''));
+    return {
+      problem:
+        text.trim().startsWith('-') && unsigned !== null
+          ? copy.amountNegative
+          : copy.amountInvalid,
+    };
   }
   const value = wholeNumber(text);
   switch (field) {

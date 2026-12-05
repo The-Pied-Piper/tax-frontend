@@ -52,10 +52,10 @@ describe('OptionalQuestions, home groups', () => {
     ).toBe(
       screen.getByText(strings.optionalQuestions.toggle).closest('details'),
     );
-    const yourHome = screen.getByText(home.toggle).closest('details');
+    const yourHome = screen.getByText(home.heading).closest('details');
     expect(yourHome).not.toHaveAttribute('open');
-    const rent = screen.getByText(home.rent).closest('details');
-    const own = screen.getByText(home.own).closest('details');
+    const rent = screen.getByText(home.rentGroup).closest('details');
+    const own = screen.getByText(home.ownGroup).closest('details');
     expect(rent).not.toHaveAttribute('open');
     expect(own).not.toHaveAttribute('open');
     expect(rent).toContainElement(
@@ -103,16 +103,16 @@ describe('OptionalQuestions, home groups', () => {
     );
     for (const name of [
       strings.optionalQuestions.toggle,
-      home.toggle,
-      home.own,
+      home.heading,
+      home.ownGroup,
     ]) {
       expect(screen.getByText(name).closest('details')).toHaveAttribute('open');
     }
     expect(screen.getByRole('alert')).toHaveTextContent('Enter days');
-    await user.click(screen.getByText(home.own));
-    expect(screen.getByText(home.own).closest('details')).not.toHaveAttribute(
-      'open',
-    );
+    await user.click(screen.getByText(home.ownGroup));
+    expect(
+      screen.getByText(home.ownGroup).closest('details'),
+    ).not.toHaveAttribute('open');
   });
 });
 

@@ -96,8 +96,8 @@ export function questionViews(
       case 'homeowner_credit_advance':
         return {
           ...common,
-          label: copy.creditAdvance.label,
-          hint: copy.creditAdvance.hint,
+          label: copy.taxAdvance.label,
+          hint: copy.taxAdvance.hint,
           maxLength: DOLLARS_LENGTH,
           decimal: true,
         };

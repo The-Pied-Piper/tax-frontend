@@ -148,7 +148,6 @@ describe('readAnswers', () => {
       '$9000',
       '9,000',
       '9000.505',
-      '-5',
       '.5',
       '5.',
       'lots',
@@ -157,8 +156,11 @@ describe('readAnswers', () => {
       expect(
         readAnswers(ALL, { school_taxes_paid: text }, 2025).problems,
         text,
-      ).toEqual({ school_taxes_paid: copy.dollars.invalid });
+      ).toEqual({ school_taxes_paid: copy.amountInvalid });
     }
+    expect(readAnswers(ALL, { rent_paid: '-5' }, 2025).problems).toEqual({
+      rent_paid: copy.amountNegative,
+    });
   });
 
   it('names days at the address outside 1 to the days of the year or not whole', () => {

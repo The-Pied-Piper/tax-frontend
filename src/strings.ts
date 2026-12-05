@@ -499,40 +499,6 @@ export const strings = {
       invalid: (maxDays: number) =>
         `Enter a whole number of days from 1 to ${String(maxDays)}.`,
     },
-    // Manitoba's home questions, grouped under "Your home". DRAFT wording
-    // pending the copy thread's CRA check (tax-frontend #387 has none for Manitoba).
-    home: {
-      toggle: 'Your home',
-      rent: 'Rent',
-      own: 'Own',
-    },
-    dollars: {
-      invalid:
-        'Enter the amount in dollars as a plain number with up to two decimals, like 9000 or 9000.50.',
-    },
-    rentPaid: {
-      label: (taxYear: number) => `Rent you paid in ${String(taxYear)}`,
-      hint: 'The total rent you paid for your home in Manitoba. Leave blank if you did not rent. Give the months below too: without them no rent credit is counted.',
-    },
-    rentMonthsManitoba: {
-      hint: 'Leave blank if you did not rent. Count a month only if you qualified and lived at the address for more than half of its days, and did not share the home with its owner.',
-    },
-    schoolTaxes: {
-      label: (taxYear: number) =>
-        `School taxes on your home for ${String(taxYear)}`,
-      hint: 'The school taxes on your property tax statement, minus the advance below if the statement shows one, or minus any amount credited to your property tax account for a late-designation of your home. Leave blank if you did not own your home. Give the days below too: without them no homeowner credit is counted.',
-    },
-    creditAdvance: {
-      label: 'Homeowners credit advance on your property tax statement',
-      hint: 'Leave blank if the statement shows none. If your property tax account was credited for a late-designation of your home, enter that credit here too.',
-    },
-    daysAtAddress: {
-      label: (taxYear: number) =>
-        `Days you lived in your home in ${String(taxYear)}`,
-      hint: 'Count the days you qualified for the credit. Leave blank if you did not own your home; without it no homeowner credit is counted.',
-      invalid: (maxDays: number) =>
-        `Enter a whole number of days from 1 to ${String(maxDays)}.`,
-    },
     basedOn: {
       lead: 'Based on:',
       rentPaid: (amount: string) => `rent paid ${amount}`,

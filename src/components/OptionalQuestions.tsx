@@ -91,7 +91,7 @@ export function OptionalQuestions({ questions, blocked = 0, onChange }: Props) {
     group,
     members: questions.filter((q) => q.group === group),
   })).filter((g) => g.members.length > 0);
-  const groupTitle = { rent: copy.home.rent, own: copy.home.own };
+  const groupTitle = { rent: copy.home.rentGroup, own: copy.home.ownGroup };
   return (
     <Disclosure summary={copy.toggle} blocked={blocked}>
       <div className={styles.questions}>
@@ -99,7 +99,7 @@ export function OptionalQuestions({ questions, blocked = 0, onChange }: Props) {
         {plain.map(field)}
         {home.length > 0 && (
           <div className={styles.home}>
-            <Disclosure summary={copy.home.toggle} blocked={blocked}>
+            <Disclosure summary={copy.home.heading} blocked={blocked}>
               <div className={styles.questions}>
                 {home.map((g) => (
                   <div className={styles.group} key={g.group}>
