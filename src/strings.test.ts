@@ -120,3 +120,81 @@ describe('the province comparison copy', () => {
     }
   });
 });
+
+describe('the optional question copy', () => {
+  const copy = strings.optionalQuestions;
+
+  it('is the approved wording, word for word', () => {
+    expect(copy.toggle).toBe('Make it more accurate (optional)');
+    expect(copy.intro).toBe(
+      'You can leave any question blank. If you leave them all blank, you get the same estimate as before, from your salary alone.',
+    );
+    expect(copy.birthYear.label).toBe('Year you were born');
+    expect(copy.birthYear.hint).toBe(
+      'For example 1958. Used for the tax credit for people 65 or older at the end of the year. Also used for pension plan payments, which are not taken in a year you are under 18, or 70 or older for the whole year.',
+    );
+    expect(copy.birthYear.invalid).toBe(
+      'Enter the year you were born as four digits, like 1958.',
+    );
+    expect(copy.birthYear.outOfRange(2025)).toBe(
+      'Enter a year from 1900 to 2025.',
+    );
+    expect(copy.rentMonths.label(2025)).toBe('Months you paid rent in 2025');
+    expect(copy.rentMonths.hint).toBe(
+      'Leave blank if you did not rent. You need at least 6 months of rent paid to someone you are not related to.',
+    );
+    expect(copy.rentMonths.invalid).toBe(
+      'Enter a whole number of months from 0 to 12.',
+    );
+    expect(copy.territoryDays.label(2025)).toBe(
+      'Days you lived in the territory in 2025',
+    );
+    expect(copy.territoryDays.hint).toBe(
+      'Leave blank for the whole year. We then assume you lived there all year in a home of your own, rented is fine, and that no one else in your household claims this deduction.',
+    );
+    expect(copy.territoryDays.invalid(365)).toBe(
+      'Enter a whole number of days from 0 to 365.',
+    );
+    expect(copy.basedOn.lead).toBe('Based on:');
+    expect(copy.basedOn.born('1958')).toBe('born 1958');
+    expect(copy.basedOn.rentMonths(1)).toBe('rent paid for 1 month');
+    expect(copy.basedOn.rentMonths(12)).toBe('rent paid for 12 months');
+    expect(copy.basedOn.territoryDays(1)).toBe('lived in the territory 1 day');
+    expect(copy.basedOn.territoryDays(200)).toBe(
+      'lived in the territory 200 days',
+    );
+    expect(copy.basedOn.back).toBe('Back to salary only');
+    expect(copy.paid.returnBenefits.heading).toBe('Paid to you when you file');
+    expect(copy.paid.returnBenefits.note).toBe(
+      'Not part of take-home. These credits come off the tax you owe when you file. If they are more than the tax you owe, the rest comes back to you as a refund.',
+    );
+    expect(copy.paid.otherBenefits.heading).toBe(
+      'Paid to you separately after you file',
+    );
+    expect(copy.paid.otherBenefits.note).toBe(
+      'Not part of take-home. The tax agency works these out from your tax return and pays them to you on their own, not as part of your refund.',
+    );
+    expect(copy.paid.rentCreditNote).toBe(
+      'A rent credit does not change your take-home. It comes off the tax you owe when you file, and any extra is refunded to you.',
+    );
+  });
+
+  it('breaks no copy rule and keeps every sentence to 40 words or fewer', () => {
+    const texts = [
+      ...everyString(copy),
+      copy.birthYear.outOfRange(2025),
+      copy.rentMonths.label(2025),
+      copy.territoryDays.label(2025),
+      copy.territoryDays.invalid(365),
+      copy.basedOn.born('1958'),
+      copy.basedOn.rentMonths(12),
+      copy.basedOn.territoryDays(200),
+    ];
+    for (const text of texts) {
+      for (const [name, rule] of copyRules) {
+        expect(text, name).not.toMatch(rule);
+      }
+      expect(longestSentence(text), text).toBeLessThanOrEqual(40);
+    }
+  });
+});
