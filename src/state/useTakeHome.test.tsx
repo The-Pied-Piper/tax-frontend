@@ -418,6 +418,37 @@ describe('useTakeHome optional answers', () => {
     expect(hook.result.current.questions[0]?.value).toBe('');
   });
 
+  it('goes back for the place, year and salary of the answer on screen, not of the edited form', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setAnswer('birth_year', '1950');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    act(() => {
+      hook.result.current.setJurisdictionCode('CA-NU');
+      hook.result.current.setSalary('90000');
+    });
+    act(() => {
+      hook.result.current.backToSalaryOnly();
+    });
+    await waitFor(() => {
+      expect(computeTakeHomeCalculation).toHaveBeenCalledTimes(2);
+    });
+    expect(computeTakeHomeCalculation.mock.calls[1]?.[0]).toMatchObject({
+      jurisdiction_code: 'CA-ON',
+      year: 2025,
+    });
+    await waitFor(() => {
+      expect(hook.result.current.values.jurisdictionCode).toBe('CA-ON');
+    });
+    expect(hook.result.current.values.salary).toBe('70000.00');
+  });
+
   it('asks nothing on a pre-built salary page', () => {
     const { client } = fakeClient();
     const { result } = renderHook(() =>

@@ -303,19 +303,24 @@ export function useTakeHome(
     setRequest((r) => (r.status === 'error' ? { status: 'idle' } : r));
   }
 
-  function run(texts: AnswerTexts, replace = false) {
-    const check = checkSalary(values.salary);
+  function run(texts: AnswerTexts, replace = false, target?: FormValues) {
+    const form = target ?? values;
+    const check = checkSalary(form.salary);
     setSalaryCheck(check);
     const read =
-      values.year === null
+      form.year === null
         ? { used: {}, problems: {} }
-        : readAnswers(asked, texts, values.year);
+        : readAnswers(
+            seed ? [] : registry.questions(form.jurisdictionCode, form.year),
+            texts,
+            form.year,
+          );
     setAnswerProblems(read.problems);
     if (Object.keys(read.problems).length > 0)
       setBlockedByAnswers((n) => n + 1);
     if (
       check !== 'ok' ||
-      values.year === null ||
+      form.year === null ||
       Object.keys(read.problems).length > 0 ||
       request.status === 'loading'
     ) {
@@ -323,8 +328,9 @@ export function useTakeHome(
     }
     // Going back to salary only drops the answers only once the request is on its way.
     if (replace) setAnswers(texts);
-    const jurisdictionCode = values.jurisdictionCode;
-    const year = values.year;
+    if (target) setValues(target);
+    const jurisdictionCode = form.jurisdictionCode;
+    const year = form.year;
     const jurisdictionName =
       jurisdictions.find((j) => j.code === jurisdictionCode)?.name ??
       jurisdictionCode;
@@ -338,7 +344,7 @@ export function useTakeHome(
       .computeTakeHomeCalculation({
         jurisdiction_code: jurisdictionCode,
         year,
-        salary: values.salary.trim(),
+        salary: form.salary.trim(),
         language_code: languageCode,
         include_trace: true,
         ...read.used,
@@ -369,9 +375,18 @@ export function useTakeHome(
     run(answers);
   }
 
-  /** Drops every optional answer and asks again with the salary alone. */
+  /**
+   * Drops every optional answer and asks again, for the place, year and salary
+   * the answer on screen is for (the form is put back to them).
+   */
   function backToSalaryOnly() {
-    run({}, true);
+    if (request.status !== 'success') return;
+    const { asked: card, response } = request;
+    run({}, true, {
+      jurisdictionCode: card.jurisdictionCode,
+      year: card.year,
+      salary: response.salary,
+    });
   }
 
   const failure =
