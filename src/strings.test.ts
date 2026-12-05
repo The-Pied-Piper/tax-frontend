@@ -205,32 +205,32 @@ describe('the Manitoba home question copy', () => {
       ownGroup: 'Own',
     });
     expect(copy.rentMonthsManitoba.hint).toBe(
-      'Leave blank if you did not rent. Count a month only if you qualified and lived there for more than half of it. Do not count a month if you shared the home with its owner. Only one person can claim a home for a month.',
+      'Leave blank if you did not rent. Count a month only if you qualified and lived there for more than half of it. Do not count a month if you shared the home with its owner or also claimed it as an owner. If you rented more than one home, add the months together. Only one person can claim a home for a month. Without the months, no rent credit is counted.',
     );
     expect(copy.rentPaid.label(2025)).toBe('Rent you paid in 2025');
     expect(copy.rentPaid.hint).toBe(
-      'The total rent you paid for your home in Manitoba, in dollars. If you rented more than one home, add them up. Leave blank if you did not rent.',
+      'The total rent you paid for your home in Manitoba, in dollars. If you rented more than one home, add them up. In a personal care home, enter half of the daily fees you did not claim as a medical expense. Leave blank if you did not rent. Give the months too, or no rent credit is counted.',
     );
     expect(copy.schoolTaxes.label(2025)).toBe(
       'School taxes for your home in 2025',
     );
     expect(copy.schoolTaxes.hint).toBe(
-      'The school taxes on your property tax statement, in dollars, minus the advance shown there, if any, or minus the credit added to your tax account for a late designation of your principal residence. Enter that advance in the next question. If you owned more than one home, add them up. Leave blank if you did not own your principal residence. If you have a spouse or common-law partner, only one of you can claim.',
+      'The school taxes on your property tax statement, in dollars, minus the advance shown there, if any, or minus the credit added to your tax account for a late designation of your principal residence. Enter that advance in the next question. If part of the property is farm or business, use only the part for your home. If you owned two homes in the year, include only the taxes for the time you lived in each. If you own a mobile home, other amounts may apply. Leave blank if you did not own your principal residence. If you have a spouse or common-law partner, only one of you can claim for the same home. Give the days too, or no homeowner credit is counted.',
     );
     expect(copy.taxAdvance.label).toBe(
       'Homeowners credit advance on your property tax statement',
     );
     expect(copy.taxAdvance.hint).toBe(
-      'The advance shown on your statement, in dollars, or the credit added to your tax account for a late designation of your principal residence. Leave blank if you did not get one.',
+      'The advance shown on your statement, in dollars, or the credit added to your tax account for a late designation of your principal residence. If you owned the home for only part of the year, enter only the part for the time you owned it. If you got advances on more than one home, add those parts together. Leave blank if you did not get one.',
     );
     expect(copy.daysAtAddress.label(2025)).toBe(
       'Days in 2025 that you qualified for the homeowners credit',
     );
     expect(copy.daysAtAddress.hint).toBe(
-      'Whole days, up to the days in the year. If you owned more than one home, add up the days for each.',
+      'The number of days in the year you qualified for this home. If you owned more than one home, add up the days for each. Without the days, no homeowner credit is counted.',
     );
     expect(copy.daysAtAddress.invalid(365)).toBe(
-      'Enter a whole number of days from 0 to 365.',
+      'Enter a whole number of days from 1 to 365.',
     );
     expect(copy.amountInvalid).toBe(
       'Enter the amount in dollars as a plain number with up to two decimals, like 1200 or 1200.50.',
