@@ -126,12 +126,10 @@ describe('the optional question copy', () => {
 
   it('is the approved wording, word for word', () => {
     expect(copy.toggle).toBe('Make it more accurate (optional)');
-    expect(copy.intro).toBe(
-      'You can leave any question blank, and a blank answer is simply not used.',
-    );
+    expect(copy.intro).toBe('You can leave any question blank.');
     expect(copy.birthYear.label).toBe('Year you were born');
     expect(copy.birthYear.hint).toBe(
-      'Used for the tax credit for people 65 or older at the end of the year, and for pension plan payments, which start the month after you turn 18 and stop when you turn 70.',
+      'Used for the tax credit for people 65 or older at the end of the year, and for pension plan payments, which start the month after you turn 18 and stop after the month you turn 70.',
     );
     expect(copy.birthYear.invalid).toBe(
       'Enter the year you were born as four digits, like 1958.',
@@ -150,7 +148,7 @@ describe('the optional question copy', () => {
       'Days you lived in the territory in 2025',
     );
     expect(copy.territoryDays.hint).toBe(
-      'Leave blank for the whole year. Whatever you enter, we assume you lived there in a home of your own, rented is fine, and that no one else in your household claims the northern residents deduction for it. You need at least 6 months in a row to claim it.',
+      'Leave blank for the whole year. Whatever you enter, we assume you lived there in a home of your own, rented is fine, and that no one else in your household claims the northern residents deduction for it.',
     );
     expect(copy.territoryDays.invalid(365)).toBe(
       'Enter a whole number of days from 0 to 365.',
