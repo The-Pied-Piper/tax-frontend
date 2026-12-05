@@ -476,7 +476,7 @@ export const strings = {
     schoolTaxes: {
       label: (taxYear: number) =>
         `School taxes for your home in ${String(taxYear)}`,
-      hint: 'The school taxes on your property tax statement, in dollars, minus the advance shown there, if any, or minus the credit added to your tax account for a late designation of your principal residence. Enter that advance in the next question. Leave blank if you did not own your principal residence. If you have a spouse or common-law partner, only one of you can claim.',
+      hint: 'The school taxes on your property tax statement, in dollars, minus the advance shown there, if any, or minus the credit added to your tax account for a late designation of your principal residence. Enter that advance in the next question. If you owned more than one home, add them up. Leave blank if you did not own your principal residence. If you have a spouse or common-law partner, only one of you can claim.',
     },
     taxAdvance: {
       label: 'Homeowners credit advance on your property tax statement',
@@ -485,7 +485,7 @@ export const strings = {
     daysAtAddress: {
       label: (taxYear: number) =>
         `Days in ${String(taxYear)} that you qualified for the homeowners credit`,
-      hint: 'Whole days, up to the days in the year.',
+      hint: 'Whole days, up to the days in the year. If you owned more than one home, add up the days for each.',
       invalid: (maxDays: number) =>
         `Enter a whole number of days from 0 to ${String(maxDays)}.`,
     },

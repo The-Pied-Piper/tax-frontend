@@ -215,7 +215,7 @@ describe('the Manitoba home question copy', () => {
       'School taxes for your home in 2025',
     );
     expect(copy.schoolTaxes.hint).toBe(
-      'The school taxes on your property tax statement, in dollars, minus the advance shown there, if any, or minus the credit added to your tax account for a late designation of your principal residence. Enter that advance in the next question. Leave blank if you did not own your principal residence. If you have a spouse or common-law partner, only one of you can claim.',
+      'The school taxes on your property tax statement, in dollars, minus the advance shown there, if any, or minus the credit added to your tax account for a late designation of your principal residence. Enter that advance in the next question. If you owned more than one home, add them up. Leave blank if you did not own your principal residence. If you have a spouse or common-law partner, only one of you can claim.',
     );
     expect(copy.taxAdvance.label).toBe(
       'Homeowners credit advance on your property tax statement',
@@ -227,7 +227,7 @@ describe('the Manitoba home question copy', () => {
       'Days in 2025 that you qualified for the homeowners credit',
     );
     expect(copy.daysAtAddress.hint).toBe(
-      'Whole days, up to the days in the year.',
+      'Whole days, up to the days in the year. If you owned more than one home, add up the days for each.',
     );
     expect(copy.daysAtAddress.invalid(365)).toBe(
       'Enter a whole number of days from 0 to 365.',
