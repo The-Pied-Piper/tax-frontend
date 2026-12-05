@@ -5,6 +5,7 @@ import {
   FeedbackTimeoutError,
 } from './feedbackClient';
 import { feedbackBaseUrl } from './config';
+import { problemBody } from '../test/feedbackFetch';
 
 function answer(status: number, body: unknown): typeof fetch {
   return vi.fn(() =>
@@ -73,18 +74,15 @@ describe('createFeedbackClient', () => {
   });
 
   it('throws the service reason and its field violations on a 422', async () => {
-    const fetcher = answer(422, {
-      type: '/problems/invalid-argument',
-      title: 'Invalid argument',
-      status: 422,
-      detail: 'Please remove the links and try again.',
-      violations: [
+    const fetcher = answer(
+      422,
+      problemBody(422, 'Please remove the links and try again.', [
         {
           field: 'message',
           description: 'Please remove the links and try again.',
         },
-      ],
-    });
+      ]),
+    );
     const sent = createFeedbackClient({ fetch: fetcher }).send('bug', {
       message: 'x',
     });
@@ -103,12 +101,7 @@ describe('createFeedbackClient', () => {
   it('throws the status on a 429, and on an answer that is not JSON', async () => {
     await expect(
       createFeedbackClient({
-        fetch: answer(429, {
-          type: '/problems/resource-exhausted',
-          title: 'Too many messages',
-          status: 429,
-          detail: 'slow down',
-        }),
+        fetch: answer(429, problemBody(429, 'slow down')),
       }).send('bug', {}),
     ).rejects.toMatchObject({
       status: 429,

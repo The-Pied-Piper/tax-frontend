@@ -37,13 +37,25 @@ export const received = () =>
 export const removed = () =>
   new Response(JSON.stringify({ status: 'done' }), { status: 200 });
 
-export const failure = (status: number, message: string) =>
-  new Response(
-    JSON.stringify({
-      type: 'about:blank',
-      title: 'X',
-      status,
-      detail: message,
-    }),
-    { status },
-  );
+/** An RFC 9457 error body as the feedback service sends it, with its field reasons when it has any. */
+export const problemBody = (
+  status: number,
+  detail: string,
+  violations?: { field: string; description: string }[],
+) => ({
+  type: '/problems/invalid-argument',
+  title: 'Error',
+  status,
+  detail,
+  ...(violations ? { violations } : {}),
+});
+
+export const failure = (
+  status: number,
+  message: string,
+  violations?: { field: string; description: string }[],
+) =>
+  new Response(JSON.stringify(problemBody(status, message, violations)), {
+    status,
+    headers: { 'Content-Type': 'application/problem+json' },
+  });
