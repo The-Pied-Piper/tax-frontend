@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import type { AnswerField } from '../adapters';
 import type { QuestionView } from '../state/optionalQuestions';
 import { strings } from '../strings';
@@ -13,9 +13,16 @@ type Props = {
 // hook. Closed by default, so the form is the one it always was.
 export function OptionalQuestions({ questions, onChange }: Props) {
   const id = useId();
+  const [opened, setOpened] = useState(false);
   if (questions.length === 0) return null;
   return (
-    <details className={styles.more}>
+    // A problem opens the section, so the reason Calculate did nothing is never hidden.
+    <details
+      open={opened || questions.some((q) => q.problem !== null)}
+      onToggle={(e) => {
+        setOpened(e.currentTarget.open);
+      }}
+    >
       <summary className={styles.summary}>
         {strings.optionalQuestions.toggle}
       </summary>

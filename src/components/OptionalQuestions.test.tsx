@@ -62,4 +62,16 @@ describe('OptionalQuestions', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Enter a year');
     expect(box).toHaveAccessibleDescription('A hint Enter a year');
   });
+
+  it('opens by itself when an answer has a problem, so the reason is never hidden', () => {
+    render(
+      <OptionalQuestions
+        questions={[{ ...birth, problem: 'Enter a year' }]}
+        onChange={() => undefined}
+      />,
+    );
+    expect(
+      screen.getByText(strings.optionalQuestions.toggle).closest('details'),
+    ).toHaveAttribute('open');
+  });
 });

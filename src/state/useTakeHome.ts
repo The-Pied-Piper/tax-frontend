@@ -28,7 +28,7 @@ import {
   type AnswerTexts,
   type UsedAnswers,
 } from './answers';
-import { questionViews, type QuestionView } from './optionalQuestions';
+import { questionViews } from './optionalQuestions';
 
 type Jurisdictions = ListJurisdictionsResponse['jurisdictions'];
 
@@ -200,8 +200,6 @@ function keepFields(texts: AnswerTexts, keep: readonly AnswerField[]) {
   return kept;
 }
 
-export type { QuestionView };
-
 export function useTakeHome(
   client: ApiClient = defaultClient,
   registry: AdapterRegistry = adapters,
@@ -303,7 +301,7 @@ export function useTakeHome(
     setRequest((r) => (r.status === 'error' ? { status: 'idle' } : r));
   }
 
-  function run(texts: AnswerTexts) {
+  function run(texts: AnswerTexts, replace = false) {
     const check = checkSalary(values.salary);
     setSalaryCheck(check);
     const read =
@@ -319,6 +317,8 @@ export function useTakeHome(
     ) {
       return;
     }
+    // Going back to salary only drops the answers only once the request is on its way.
+    if (replace) setAnswers(texts);
     const jurisdictionCode = values.jurisdictionCode;
     const year = values.year;
     const jurisdictionName =
@@ -367,8 +367,7 @@ export function useTakeHome(
 
   /** Drops every optional answer and asks again with the salary alone. */
   function backToSalaryOnly() {
-    setAnswers({});
-    run({});
+    run({}, true);
   }
 
   const failure =
