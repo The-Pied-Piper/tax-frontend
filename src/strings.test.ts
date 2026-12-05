@@ -127,11 +127,11 @@ describe('the optional question copy', () => {
   it('is the approved wording, word for word', () => {
     expect(copy.toggle).toBe('Make it more accurate (optional)');
     expect(copy.intro).toBe(
-      'You can leave any question blank. If you leave them all blank, you get the same estimate as before, from your salary alone.',
+      'You can leave any question blank, and a blank answer is simply not used.',
     );
     expect(copy.birthYear.label).toBe('Year you were born');
     expect(copy.birthYear.hint).toBe(
-      'For example 1958. Used for the tax credit for people 65 or older at the end of the year. Also used for pension plan payments, which are not taken in a year you are under 18, or 70 or older for the whole year.',
+      'Used for the tax credit for people 65 or older at the end of the year, and for pension plan payments, which start the month after you turn 18 and stop when you turn 70.',
     );
     expect(copy.birthYear.invalid).toBe(
       'Enter the year you were born as four digits, like 1958.',
@@ -150,7 +150,7 @@ describe('the optional question copy', () => {
       'Days you lived in the territory in 2025',
     );
     expect(copy.territoryDays.hint).toBe(
-      'Leave blank for the whole year. We then assume you lived there all year in a home of your own, rented is fine, and that no one else in your household claims this deduction.',
+      'Leave blank for the whole year. Whatever you enter, we assume you lived there in a home of your own, rented is fine, and that no one else in your household claims the northern residents deduction for it. You need at least 6 months in a row to claim it.',
     );
     expect(copy.territoryDays.invalid(365)).toBe(
       'Enter a whole number of days from 0 to 365.',
@@ -168,11 +168,9 @@ describe('the optional question copy', () => {
     expect(copy.paid.returnBenefits.note).toBe(
       'Not part of take-home. These credits come off the tax you owe when you file. If they are more than the tax you owe, the rest comes back to you as a refund.',
     );
-    expect(copy.paid.otherBenefits.heading).toBe(
-      'Paid to you separately after you file',
-    );
+    expect(copy.paid.otherBenefits.heading).toBe('Other benefits you may get');
     expect(copy.paid.otherBenefits.note).toBe(
-      'Not part of take-home. The tax agency works these out from your tax return and pays them to you on their own, not as part of your refund.',
+      'Not part of take-home. These benefits are worked out from your tax return, so you need to file one to get them.',
     );
     expect(copy.paid.rentCreditNote).toBe(
       'A rent credit does not change your take-home. It comes off the tax you owe when you file, and any extra is refunded to you.',

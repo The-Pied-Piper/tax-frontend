@@ -444,14 +444,14 @@ export const strings = {
       'Enter the salary as a plain number with up to two decimals, like 70000 or 70000.50.',
     salaryZero: 'Enter a salary above zero.',
   },
-  // Optional questions under the form (tax_frontend #387). Every answer may be left blank.
+  // Optional questions under the form Every answer may be left blank.
   optionalQuestions: {
     toggle: 'Make it more accurate (optional)',
     intro:
-      'You can leave any question blank. If you leave them all blank, you get the same estimate as before, from your salary alone.',
+      'You can leave any question blank, and a blank answer is simply not used.',
     birthYear: {
       label: 'Year you were born',
-      hint: 'For example 1958. Used for the tax credit for people 65 or older at the end of the year. Also used for pension plan payments, which are not taken in a year you are under 18, or 70 or older for the whole year.',
+      hint: 'Used for the tax credit for people 65 or older at the end of the year, and for pension plan payments, which start the month after you turn 18 and stop when you turn 70.',
       invalid: 'Enter the year you were born as four digits, like 1958.',
       outOfRange: (taxYear: number) =>
         `Enter a year from 1900 to ${String(taxYear)}.`,
@@ -464,7 +464,7 @@ export const strings = {
     territoryDays: {
       label: (taxYear: number) =>
         `Days you lived in the territory in ${String(taxYear)}`,
-      hint: 'Leave blank for the whole year. We then assume you lived there all year in a home of your own, rented is fine, and that no one else in your household claims this deduction.',
+      hint: 'Leave blank for the whole year. Whatever you enter, we assume you lived there in a home of your own, rented is fine, and that no one else in your household claims the northern residents deduction for it. You need at least 6 months in a row to claim it.',
       invalid: (maxDays: number) =>
         `Enter a whole number of days from 0 to ${String(maxDays)}.`,
     },
@@ -481,16 +481,16 @@ export const strings = {
           : `lived in the territory ${String(days)} days`,
       back: 'Back to salary only',
     },
-    // Headings for the lists of money paid on top of take-home. One pass for
-    // tax-frontend #269 as well, so both tickets use these words.
+    // Headings for the lists of money paid on top of take-home. The return
+    // benefits and other benefits lists both use these words.
     paid: {
       returnBenefits: {
         heading: 'Paid to you when you file',
         note: 'Not part of take-home. These credits come off the tax you owe when you file. If they are more than the tax you owe, the rest comes back to you as a refund.',
       },
       otherBenefits: {
-        heading: 'Paid to you separately after you file',
-        note: 'Not part of take-home. The tax agency works these out from your tax return and pays them to you on their own, not as part of your refund.',
+        heading: 'Other benefits you may get',
+        note: 'Not part of take-home. These benefits are worked out from your tax return, so you need to file one to get them.',
       },
       rentCreditNote:
         'A rent credit does not change your take-home. It comes off the tax you owe when you file, and any extra is refunded to you.',
