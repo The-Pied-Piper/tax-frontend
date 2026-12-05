@@ -63,15 +63,37 @@ describe('OptionalQuestions', () => {
     expect(box).toHaveAccessibleDescription('A hint Enter a year');
   });
 
-  it('opens by itself when an answer has a problem, so the reason is never hidden', () => {
-    render(
+  it('opens each time a press is stopped, even after it was closed by hand', async () => {
+    const user = userEvent.setup();
+    const bad = [{ ...birth, problem: 'Enter a year' }];
+    const { rerender } = render(
       <OptionalQuestions
-        questions={[{ ...birth, problem: 'Enter a year' }]}
+        questions={bad}
+        blocked={0}
         onChange={() => undefined}
       />,
     );
-    expect(
-      screen.getByText(strings.optionalQuestions.toggle).closest('details'),
-    ).toHaveAttribute('open');
+    const details = screen
+      .getByText(strings.optionalQuestions.toggle)
+      .closest('details');
+    expect(details).not.toHaveAttribute('open');
+    rerender(
+      <OptionalQuestions
+        questions={bad}
+        blocked={1}
+        onChange={() => undefined}
+      />,
+    );
+    expect(details).toHaveAttribute('open');
+    await user.click(screen.getByText(strings.optionalQuestions.toggle));
+    expect(details).not.toHaveAttribute('open');
+    rerender(
+      <OptionalQuestions
+        questions={bad}
+        blocked={2}
+        onChange={() => undefined}
+      />,
+    );
+    expect(details).toHaveAttribute('open');
   });
 });

@@ -32,6 +32,8 @@ type Props = {
   canSubmit: boolean;
   /** The optional boxes under the salary; none on a pre-built salary page. */
   questions?: readonly QuestionView[];
+  /** Goes up each time an answer's problem stopped a press of Calculate. */
+  questionsBlocked?: number;
   onAnswerChange?: (field: AnswerField, text: string) => void;
   onJurisdictionChange: (code: string) => void;
   onYearChange: (year: number) => void;
@@ -54,6 +56,7 @@ export function SalaryForm({
   showProgress = false,
   canSubmit,
   questions = [],
+  questionsBlocked,
   onAnswerChange,
   onJurisdictionChange,
   onYearChange,
@@ -215,7 +218,11 @@ export function SalaryForm({
       </div>
       {onAnswerChange && (
         <div className={styles.fieldWide}>
-          <OptionalQuestions questions={questions} onChange={onAnswerChange} />
+          <OptionalQuestions
+            questions={questions}
+            blocked={questionsBlocked}
+            onChange={onAnswerChange}
+          />
         </div>
       )}
       <button

@@ -219,6 +219,8 @@ export function useTakeHome(
   // The optional answers, as typed. Kept in memory only: never in the address, never stored.
   const [answers, setAnswers] = useState<AnswerTexts>({});
   const [answerProblems, setAnswerProblems] = useState<AnswerProblems>({});
+  // Counts the presses of Calculate an answer's problem stopped, so the form can open its section each time.
+  const [blockedByAnswers, setBlockedByAnswers] = useState(0);
   const [payPeriod, setPayPeriod] = useState<PayPeriod>('annually');
   const [request, setRequest] = useState<RequestState>(
     seed?.request ?? { status: 'idle' },
@@ -309,6 +311,8 @@ export function useTakeHome(
         ? { used: {}, problems: {} }
         : readAnswers(asked, texts, values.year);
     setAnswerProblems(read.problems);
+    if (Object.keys(read.problems).length > 0)
+      setBlockedByAnswers((n) => n + 1);
     if (
       check !== 'ok' ||
       values.year === null ||
@@ -387,6 +391,7 @@ export function useTakeHome(
       answerProblems,
       values.year ?? now().getFullYear(),
     ),
+    blockedByAnswers,
     setAnswer,
     backToSalaryOnly,
     payPeriod,

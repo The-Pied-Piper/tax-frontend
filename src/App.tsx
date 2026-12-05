@@ -99,6 +99,7 @@ export function App({ client, registry, initial, clock }: Props) {
       loading={page.request.status === 'loading'}
       showProgress={answerFirst}
       questions={page.questions}
+      questionsBlocked={page.blockedByAnswers}
       // A pre-built salary page stays salary-only: it draws no optional boxes.
       onAnswerChange={answerFirst ? undefined : page.setAnswer}
       onJurisdictionChange={page.setJurisdictionCode}

@@ -1275,6 +1275,12 @@ describe('the optional questions on the calculator page', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(
       optionalCopy.birthYear.outOfRange(2025),
     );
+    // Closed by hand, a second press opens the section again with the reason.
+    const toggle = screen.getByText(optionalCopy.toggle);
+    await user.click(toggle);
+    expect(toggle.closest('details')).not.toHaveAttribute('open');
+    await user.click(calculateOptional());
+    expect(toggle.closest('details')).toHaveAttribute('open');
   });
 });
 

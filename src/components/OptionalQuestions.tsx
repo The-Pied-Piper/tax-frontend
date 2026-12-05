@@ -6,19 +6,26 @@ import styles from './OptionalQuestions.module.css';
 
 type Props = {
   questions: readonly QuestionView[];
+  /** Goes up each time a press of Calculate was stopped by an answer; the section opens on each. */
+  blocked?: number;
   onChange: (field: AnswerField, text: string) => void;
 };
 
 // Display only: the boxes, their words and problems come ready from the page
 // hook. Closed by default, so the form is the one it always was.
-export function OptionalQuestions({ questions, onChange }: Props) {
+export function OptionalQuestions({ questions, blocked = 0, onChange }: Props) {
   const id = useId();
   const [opened, setOpened] = useState(false);
+  const [seenBlocked, setSeenBlocked] = useState(blocked);
+  if (blocked !== seenBlocked) {
+    // A stopped press opens the section, even after it was closed by hand, so the reason is never hidden.
+    setSeenBlocked(blocked);
+    setOpened(true);
+  }
   if (questions.length === 0) return null;
   return (
-    // A problem opens the section, so the reason Calculate did nothing is never hidden.
     <details
-      open={opened || questions.some((q) => q.problem !== null)}
+      open={opened}
       onToggle={(e) => {
         setOpened(e.currentTarget.open);
       }}
