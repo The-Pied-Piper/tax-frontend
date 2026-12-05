@@ -74,22 +74,16 @@ describe('createFeedbackClient', () => {
 
   it('throws the service reason and its field violations on a 422', async () => {
     const fetcher = answer(422, {
-      error: {
-        code: 422,
-        status: 'INVALID_ARGUMENT',
-        message: 'Please remove the links and try again.',
-        details: [
-          {
-            '@type': 'type.googleapis.com/google.rpc.BadRequest',
-            fieldViolations: [
-              {
-                field: 'message',
-                description: 'Please remove the links and try again.',
-              },
-            ],
-          },
-        ],
-      },
+      type: '/problems/invalid-argument',
+      title: 'Invalid argument',
+      status: 422,
+      detail: 'Please remove the links and try again.',
+      violations: [
+        {
+          field: 'message',
+          description: 'Please remove the links and try again.',
+        },
+      ],
     });
     const sent = createFeedbackClient({ fetch: fetcher }).send('bug', {
       message: 'x',
@@ -110,7 +104,10 @@ describe('createFeedbackClient', () => {
     await expect(
       createFeedbackClient({
         fetch: answer(429, {
-          error: { code: 429, status: 'X', message: 'slow down' },
+          type: '/problems/resource-exhausted',
+          title: 'Too many messages',
+          status: 429,
+          detail: 'slow down',
         }),
       }).send('bug', {}),
     ).rejects.toMatchObject({

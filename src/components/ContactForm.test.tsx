@@ -209,19 +209,13 @@ describe('the Contact us form', () => {
     const refused = () =>
       new Response(
         JSON.stringify({
-          error: {
-            code: 422,
-            status: 'INVALID_ARGUMENT',
-            message: 'refused',
-            details: [
-              {
-                '@type': 'x',
-                fieldViolations: [
-                  { field: 'message', description: 'The service says no.' },
-                ],
-              },
-            ],
-          },
+          type: '/problems/invalid-argument',
+          title: 'Invalid argument',
+          status: 422,
+          detail: 'refused',
+          violations: [
+            { field: 'message', description: 'The service says no.' },
+          ],
         }),
         { status: 422 },
       );

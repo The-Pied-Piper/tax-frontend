@@ -39,6 +39,11 @@ export const removed = () =>
 
 export const failure = (status: number, message: string) =>
   new Response(
-    JSON.stringify({ error: { code: status, status: 'X', message } }),
+    JSON.stringify({
+      type: 'about:blank',
+      title: 'X',
+      status,
+      detail: message,
+    }),
     { status },
   );
