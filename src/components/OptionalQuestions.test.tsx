@@ -33,6 +33,31 @@ const daysBox: QuestionView = {
   problem: null,
 };
 
+describe('OptionalQuestions, long hints', () => {
+  it('keeps a short hint under its box and closes a long one under "More about this question"', async () => {
+    const user = userEvent.setup();
+    const long = 'A long explanation. '.repeat(12);
+    render(
+      <OptionalQuestions
+        questions={[birth, { ...daysBox, hint: long }]}
+        onChange={() => undefined}
+      />,
+    );
+    await user.click(screen.getByText(strings.optionalQuestions.toggle));
+    expect(screen.getByText('A hint').closest('details')).toBe(
+      screen.getByText(strings.optionalQuestions.toggle).closest('details'),
+    );
+    const more = screen.getByText(strings.optionalQuestions.moreHelp);
+    const help = more.closest('details');
+    expect(help).not.toHaveAttribute('open');
+    expect(help).toHaveTextContent(long.trim());
+    const box = screen.getByLabelText('Days at home', { selector: 'input' });
+    expect(box).toHaveAccessibleDescription(long.trim());
+    await user.click(more);
+    expect(help).toHaveAttribute('open');
+  });
+});
+
 describe('OptionalQuestions, home groups', () => {
   const home = strings.optionalQuestions.home;
 

@@ -41,6 +41,9 @@ function Disclosure({
   );
 }
 
+/** A hint longer than this many characters is shown as closed help under its box. */
+const LONG_HINT = 160;
+
 const GROUP_ORDER: readonly HomeGroup[] = ['rent', 'own'];
 
 // Display only: the boxes, their words and problems come ready from the page
@@ -74,9 +77,19 @@ export function OptionalQuestions({ questions, blocked = 0, onChange }: Props) {
             aria-describedby={q.problem ? `${hintId} ${errorId}` : hintId}
           />
         </div>
-        <span id={hintId} className={styles.hint}>
-          {q.hint}
-        </span>
+        {q.hint.length > LONG_HINT ? (
+          // A long explanation stays closed until asked for, so the form stays short.
+          <details className={styles.help}>
+            <summary className={styles.helpSummary}>{copy.moreHelp}</summary>
+            <span id={hintId} className={styles.hint}>
+              {q.hint}
+            </span>
+          </details>
+        ) : (
+          <span id={hintId} className={styles.hint}>
+            {q.hint}
+          </span>
+        )}
         {q.problem && (
           <p id={errorId} className={styles.error} role="alert">
             {q.problem}

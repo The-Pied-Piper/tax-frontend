@@ -447,6 +447,8 @@ export const strings = {
   // Optional questions under the form. Every answer may be left blank.
   optionalQuestions: {
     toggle: 'Make it more accurate (optional)',
+    // Opens a long explanation under a question.
+    moreHelp: 'More about this question',
     intro: 'You can leave any question blank.',
     birthYear: {
       label: 'Year you were born',

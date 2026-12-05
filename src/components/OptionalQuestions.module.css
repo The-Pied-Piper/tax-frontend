@@ -161,3 +161,24 @@ details[open] > .summary::after {
     grid-template-columns: 1fr;
   }
 }
+
+.help {
+  min-width: 0;
+}
+
+.helpSummary {
+  font-size: 13px;
+  color: var(--faint);
+  cursor: pointer;
+  border-radius: var(--radius-control);
+}
+
+.helpSummary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.help > .hint {
+  display: block;
+  margin-top: 6px;
+}
