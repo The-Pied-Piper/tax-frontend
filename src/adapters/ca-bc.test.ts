@@ -19,6 +19,13 @@ describe('British Columbia adapter', () => {
     expect(adapters.find('CA-BC', 2025)?.jurisdictionCode).toBe('CA-BC');
   });
 
+  it('asks birth year and months of rent paid', () => {
+    expect(adapters.questions('CA-BC', 2025)).toEqual([
+      'birth_year',
+      'months_rent_paid',
+    ]);
+  });
+
   it('shows the engine figures for $70,000 in 2025', () => {
     expect(figures(r2025)).toEqual([
       ['cpp', '3956.75'],

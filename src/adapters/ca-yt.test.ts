@@ -1,0 +1,16 @@
+import { describe, expect, it } from 'vitest';
+import { adapters } from './index';
+
+describe('Yukon adapter', () => {
+  it('is registered for CA-YT in every year', () => {
+    expect(adapters.find('CA-YT', 2025)?.jurisdictionCode).toBe('CA-YT');
+    expect(adapters.find('CA-YT', 2026)?.jurisdictionCode).toBe('CA-YT');
+  });
+
+  it('asks birth year and days lived there', () => {
+    expect(adapters.questions('CA-YT', 2025)).toEqual([
+      'birth_year',
+      'days_lived_in_territory',
+    ]);
+  });
+});

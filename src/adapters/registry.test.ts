@@ -26,6 +26,21 @@ function fake(
 }
 
 describe('AdapterRegistry', () => {
+  it('asks the own questions of the adapter, else only the shared one', () => {
+    const registry = new AdapterRegistry();
+    registry.register({
+      ...fake('XX', 'a', [2026]),
+      questions: ['birth_year', 'months_rent_paid'],
+    });
+    registry.register(fake('XX', 'b', [2025]));
+    expect(registry.questions('XX', 2026)).toEqual([
+      'birth_year',
+      'months_rent_paid',
+    ]);
+    expect(registry.questions('XX', 2025)).toEqual(['birth_year']);
+    expect(registry.questions('YY', 2025)).toEqual(['birth_year']);
+  });
+
   it('finds the adapter by jurisdiction code', () => {
     const registry = new AdapterRegistry();
     const adapter = fake('XX', 'a');

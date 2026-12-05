@@ -497,7 +497,7 @@ export const strings = {
         `Days you lived in the territory in ${String(taxYear)}`,
       hint: 'Leave blank for the whole year. Whatever you enter, we assume you lived there in a home of your own, rented is fine, and that no one else in your household claims the northern residents deduction for it.',
       invalid: (maxDays: number) =>
-        `Enter a whole number of days from 0 to ${String(maxDays)}.`,
+        `Enter a whole number of days from 1 to ${String(maxDays)}.`,
     },
     basedOn: {
       lead: 'Based on:',

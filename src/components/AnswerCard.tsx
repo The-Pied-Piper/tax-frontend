@@ -24,6 +24,10 @@ type Props = {
   wording?: Wording;
   payPeriod: PayPeriod;
   onPayPeriodChange: (period: PayPeriod) => void;
+  /** The optional answers the estimate used, already worded; empty for a salary-only estimate. */
+  basedOn?: readonly string[];
+  /** Clears the answers and asks again with the salary alone. */
+  onBackToSalaryOnly?: () => void;
   /** The disclosures that sit under the split, inside this panel. */
   children?: ReactNode;
 };
@@ -42,6 +46,8 @@ export function AnswerCard({
   wording,
   payPeriod,
   onPayPeriodChange,
+  basedOn = [],
+  onBackToSalaryOnly,
   children,
 }: Props) {
   const words = {
@@ -73,6 +79,18 @@ export function AnswerCard({
       <p className={styles.sub}>
         {strings.answer.outOf(show(salary), place, year)}
       </p>
+      {basedOn.length > 0 && onBackToSalaryOnly && (
+        <p className={styles.basedOn}>
+          {strings.optionalQuestions.basedOn.lead} {basedOn.join(' · ')} ·{' '}
+          <button
+            type="button"
+            className={styles.back}
+            onClick={onBackToSalaryOnly}
+          >
+            {strings.optionalQuestions.basedOn.back}
+          </button>
+        </p>
+      )}
       <dl className={styles.rows}>
         <div className={styles.row}>
           <dt>{strings.answer.salary}</dt>

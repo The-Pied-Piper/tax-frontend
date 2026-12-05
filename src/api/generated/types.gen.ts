@@ -29,6 +29,21 @@ export type ComputeTakeHomeCalculationRequest = {
    * Include the trace of every step.
    */
   include_trace?: boolean;
+  /**
+   * Year of birth, a whole year from 1900 to the tax year. Optional; leave it out when not asking. Taken by every jurisdiction.
+   *
+   */
+  birth_year?: number;
+  /**
+   * Months of rent paid in the tax year, 0 to 12. Optional; leave it out when not asking. Taken by British Columbia only; sent to another jurisdiction it is refused.
+   *
+   */
+  months_rent_paid?: number;
+  /**
+   * Days lived in the territory in the tax year, from 1 to the number of days in the year. Optional; leave it out when not asking. Taken by Yukon, Northwest Territories and Nunavut only; sent to another jurisdiction it is refused.
+   *
+   */
+  days_lived_in_territory?: number;
 };
 
 export type ComputeTakeHomeCalculationResponse = {
