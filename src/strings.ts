@@ -492,7 +492,7 @@ export const strings = {
     },
     creditAdvance: {
       label: 'Homeowners credit advance on your property tax statement',
-      hint: 'Leave blank if the statement shows none.',
+      hint: 'Leave blank if the statement shows none. If your property tax account was credited for a late-designation of your home, enter that credit here too.',
     },
     daysAtAddress: {
       label: (taxYear: number) =>
