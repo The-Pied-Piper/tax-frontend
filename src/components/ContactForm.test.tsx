@@ -207,24 +207,9 @@ describe('the Contact us form', () => {
   it('shows the service reason on a 422, next to its field', async () => {
     const user = userEvent.setup();
     const refused = () =>
-      new Response(
-        JSON.stringify({
-          error: {
-            code: 422,
-            status: 'INVALID_ARGUMENT',
-            message: 'refused',
-            details: [
-              {
-                '@type': 'x',
-                fieldViolations: [
-                  { field: 'message', description: 'The service says no.' },
-                ],
-              },
-            ],
-          },
-        }),
-        { status: 422 },
-      );
+      failure(422, 'refused', [
+        { field: 'message', description: 'The service says no.' },
+      ]);
     render(<ContactForm client={fakeService(refused).client} />);
     await user.type(screen.getByLabelText(/^What went wrong/), 'Hello there');
     await user.click(screen.getByRole('button', { name: t.send }));

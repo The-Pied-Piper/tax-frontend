@@ -2,7 +2,7 @@ import { feedbackBaseUrl } from './config';
 import { DEFAULT_TIMEOUT_MS, timedFetch } from './timedFetch';
 
 // Written by hand from the feedback service's published spec (its `openapi/openapi.yml`): five
-// POST endpoints. Nothing here is read back from the service except an error's words.
+// POST endpoints. Nothing here is read back from the service except an error's words (its problem+json `detail` and `violations`).
 
 /** The four kinds of message the service takes, each with its own endpoint. */
 export type FeedbackKind = 'bug' | 'improvement' | 'content' | 'general';
@@ -67,31 +67,22 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
 }
 
-/** The field reasons of an AIP-193 error body, or none when the body is not one. */
+/** The field reasons of a problem+json error body (RFC 9457), or none when the body is not one. */
 function violationsOf(body: unknown): FieldViolation[] {
-  const details =
-    isRecord(body) && isRecord(body.error) ? body.error.details : null;
-  if (!Array.isArray(details)) return [];
-  return details.flatMap((detail: unknown) => {
-    const found =
-      isRecord(detail) && Array.isArray(detail.fieldViolations)
-        ? detail.fieldViolations
-        : [];
-    return found.flatMap((violation: unknown) =>
-      isRecord(violation) &&
-      typeof violation.field === 'string' &&
-      typeof violation.description === 'string'
-        ? [{ field: violation.field, description: violation.description }]
-        : [],
-    );
-  });
+  const found = isRecord(body) ? body.violations : null;
+  if (!Array.isArray(found)) return [];
+  return found.flatMap((violation: unknown) =>
+    isRecord(violation) &&
+    typeof violation.field === 'string' &&
+    typeof violation.description === 'string'
+      ? [{ field: violation.field, description: violation.description }]
+      : [],
+  );
 }
 
 function messageOf(body: unknown, status: number): string {
-  return isRecord(body) &&
-    isRecord(body.error) &&
-    typeof body.error.message === 'string'
-    ? body.error.message
+  return isRecord(body) && typeof body.detail === 'string'
+    ? body.detail
     : `Request failed with status ${status.toString()}`;
 }
 
