@@ -169,4 +169,47 @@ describe('AnswerCard', () => {
     ).toBeInTheDocument();
     expect(screen.getByText(strings.answer.takenOff.help)).toBeInTheDocument();
   });
+
+  describe('the "Based on" line', () => {
+    it('is not there for a salary-only estimate', () => {
+      render(
+        <AnswerCard {...base} basedOn={[]} onBackToSalaryOnly={() => {}} />,
+      );
+      expect(
+        screen.queryByText(strings.optionalQuestions.basedOn.lead, {
+          exact: false,
+        }),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole('button', {
+          name: strings.optionalQuestions.basedOn.back,
+        }),
+      ).not.toBeInTheDocument();
+    });
+
+    it('names the answers used and offers the way back', async () => {
+      const user = userEvent.setup();
+      let back = 0;
+      render(
+        <AnswerCard
+          {...base}
+          basedOn={['born 1950', 'rent paid for 12 months']}
+          onBackToSalaryOnly={() => {
+            back += 1;
+          }}
+        />,
+      );
+      expect(
+        screen.getByText('Based on: born 1950 · rent paid for 12 months ·', {
+          exact: false,
+        }),
+      ).toBeInTheDocument();
+      await user.click(
+        screen.getByRole('button', {
+          name: strings.optionalQuestions.basedOn.back,
+        }),
+      );
+      expect(back).toBe(1);
+    });
+  });
 });

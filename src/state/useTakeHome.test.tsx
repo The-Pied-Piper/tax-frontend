@@ -3,6 +3,7 @@ import type { ApiClient, ComputeTakeHomeCalculationResponse } from '../api';
 import computeFixture from '../api/fixtures/compute-on-2026-70000.json';
 import jurisdictions from '../api/fixtures/jurisdictions.json';
 import { ontarioTargets } from '../test/pageLinks';
+import { strings } from '../strings';
 import { useTakeHome, type SalaryPageData } from './useTakeHome';
 
 const compute = computeFixture as ComputeTakeHomeCalculationResponse;
@@ -248,5 +249,180 @@ describe('useTakeHome default year (the first load and a change of place)', () =
     });
     expect(listed).toHaveBeenCalledTimes(1);
     expect(hook.result.current.values.year).toBe(2025);
+  });
+});
+
+describe('useTakeHome optional answers', () => {
+  const place = (code: string) => ({
+    code,
+    name: code,
+    years: [{ year: 2025, provisional: false }],
+  });
+  const clock = () => new Date(2025, 5, 15);
+
+  async function load() {
+    const { client, computeTakeHomeCalculation } = fakeClient();
+    const listing = {
+      ...client,
+      listJurisdictions: () =>
+        Promise.resolve({
+          jurisdictions: [place('CA-ON'), place('CA-BC'), place('CA-NU')],
+          next_page_token: '',
+        }),
+    } satisfies ApiClient;
+    const hook = renderHook(() =>
+      useTakeHome(listing, undefined, undefined, clock),
+    );
+    await waitFor(() => {
+      expect(hook.result.current.jurisdictionsState.status).toBe('ready');
+    });
+    act(() => {
+      hook.result.current.setSalary('70000');
+    });
+    return { hook, computeTakeHomeCalculation };
+  }
+
+  const fields = (hook: Awaited<ReturnType<typeof load>>['hook']) =>
+    hook.result.current.questions.map((q) => q.field);
+
+  it('asks each place its own questions', async () => {
+    const { hook } = await load();
+    expect(fields(hook)).toEqual(['birth_year']);
+    act(() => {
+      hook.result.current.setJurisdictionCode('CA-BC');
+    });
+    expect(fields(hook)).toEqual(['birth_year', 'months_rent_paid']);
+    act(() => {
+      hook.result.current.setJurisdictionCode('CA-NU');
+    });
+    expect(fields(hook)).toEqual(['birth_year', 'days_lived_in_territory']);
+  });
+
+  it('sends a salary-only request exactly as before when nothing is typed', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    expect(computeTakeHomeCalculation).toHaveBeenCalledWith({
+      jurisdiction_code: 'CA-ON',
+      year: 2025,
+      salary: '70000',
+      language_code: expect.any(String) as string,
+      include_trace: true,
+    });
+    const body = computeTakeHomeCalculation.mock.calls[0]?.[0];
+    expect(Object.keys(body ?? {})).not.toContain('birth_year');
+  });
+
+  it('sends only the filled boxes, as whole numbers, and keeps them on the answer', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setJurisdictionCode('CA-BC');
+    });
+    act(() => {
+      hook.result.current.setAnswer('birth_year', ' 1950 ');
+      hook.result.current.setAnswer('months_rent_paid', '12');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    const body = computeTakeHomeCalculation.mock.calls[0]?.[0];
+    expect(body).toMatchObject({ birth_year: 1950, months_rent_paid: 12 });
+    expect(body).not.toHaveProperty('days_lived_in_territory');
+    const { request } = hook.result.current;
+    expect(request.status === 'success' && request.used).toEqual({
+      birth_year: 1950,
+      months_rent_paid: 12,
+    });
+  });
+
+  it('does not send when an answer is bad, and names it', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setAnswer('birth_year', '58');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    expect(computeTakeHomeCalculation).not.toHaveBeenCalled();
+    expect(hook.result.current.questions[0]?.problem).toBe(
+      strings.optionalQuestions.birthYear.invalid,
+    );
+    act(() => {
+      hook.result.current.setAnswer('birth_year', '1958');
+    });
+    expect(hook.result.current.questions[0]?.problem).toBeNull();
+  });
+
+  it('drops answers the new place does not ask and keeps the shared one', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setJurisdictionCode('CA-BC');
+    });
+    act(() => {
+      hook.result.current.setAnswer('birth_year', '1950');
+      hook.result.current.setAnswer('months_rent_paid', '12');
+    });
+    act(() => {
+      hook.result.current.setJurisdictionCode('CA-ON');
+    });
+    expect(hook.result.current.questions.map((q) => q.value)).toEqual(['1950']);
+    act(() => {
+      hook.result.current.setJurisdictionCode('CA-BC');
+    });
+    expect(hook.result.current.questions.map((q) => q.value)).toEqual([
+      '1950',
+      '',
+    ]);
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(computeTakeHomeCalculation).toHaveBeenCalled();
+    });
+    expect(computeTakeHomeCalculation.mock.calls[0]?.[0]).not.toHaveProperty(
+      'months_rent_paid',
+    );
+  });
+
+  it('goes back to salary only: clears the answers and asks again without them', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setAnswer('birth_year', '1950');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    act(() => {
+      hook.result.current.backToSalaryOnly();
+    });
+    await waitFor(() => {
+      expect(computeTakeHomeCalculation).toHaveBeenCalledTimes(2);
+    });
+    expect(computeTakeHomeCalculation.mock.calls[1]?.[0]).not.toHaveProperty(
+      'birth_year',
+    );
+    await waitFor(() => {
+      const { request } = hook.result.current;
+      expect(request.status === 'success' && request.used).toEqual({});
+    });
+    expect(hook.result.current.questions[0]?.value).toBe('');
+  });
+
+  it('asks nothing on a pre-built salary page', () => {
+    const { client } = fakeClient();
+    const { result } = renderHook(() =>
+      useTakeHome(client, undefined, initial),
+    );
+    expect(result.current.questions).toEqual([]);
   });
 });

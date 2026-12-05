@@ -3,6 +3,7 @@ import {
   adapters,
   COMING_SOON,
   type AdaptedResult,
+  type AnswerField,
   type Unit,
   type AdapterRegistry,
 } from '../adapters';
@@ -21,6 +22,13 @@ import { salaryPageText } from './salaryPageText';
 import { describeFailure } from './failure';
 import { placeOptions, type PlaceOption } from './places';
 import { checkSalary, type SalaryCheck } from './salary';
+import {
+  readAnswers,
+  type AnswerProblems,
+  type AnswerTexts,
+  type UsedAnswers,
+} from './answers';
+import { questionViews, type QuestionView } from './optionalQuestions';
 
 type Jurisdictions = ListJurisdictionsResponse['jurisdictions'];
 
@@ -57,6 +65,8 @@ export type SuccessState = {
   };
   response: ComputeTakeHomeCalculationResponse;
   adapted: AdaptedResult;
+  /** The optional answers the request carried; none for a salary-only request. */
+  used: UsedAnswers;
 };
 
 export type FormValues = {
@@ -154,6 +164,7 @@ function seedFrom(
         },
         response: data.response,
         adapted,
+        used: {},
       },
       built: {
         heading: salaryPageText(
@@ -180,6 +191,17 @@ function seedFrom(
 
 const defaultClient = createApiClient();
 
+function keepFields(texts: AnswerTexts, keep: readonly AnswerField[]) {
+  const kept: AnswerTexts = {};
+  for (const field of keep) {
+    const text = texts[field];
+    if (text !== undefined) kept[field] = text;
+  }
+  return kept;
+}
+
+export type { QuestionView };
+
 export function useTakeHome(
   client: ApiClient = defaultClient,
   registry: AdapterRegistry = adapters,
@@ -196,6 +218,9 @@ export function useTakeHome(
     seed?.values ?? { jurisdictionCode: '', year: null, salary: '' },
   );
   const [salaryCheck, setSalaryCheck] = useState<SalaryCheck>('ok');
+  // The optional answers, as typed. Kept in memory only: never in the address, never stored.
+  const [answers, setAnswers] = useState<AnswerTexts>({});
+  const [answerProblems, setAnswerProblems] = useState<AnswerProblems>({});
   const [payPeriod, setPayPeriod] = useState<PayPeriod>('annually');
   const [request, setRequest] = useState<RequestState>(
     seed?.request ?? { status: 'idle' },
@@ -242,14 +267,33 @@ export function useTakeHome(
       ? jurisdictionsState.jurisdictions
       : [];
 
+  // A pre-built salary page is salary-only: it asks nothing.
+  const asked: readonly AnswerField[] =
+    seed || values.year === null
+      ? []
+      : registry.questions(values.jurisdictionCode, values.year);
+
   function setJurisdictionCode(code: string) {
     const years = jurisdictions.find((j) => j.code === code)?.years ?? [];
     const year = pickDefaultYear(years, now().getFullYear());
     setValues((v) => ({ ...v, jurisdictionCode: code, year }));
+    // Answers the new place does not ask are dropped; shared ones stay.
+    const keep = year === null ? [] : registry.questions(code, year);
+    setAnswers((a) => keepFields(a, keep));
+    setAnswerProblems({});
   }
 
   function setYear(year: number) {
     setValues((v) => ({ ...v, year }));
+    setAnswers((a) =>
+      keepFields(a, registry.questions(values.jurisdictionCode, year)),
+    );
+    setAnswerProblems({});
+  }
+
+  function setAnswer(field: AnswerField, text: string) {
+    setAnswers((a) => ({ ...a, [field]: text }));
+    setAnswerProblems((p) => ({ ...p, [field]: undefined }));
   }
 
   function setSalary(salary: string) {
@@ -259,12 +303,18 @@ export function useTakeHome(
     setRequest((r) => (r.status === 'error' ? { status: 'idle' } : r));
   }
 
-  function submit() {
+  function run(texts: AnswerTexts) {
     const check = checkSalary(values.salary);
     setSalaryCheck(check);
+    const read =
+      values.year === null
+        ? { used: {}, problems: {} }
+        : readAnswers(asked, texts, values.year);
+    setAnswerProblems(read.problems);
     if (
       check !== 'ok' ||
       values.year === null ||
+      Object.keys(read.problems).length > 0 ||
       request.status === 'loading'
     ) {
       return;
@@ -287,6 +337,7 @@ export function useTakeHome(
         salary: values.salary.trim(),
         language_code: languageCode,
         include_trace: true,
+        ...read.used,
       })
       .then(
         (response) => {
@@ -297,6 +348,7 @@ export function useTakeHome(
               asked: { jurisdictionName, year, jurisdictionCode },
               response,
               adapted: registry.adapt(jurisdictionCode, year, response),
+              used: read.used,
             });
           } catch (error: unknown) {
             // An adapter that cannot read a trace must not leave the page loading.
@@ -307,6 +359,16 @@ export function useTakeHome(
           if (latest.current === mine) setRequest({ status: 'error', error });
         },
       );
+  }
+
+  function submit() {
+    run(answers);
+  }
+
+  /** Drops every optional answer and asks again with the salary alone. */
+  function backToSalaryOnly() {
+    setAnswers({});
+    run({});
   }
 
   const failure =
@@ -320,6 +382,14 @@ export function useTakeHome(
     salaryCheck,
     request,
     built: seed?.built ?? null,
+    questions: questionViews(
+      asked,
+      answers,
+      answerProblems,
+      values.year ?? now().getFullYear(),
+    ),
+    setAnswer,
+    backToSalaryOnly,
     payPeriod,
     setPayPeriod,
     setJurisdictionCode,

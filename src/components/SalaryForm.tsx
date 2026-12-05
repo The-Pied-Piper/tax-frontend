@@ -5,6 +5,7 @@ import {
   useRef,
   type SubmitEvent,
 } from 'react';
+import type { AnswerField } from '../adapters';
 import {
   caretFor,
   separatorsFor,
@@ -12,9 +13,11 @@ import {
   toDisplaySalary,
   toPlainSalary,
 } from '../money/salaryInput';
+import type { QuestionView } from '../state/optionalQuestions';
 import type { SalaryCheck } from '../state/salary';
 import type { FormValues, JurisdictionsState } from '../state/useTakeHome';
 import { languageCode, strings } from '../strings';
+import { OptionalQuestions } from './OptionalQuestions';
 import styles from './SalaryForm.module.css';
 
 type Props = {
@@ -27,6 +30,9 @@ type Props = {
   /** Sweep a light band across the button while loading (the pre-built salary pages). */
   showProgress?: boolean;
   canSubmit: boolean;
+  /** The optional boxes under the salary; none on a pre-built salary page. */
+  questions?: readonly QuestionView[];
+  onAnswerChange?: (field: AnswerField, text: string) => void;
   onJurisdictionChange: (code: string) => void;
   onYearChange: (year: number) => void;
   onSalaryChange: (salary: string) => void;
@@ -47,6 +53,8 @@ export function SalaryForm({
   loading,
   showProgress = false,
   canSubmit,
+  questions = [],
+  onAnswerChange,
   onJurisdictionChange,
   onYearChange,
   onSalaryChange,
@@ -205,6 +213,11 @@ export function SalaryForm({
           </p>
         )}
       </div>
+      {onAnswerChange && (
+        <div className={styles.fieldWide}>
+          <OptionalQuestions questions={questions} onChange={onAnswerChange} />
+        </div>
+      )}
       <button
         type="submit"
         className={loading && showProgress ? styles.working : styles.primary}

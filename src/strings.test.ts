@@ -151,7 +151,7 @@ describe('the optional question copy', () => {
       'Leave blank for the whole year. Whatever you enter, we assume you lived there in a home of your own, rented is fine, and that no one else in your household claims the northern residents deduction for it.',
     );
     expect(copy.territoryDays.invalid(365)).toBe(
-      'Enter a whole number of days from 0 to 365.',
+      'Enter a whole number of days from 1 to 365.',
     );
     expect(copy.basedOn.lead).toBe('Based on:');
     expect(copy.basedOn.born('1958')).toBe('born 1958');

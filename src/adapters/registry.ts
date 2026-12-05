@@ -1,6 +1,7 @@
 import type { ComputeTakeHomeCalculationResponse } from '../api';
 import { fallbackResult } from './fallback';
-import type { AdaptedResult, JurisdictionAdapter } from './types';
+import { SHARED_QUESTIONS } from './questions';
+import type { AdaptedResult, AnswerField, JurisdictionAdapter } from './types';
 
 /** Adapters keyed by `jurisdiction_code`, and by year where labels change. */
 export class AdapterRegistry {
@@ -19,6 +20,7 @@ export class AdapterRegistry {
     const adapter: JurisdictionAdapter = {
       jurisdictionCode: input.jurisdictionCode,
       years: input.years && [...input.years],
+      questions: input.questions && [...input.questions],
       adapt: (response) => input.adapt(response),
     };
     const existing = this.adapters.get(adapter.jurisdictionCode) ?? [];
@@ -42,6 +44,11 @@ export class AdapterRegistry {
       candidates.find((a) => a.years?.includes(year)) ??
       candidates.find((a) => a.years === undefined)
     );
+  }
+
+  /** The optional answers to ask for this jurisdiction and year: its adapter's own list, else the shared ones. */
+  questions(jurisdictionCode: string, year: number): readonly AnswerField[] {
+    return this.find(jurisdictionCode, year)?.questions ?? SHARED_QUESTIONS;
   }
 
   /** Adapts a response; falls back to the plain advanced view when no adapter matches. */

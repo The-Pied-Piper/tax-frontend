@@ -1,5 +1,6 @@
 import { strings } from '../strings';
 import { adaptCanadian, type ProvincialLine } from './ca-federal';
+import { MONTHS_RENT_PAID, SHARED_QUESTIONS } from './questions';
 import type { JurisdictionAdapter } from './types';
 
 /** British Columbia's own lines; the federal rows come from `ca-federal.ts`. */
@@ -15,5 +16,6 @@ const BRITISH_COLUMBIA: ProvincialLine = {
 
 export const caBcAdapter: JurisdictionAdapter = {
   jurisdictionCode: 'CA-BC',
+  questions: [...SHARED_QUESTIONS, MONTHS_RENT_PAID],
   adapt: (response) => adaptCanadian(response, BRITISH_COLUMBIA),
 };

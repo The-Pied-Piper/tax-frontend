@@ -12,6 +12,7 @@ import { SalaryLinks } from './components/SalaryLinks';
 import { SiteFooter } from './components/SiteFooter';
 import { StarLink } from './components/StarLink';
 import { ThemeToggle } from './components/ThemeToggle';
+import { basedOnParts } from './state/answers';
 import { salaryPageText } from './state/salaryPageText';
 import { useTakeHome, type SalaryPageData } from './state/useTakeHome';
 import { strings } from './strings';
@@ -68,6 +69,8 @@ export function App({ client, registry, initial, clock }: Props) {
         wording={shown.adapted.wording}
         payPeriod={page.payPeriod}
         onPayPeriodChange={page.setPayPeriod}
+        basedOn={basedOnParts(shown.used)}
+        onBackToSalaryOnly={page.backToSalaryOnly}
       >
         <Breakdown
           rows={shown.adapted.rows}
@@ -95,6 +98,9 @@ export function App({ client, registry, initial, clock }: Props) {
       canSubmit={page.canSubmit}
       loading={page.request.status === 'loading'}
       showProgress={answerFirst}
+      questions={page.questions}
+      // A pre-built salary page stays salary-only: it draws no optional boxes.
+      onAnswerChange={answerFirst ? undefined : page.setAnswer}
       onJurisdictionChange={page.setJurisdictionCode}
       onYearChange={page.setYear}
       onSalaryChange={page.setSalary}

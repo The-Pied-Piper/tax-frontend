@@ -91,5 +91,14 @@ export interface JurisdictionAdapter {
    * year; set it when labels change between years.
    */
   years?: readonly number[];
+  /** The optional answers this jurisdiction asks; left out, only the shared ones (`SHARED_QUESTIONS`). */
+  questions?: readonly AnswerField[];
   adapt(response: ComputeTakeHomeCalculationResponse): AdaptedResult;
 }
+
+/**
+ * An optional answer a jurisdiction takes beside the salary, named as the
+ * service names it. A jurisdiction lists the ones it asks in `questions`.
+ */
+export type AnswerField =
+  'birth_year' | 'months_rent_paid' | 'days_lived_in_territory';
