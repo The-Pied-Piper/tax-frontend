@@ -483,12 +483,12 @@ export const strings = {
       hint: 'The total rent you paid for your home in Manitoba. Leave blank if you did not rent. Give the months below too: without them no rent credit is counted.',
     },
     rentMonthsManitoba: {
-      hint: 'Leave blank if you did not rent. Count a month only if you lived at the address for more than half of its days.',
+      hint: 'Leave blank if you did not rent. Count a month only if you qualified and lived at the address for more than half of its days, and did not share the home with its owner.',
     },
     schoolTaxes: {
       label: (taxYear: number) =>
         `School taxes on your home for ${String(taxYear)}`,
-      hint: 'The school taxes on your property tax statement, minus the advance below if the statement shows one. Leave blank if you did not own your home. Give the days below too: without them no homeowner credit is counted.',
+      hint: 'The school taxes on your property tax statement, minus the advance below if the statement shows one, or minus any amount credited to your property tax account for a late-designation of your home. Leave blank if you did not own your home. Give the days below too: without them no homeowner credit is counted.',
     },
     creditAdvance: {
       label: 'Homeowners credit advance on your property tax statement',

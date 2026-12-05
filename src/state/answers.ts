@@ -1,5 +1,6 @@
 import type { AnswerField } from '../adapters';
 import { groupThousands, withUnit } from '../money/format';
+import { dollarsText } from '../money/dollarsText';
 import { wholeNumber } from '../money/wholeNumber';
 import { strings } from '../strings';
 
@@ -42,15 +43,6 @@ export function daysInYear(year: number): number {
 }
 
 const FOUR_DIGITS = /^[0-9]{4}$/;
-// Up to two decimals and below 1e15, as the service takes dollars.
-const DOLLARS = /^[0-9]{1,14}(\.[0-9]{1,2})?$/;
-
-/** The dollars a box holds as text (never a number), without leading zeros, or null. */
-function dollars(text: string): string | null {
-  const trimmed = text.trim();
-  return DOLLARS.test(trimmed) ? trimmed.replace(/^0+(?=[0-9])/, '') : null;
-}
-
 /** The answer a box holds, or the sentence that says why it is not acceptable. Same limits as the service. */
 function readOne(
   field: AnswerField,
@@ -59,7 +51,7 @@ function readOne(
 ): { value: number | string } | { problem: string } {
   const copy = strings.optionalQuestions;
   if (isMoneyField(field)) {
-    const value = dollars(text);
+    const value = dollarsText(text);
     return value === null ? { problem: copy.dollars.invalid } : { value };
   }
   const value = wholeNumber(text);
@@ -112,7 +104,7 @@ export function readAnswers(
 }
 
 /** Dollars as shown: "9000" is "$9,000", cents kept as typed. */
-function dollarsText(amount: string): string {
+function shownDollars(amount: string): string {
   return withUnit(groupThousands(amount), strings.fallbackUnit);
 }
 
@@ -127,11 +119,13 @@ export function basedOnParts(used: UsedAnswers): string[] {
   if (used.days_lived_in_territory !== undefined)
     parts.push(words.territoryDays(used.days_lived_in_territory));
   if (used.rent_paid !== undefined)
-    parts.push(words.rentPaid(dollarsText(used.rent_paid)));
+    parts.push(words.rentPaid(shownDollars(used.rent_paid)));
   if (used.school_taxes_paid !== undefined)
-    parts.push(words.schoolTaxes(dollarsText(used.school_taxes_paid)));
+    parts.push(words.schoolTaxes(shownDollars(used.school_taxes_paid)));
   if (used.homeowner_credit_advance !== undefined)
-    parts.push(words.creditAdvance(dollarsText(used.homeowner_credit_advance)));
+    parts.push(
+      words.creditAdvance(shownDollars(used.homeowner_credit_advance)),
+    );
   if (used.days_at_address !== undefined)
     parts.push(words.daysAtAddress(used.days_at_address));
   return parts;
