@@ -444,6 +444,57 @@ export const strings = {
       'Enter the salary as a plain number with up to two decimals, like 70000 or 70000.50.',
     salaryZero: 'Enter a salary above zero.',
   },
+  // Optional questions under the form. Every answer may be left blank.
+  optionalQuestions: {
+    toggle: 'Make it more accurate (optional)',
+    intro: 'You can leave any question blank.',
+    birthYear: {
+      label: 'Year you were born',
+      hint: 'Used for the tax credit for people 65 or older at the end of the year, and for pension plan payments, which start the month after you turn 18 and stop after the month you turn 70.',
+      invalid: 'Enter the year you were born as four digits, like 1958.',
+      outOfRange: (taxYear: number) =>
+        `Enter a year from 1900 to ${String(taxYear)}.`,
+    },
+    rentMonths: {
+      label: (taxYear: number) => `Months you paid rent in ${String(taxYear)}`,
+      hint: 'Leave blank if you did not rent. You need at least 6 months of rent paid to someone you are not related to.',
+      invalid: 'Enter a whole number of months from 0 to 12.',
+    },
+    territoryDays: {
+      label: (taxYear: number) =>
+        `Days you lived in the territory in ${String(taxYear)}`,
+      hint: 'Leave blank for the whole year. Whatever you enter, we assume you lived there in a home of your own, rented is fine, and that no one else in your household claims the northern residents deduction for it.',
+      invalid: (maxDays: number) =>
+        `Enter a whole number of days from 0 to ${String(maxDays)}.`,
+    },
+    basedOn: {
+      lead: 'Based on:',
+      born: (year: string) => `born ${year}`,
+      rentMonths: (months: number) =>
+        months === 1
+          ? 'rent paid for 1 month'
+          : `rent paid for ${String(months)} months`,
+      territoryDays: (days: number) =>
+        days === 1
+          ? 'lived in the territory 1 day'
+          : `lived in the territory ${String(days)} days`,
+      back: 'Back to salary only',
+    },
+    // Headings for the lists of money paid on top of take-home. The return
+    // benefits and other benefits lists both use these words.
+    paid: {
+      returnBenefits: {
+        heading: 'Paid to you when you file',
+        note: 'Not part of take-home. These credits come off the tax you owe when you file. If they are more than the tax you owe, the rest comes back to you as a refund.',
+      },
+      otherBenefits: {
+        heading: 'Other benefits you may get',
+        note: 'Not part of take-home. These benefits are worked out from your tax return, so you need to file one to get them.',
+      },
+      rentCreditNote:
+        'A rent credit does not change your take-home. It comes off the tax you owe when you file, and any extra is refunded to you.',
+    },
+  },
   answer: {
     heading: 'Your estimate',
     label: {
