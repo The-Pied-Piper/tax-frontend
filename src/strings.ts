@@ -447,6 +447,8 @@ export const strings = {
   // Optional questions under the form. Every answer may be left blank.
   optionalQuestions: {
     toggle: 'Make it more accurate (optional)',
+    // Opens a long explanation under a question.
+    moreHelp: 'More about this question',
     intro: 'You can leave any question blank.',
     birthYear: {
       label: 'Year you were born',
@@ -501,6 +503,13 @@ export const strings = {
     },
     basedOn: {
       lead: 'Based on:',
+      rentPaid: (amount: string) => `rent paid ${amount}`,
+      schoolTaxes: (amount: string) => `school taxes ${amount}`,
+      creditAdvance: (amount: string) => `credit advance ${amount}`,
+      daysAtAddress: (days: number) =>
+        days === 1
+          ? 'lived in your home 1 day'
+          : `lived in your home ${String(days)} days`,
       born: (year: string) => `born ${year}`,
       rentMonths: (months: number) =>
         months === 1

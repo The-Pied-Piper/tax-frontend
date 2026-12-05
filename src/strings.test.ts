@@ -185,6 +185,14 @@ describe('the optional question copy', () => {
       copy.basedOn.born('1958'),
       copy.basedOn.rentMonths(12),
       copy.basedOn.territoryDays(200),
+      copy.rentPaid.label(2025),
+      copy.schoolTaxes.label(2025),
+      copy.daysAtAddress.label(2025),
+      copy.daysAtAddress.invalid(365),
+      copy.basedOn.rentPaid('$9,000'),
+      copy.basedOn.schoolTaxes('$1,500'),
+      copy.basedOn.creditAdvance('$100'),
+      copy.basedOn.daysAtAddress(200),
     ];
     for (const text of texts) {
       for (const [name, rule] of copyRules) {

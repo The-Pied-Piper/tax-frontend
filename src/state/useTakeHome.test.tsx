@@ -266,7 +266,12 @@ describe('useTakeHome optional answers', () => {
       ...client,
       listJurisdictions: () =>
         Promise.resolve({
-          jurisdictions: [place('CA-ON'), place('CA-BC'), place('CA-NU')],
+          jurisdictions: [
+            place('CA-ON'),
+            place('CA-BC'),
+            place('CA-MB'),
+            place('CA-NU'),
+          ],
           next_page_token: '',
         }),
     } satisfies ApiClient;
@@ -296,6 +301,46 @@ describe('useTakeHome optional answers', () => {
       hook.result.current.setJurisdictionCode('CA-NU');
     });
     expect(fields(hook)).toEqual(['birth_year', 'days_lived_in_territory']);
+  });
+
+  it('asks Manitoba its home questions', async () => {
+    const { hook } = await load();
+    act(() => {
+      hook.result.current.setJurisdictionCode('CA-MB');
+    });
+    expect(fields(hook)).toEqual([
+      'birth_year',
+      'rent_paid',
+      'months_rent_paid',
+      'school_taxes_paid',
+      'homeowner_credit_advance',
+      'days_at_address',
+    ]);
+  });
+
+  it('sends Manitoba dollars as text and days as numbers, leaving blank boxes out', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setJurisdictionCode('CA-MB');
+    });
+    act(() => {
+      hook.result.current.setAnswer('school_taxes_paid', '1500.00');
+      hook.result.current.setAnswer('homeowner_credit_advance', '  ');
+      hook.result.current.setAnswer('days_at_address', '200');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    const body = computeTakeHomeCalculation.mock.calls[0]?.[0];
+    expect(body).toMatchObject({
+      school_taxes_paid: '1500.00',
+      days_at_address: 200,
+    });
+    expect(body).not.toHaveProperty('homeowner_credit_advance');
+    expect(body).not.toHaveProperty('rent_paid');
   });
 
   it('sends a salary-only request exactly as before when nothing is typed', async () => {
