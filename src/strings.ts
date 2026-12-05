@@ -476,7 +476,7 @@ export const strings = {
     schoolTaxes: {
       label: (taxYear: number) =>
         `School taxes for your home in ${String(taxYear)}`,
-      hint: 'The school taxes on your property tax statement, in dollars, minus the advance shown there, if any. Leave blank if you did not own your principal residence. If you have a spouse or common-law partner, only one of you can claim.',
+      hint: 'The school taxes on your property tax statement, in dollars, minus the advance shown there, if any, or minus the credit added to your tax account for a late designation of your principal residence. Enter that advance in the next question. Leave blank if you did not own your principal residence. If you have a spouse or common-law partner, only one of you can claim.',
     },
     taxAdvance: {
       label: 'Homeowners credit advance on your property tax statement',
