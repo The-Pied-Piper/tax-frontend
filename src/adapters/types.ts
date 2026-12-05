@@ -101,4 +101,10 @@ export interface JurisdictionAdapter {
  * service names it. A jurisdiction lists the ones it asks in `questions`.
  */
 export type AnswerField =
-  'birth_year' | 'months_rent_paid' | 'days_lived_in_territory';
+  | 'birth_year'
+  | 'months_rent_paid'
+  | 'days_lived_in_territory'
+  | 'rent_paid'
+  | 'school_taxes_paid'
+  | 'homeowner_credit_advance'
+  | 'days_at_address';

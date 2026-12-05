@@ -13,6 +13,109 @@ const birth: QuestionView = {
   problem: null,
 };
 
+const rentBox: QuestionView = {
+  field: 'rent_paid',
+  label: 'Rent you paid',
+  hint: 'Rent hint',
+  value: '',
+  maxLength: 17,
+  decimal: true,
+  group: 'rent',
+  problem: null,
+};
+const daysBox: QuestionView = {
+  field: 'days_at_address',
+  label: 'Days at home',
+  hint: 'Days hint',
+  value: '',
+  maxLength: 3,
+  group: 'own',
+  problem: null,
+};
+
+describe('OptionalQuestions, home groups', () => {
+  const home = strings.optionalQuestions.home;
+
+  it('lists home questions under closed Your home, Rent and Own groups, birth year outside', async () => {
+    const user = userEvent.setup();
+    render(
+      <OptionalQuestions
+        questions={[birth, rentBox, daysBox]}
+        onChange={() => undefined}
+      />,
+    );
+    await user.click(screen.getByText(strings.optionalQuestions.toggle));
+    expect(
+      screen
+        .getByRole('textbox', { name: 'Year you were born' })
+        .closest('details'),
+    ).toBe(
+      screen.getByText(strings.optionalQuestions.toggle).closest('details'),
+    );
+    const yourHome = screen.getByText(home.toggle).closest('details');
+    expect(yourHome).not.toHaveAttribute('open');
+    const rent = screen.getByText(home.rent).closest('details');
+    const own = screen.getByText(home.own).closest('details');
+    expect(rent).not.toHaveAttribute('open');
+    expect(own).not.toHaveAttribute('open');
+    expect(rent).toContainElement(
+      screen.getByLabelText('Rent you paid', { selector: 'input' }),
+    );
+    expect(own).toContainElement(
+      screen.getByLabelText('Days at home', { selector: 'input' }),
+    );
+    expect(rent).not.toContainElement(
+      screen.getByLabelText('Days at home', { selector: 'input' }),
+    );
+  });
+
+  it('takes decimals on a dollar box and digits on the others', () => {
+    render(
+      <OptionalQuestions
+        questions={[birth, rentBox, daysBox]}
+        onChange={() => undefined}
+      />,
+    );
+    expect(
+      screen.getByLabelText('Rent you paid', { selector: 'input' }),
+    ).toHaveAttribute('inputmode', 'decimal');
+    expect(
+      screen.getByLabelText('Days at home', { selector: 'input' }),
+    ).toHaveAttribute('inputmode', 'numeric');
+  });
+
+  it('opens every group on a stopped press, even after closing by hand', async () => {
+    const user = userEvent.setup();
+    const bad = [birth, rentBox, { ...daysBox, problem: 'Enter days' }];
+    const { rerender } = render(
+      <OptionalQuestions
+        questions={bad}
+        blocked={0}
+        onChange={() => undefined}
+      />,
+    );
+    rerender(
+      <OptionalQuestions
+        questions={bad}
+        blocked={1}
+        onChange={() => undefined}
+      />,
+    );
+    for (const name of [
+      strings.optionalQuestions.toggle,
+      home.toggle,
+      home.own,
+    ]) {
+      expect(screen.getByText(name).closest('details')).toHaveAttribute('open');
+    }
+    expect(screen.getByRole('alert')).toHaveTextContent('Enter days');
+    await user.click(screen.getByText(home.own));
+    expect(screen.getByText(home.own).closest('details')).not.toHaveAttribute(
+      'open',
+    );
+  });
+});
+
 describe('OptionalQuestions', () => {
   it('draws nothing when no question is asked', () => {
     const { container } = render(

@@ -162,6 +162,11 @@ describe('the optional question copy', () => {
       'lived in the territory 200 days',
     );
     expect(copy.basedOn.back).toBe('Back to salary only');
+    expect(copy.home).toEqual({
+      toggle: 'Your home',
+      rent: 'Rent',
+      own: 'Own',
+    });
     expect(copy.paid.returnBenefits.heading).toBe('Paid to you when you file');
     expect(copy.paid.returnBenefits.note).toBe(
       'Not part of take-home. These credits come off the tax you owe when you file. If they are more than the tax you owe, the rest comes back to you as a refund.',
@@ -185,6 +190,14 @@ describe('the optional question copy', () => {
       copy.basedOn.born('1958'),
       copy.basedOn.rentMonths(12),
       copy.basedOn.territoryDays(200),
+      copy.rentPaid.label(2025),
+      copy.schoolTaxes.label(2025),
+      copy.daysAtAddress.label(2025),
+      copy.daysAtAddress.invalid(365),
+      copy.basedOn.rentPaid('$9,000'),
+      copy.basedOn.schoolTaxes('$1,500'),
+      copy.basedOn.creditAdvance('$100'),
+      copy.basedOn.daysAtAddress(200),
     ];
     for (const text of texts) {
       for (const [name, rule] of copyRules) {

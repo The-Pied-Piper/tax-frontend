@@ -1,6 +1,6 @@
-import { useId, useState } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import type { AnswerField } from '../adapters';
-import type { QuestionView } from '../state/optionalQuestions';
+import type { HomeGroup, QuestionView } from '../state/optionalQuestions';
 import { strings } from '../strings';
 import styles from './OptionalQuestions.module.css';
 
@@ -11,18 +11,23 @@ type Props = {
   onChange: (field: AnswerField, text: string) => void;
 };
 
-// Display only: the boxes, their words and problems come ready from the page
-// hook. Closed by default, so the form is the one it always was.
-export function OptionalQuestions({ questions, blocked = 0, onChange }: Props) {
-  const id = useId();
+// A closed-by-default disclosure that a stopped press of Calculate opens, even
+// after it was closed by hand, so the reason is never hidden.
+function Disclosure({
+  summary,
+  blocked,
+  children,
+}: {
+  summary: string;
+  blocked: number;
+  children: ReactNode;
+}) {
   const [opened, setOpened] = useState(false);
   const [seenBlocked, setSeenBlocked] = useState(blocked);
   if (blocked !== seenBlocked) {
-    // A stopped press opens the section, even after it was closed by hand, so the reason is never hidden.
     setSeenBlocked(blocked);
     setOpened(true);
   }
-  if (questions.length === 0) return null;
   return (
     <details
       open={opened}
@@ -30,45 +35,86 @@ export function OptionalQuestions({ questions, blocked = 0, onChange }: Props) {
         setOpened(e.currentTarget.open);
       }}
     >
-      <summary className={styles.summary}>
-        {strings.optionalQuestions.toggle}
-      </summary>
-      <div className={styles.questions}>
-        <p className={styles.intro}>{strings.optionalQuestions.intro}</p>
-        {questions.map((q) => {
-          const inputId = `${id}-${q.field}`;
-          const hintId = `${inputId}-hint`;
-          const errorId = `${inputId}-error`;
-          return (
-            <div className={styles.field} key={q.field}>
-              <label htmlFor={inputId}>{q.label}</label>
-              <div className={q.problem ? styles.boxBad : styles.box}>
-                <input
-                  id={inputId}
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="off"
-                  maxLength={q.maxLength}
-                  value={q.value}
-                  onChange={(e) => {
-                    onChange(q.field, e.target.value);
-                  }}
-                  aria-invalid={q.problem !== null}
-                  aria-describedby={q.problem ? `${hintId} ${errorId}` : hintId}
-                />
-              </div>
-              <span id={hintId} className={styles.hint}>
-                {q.hint}
-              </span>
-              {q.problem && (
-                <p id={errorId} className={styles.error} role="alert">
-                  {q.problem}
-                </p>
-              )}
-            </div>
-          );
-        })}
-      </div>
+      <summary className={styles.summary}>{summary}</summary>
+      {children}
     </details>
+  );
+}
+
+const GROUP_ORDER: readonly HomeGroup[] = ['rent', 'own'];
+
+// Display only: the boxes, their words and problems come ready from the page
+// hook. Closed by default, so the form is the one it always was. Home
+// questions, when a place asks them, sit under "Your home" in two closed
+// groups, so a renter is not shown the owner's questions unless they open them.
+export function OptionalQuestions({ questions, blocked = 0, onChange }: Props) {
+  const id = useId();
+  if (questions.length === 0) return null;
+  const copy = strings.optionalQuestions;
+
+  function field(q: QuestionView) {
+    const inputId = `${id}-${q.field}`;
+    const hintId = `${inputId}-hint`;
+    const errorId = `${inputId}-error`;
+    return (
+      <div className={styles.field} key={q.field}>
+        <label htmlFor={inputId}>{q.label}</label>
+        <div className={q.problem ? styles.boxBad : styles.box}>
+          <input
+            id={inputId}
+            type="text"
+            inputMode={q.decimal ? 'decimal' : 'numeric'}
+            autoComplete="off"
+            maxLength={q.maxLength}
+            value={q.value}
+            onChange={(e) => {
+              onChange(q.field, e.target.value);
+            }}
+            aria-invalid={q.problem !== null}
+            aria-describedby={q.problem ? `${hintId} ${errorId}` : hintId}
+          />
+        </div>
+        <span id={hintId} className={styles.hint}>
+          {q.hint}
+        </span>
+        {q.problem && (
+          <p id={errorId} className={styles.error} role="alert">
+            {q.problem}
+          </p>
+        )}
+      </div>
+    );
+  }
+
+  const plain = questions.filter((q) => q.group === undefined);
+  const home = GROUP_ORDER.map((group) => ({
+    group,
+    members: questions.filter((q) => q.group === group),
+  })).filter((g) => g.members.length > 0);
+  const groupTitle = { rent: copy.home.rent, own: copy.home.own };
+  return (
+    <Disclosure summary={copy.toggle} blocked={blocked}>
+      <div className={styles.questions}>
+        <p className={styles.intro}>{copy.intro}</p>
+        {plain.map(field)}
+        {home.length > 0 && (
+          <div className={styles.home}>
+            <Disclosure summary={copy.home.toggle} blocked={blocked}>
+              <div className={styles.questions}>
+                {home.map((g) => (
+                  <div className={styles.group} key={g.group}>
+                    <Disclosure summary={groupTitle[g.group]} blocked={blocked}>
+                      <div className={styles.questions}>
+                        {g.members.map(field)}
+                      </div>
+                    </Disclosure>
+                  </div>
+                ))}
+              </div>
+            </Disclosure>
+          </div>
+        )}
+      </div>
+    </Disclosure>
   );
 }

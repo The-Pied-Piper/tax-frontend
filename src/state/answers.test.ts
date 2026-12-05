@@ -6,6 +6,10 @@ const ALL = [
   'birth_year',
   'months_rent_paid',
   'days_lived_in_territory',
+  'rent_paid',
+  'school_taxes_paid',
+  'homeowner_credit_advance',
+  'days_at_address',
 ] as const;
 
 describe('daysInYear', () => {
@@ -115,6 +119,63 @@ describe('readAnswers', () => {
     ).toEqual({ days_lived_in_territory: copy.territoryDays.invalid(366) });
   });
 
+  it('reads dollars as text, never as a number, without leading zeros', () => {
+    expect(
+      readAnswers(
+        ALL,
+        {
+          rent_paid: ' 9000.50 ',
+          school_taxes_paid: '0015',
+          homeowner_credit_advance: '0',
+        },
+        2025,
+      ),
+    ).toEqual({
+      used: {
+        rent_paid: '9000.50',
+        school_taxes_paid: '15',
+        homeowner_credit_advance: '0',
+      },
+      problems: {},
+    });
+    expect(
+      readAnswers(ALL, { rent_paid: '99999999999999.99' }, 2025).problems,
+    ).toEqual({});
+  });
+
+  it('names dollars that are not a plain amount with up to two decimals, or too large', () => {
+    for (const text of [
+      '$9000',
+      '9,000',
+      '9000.505',
+      '-5',
+      '.5',
+      '5.',
+      'lots',
+      '100000000000000',
+    ]) {
+      expect(
+        readAnswers(ALL, { school_taxes_paid: text }, 2025).problems,
+        text,
+      ).toEqual({ school_taxes_paid: copy.dollars.invalid });
+    }
+  });
+
+  it('names days at the address outside 1 to the days of the year or not whole', () => {
+    for (const text of ['0', '366', '2.5', 'x']) {
+      expect(
+        readAnswers(ALL, { days_at_address: text }, 2025).problems,
+        text,
+      ).toEqual({ days_at_address: copy.daysAtAddress.invalid(365) });
+    }
+    expect(readAnswers(ALL, { days_at_address: '366' }, 2024).problems).toEqual(
+      {},
+    );
+    expect(readAnswers(ALL, { days_at_address: '200' }, 2025).used).toEqual({
+      days_at_address: 200,
+    });
+  });
+
   it('reports the good answers alongside a bad one', () => {
     const read = readAnswers(
       ALL,
@@ -135,6 +196,25 @@ describe('basedOnParts', () => {
       'rent paid for 1 month',
     ]);
     expect(basedOnParts({})).toEqual([]);
+  });
+
+  it('words the Manitoba home answers with dollars grouped and a sign', () => {
+    expect(
+      basedOnParts({
+        rent_paid: '9000',
+        days_at_address: 1,
+        school_taxes_paid: '1500.50',
+        homeowner_credit_advance: '100',
+      }),
+    ).toEqual([
+      'rent paid $9,000',
+      'school taxes $1,500.50',
+      'credit advance $100',
+      'lived in your home 1 day',
+    ]);
+    expect(basedOnParts({ days_at_address: 200 })).toEqual([
+      'lived in your home 200 days',
+    ]);
   });
 
   it('keeps a zero answer: 0 months of rent is still an answer', () => {

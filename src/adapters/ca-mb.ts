@@ -1,5 +1,13 @@
 import { strings } from '../strings';
 import { adaptCanadian, type ProvincialLine } from './ca-federal';
+import {
+  DAYS_AT_ADDRESS,
+  HOMEOWNER_CREDIT_ADVANCE,
+  MONTHS_RENT_PAID,
+  RENT_PAID,
+  SCHOOL_TAXES_PAID,
+  SHARED_QUESTIONS,
+} from './questions';
 import type { JurisdictionAdapter } from './types';
 
 /** Manitoba's own lines; the federal rows come from `ca-federal.ts`. */
@@ -15,5 +23,13 @@ const MANITOBA: ProvincialLine = {
 
 export const caMbAdapter: JurisdictionAdapter = {
   jurisdictionCode: 'CA-MB',
+  questions: [
+    ...SHARED_QUESTIONS,
+    RENT_PAID,
+    MONTHS_RENT_PAID,
+    SCHOOL_TAXES_PAID,
+    HOMEOWNER_CREDIT_ADVANCE,
+    DAYS_AT_ADDRESS,
+  ],
   adapt: (response) => adaptCanadian(response, MANITOBA),
 };
