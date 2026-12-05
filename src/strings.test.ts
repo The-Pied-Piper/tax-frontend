@@ -194,3 +194,63 @@ describe('the optional question copy', () => {
     }
   });
 });
+
+describe('the Manitoba home question copy', () => {
+  const copy = strings.optionalQuestions;
+
+  it('is the approved wording, word for word', () => {
+    expect(copy.home).toEqual({
+      heading: 'Your home',
+      rentGroup: 'Rent',
+      ownGroup: 'Own',
+    });
+    expect(copy.rentMonthsManitoba.hint).toBe(
+      'Leave blank if you did not rent. Count a month only if you qualified and lived there for more than half of it. Do not count a month if you shared the home with its owner. Only one person can claim a home for a month.',
+    );
+    expect(copy.rentPaid.label(2025)).toBe('Rent you paid in 2025');
+    expect(copy.rentPaid.hint).toBe(
+      'The total rent you paid for your home in Manitoba, in dollars. If you rented more than one home, add them up. Leave blank if you did not rent.',
+    );
+    expect(copy.schoolTaxes.label(2025)).toBe(
+      'School taxes for your home in 2025',
+    );
+    expect(copy.schoolTaxes.hint).toBe(
+      'The school taxes on your property tax statement, in dollars, minus the advance shown there, if any. Leave blank if you did not own your principal residence. If you have a spouse or common-law partner, only one of you can claim.',
+    );
+    expect(copy.taxAdvance.label).toBe(
+      'Homeowners credit advance on your property tax statement',
+    );
+    expect(copy.taxAdvance.hint).toBe(
+      'The advance shown on your statement, in dollars, or the credit added to your tax account for a late designation of your principal residence. Leave blank if you did not get one.',
+    );
+    expect(copy.daysAtAddress.label(2025)).toBe(
+      'Days in 2025 that you qualified for the homeowners credit',
+    );
+    expect(copy.daysAtAddress.hint).toBe(
+      'Whole days, up to the days in the year.',
+    );
+    expect(copy.daysAtAddress.invalid(365)).toBe(
+      'Enter a whole number of days from 0 to 365.',
+    );
+    expect(copy.amountInvalid).toBe(
+      'Enter the amount in dollars as a plain number with up to two decimals, like 1200 or 1200.50.',
+    );
+    expect(copy.amountNegative).toBe('Enter an amount of zero or more.');
+  });
+
+  it('breaks no copy rule and keeps every sentence to 40 words or fewer', () => {
+    const texts = [
+      ...everyString(copy),
+      copy.rentPaid.label(2025),
+      copy.schoolTaxes.label(2025),
+      copy.daysAtAddress.label(2025),
+      copy.daysAtAddress.invalid(365),
+    ];
+    for (const text of texts) {
+      for (const [name, rule] of copyRules) {
+        expect(text, name).not.toMatch(rule);
+      }
+      expect(longestSentence(text), text).toBeLessThanOrEqual(40);
+    }
+  });
+});

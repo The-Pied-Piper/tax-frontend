@@ -460,6 +460,38 @@ export const strings = {
       hint: 'Leave blank if you did not rent. You need at least 6 months of rent paid to someone you are not related to.',
       invalid: 'Enter a whole number of months from 0 to 12.',
     },
+    // Manitoba's home questions: rent, or school taxes if you own.
+    home: {
+      heading: 'Your home',
+      rentGroup: 'Rent',
+      ownGroup: 'Own',
+    },
+    rentMonthsManitoba: {
+      hint: 'Leave blank if you did not rent. Count a month only if you qualified and lived there for more than half of it. Do not count a month if you shared the home with its owner. Only one person can claim a home for a month.',
+    },
+    rentPaid: {
+      label: (taxYear: number) => `Rent you paid in ${String(taxYear)}`,
+      hint: 'The total rent you paid for your home in Manitoba, in dollars. If you rented more than one home, add them up. Leave blank if you did not rent.',
+    },
+    schoolTaxes: {
+      label: (taxYear: number) =>
+        `School taxes for your home in ${String(taxYear)}`,
+      hint: 'The school taxes on your property tax statement, in dollars, minus the advance shown there, if any. Leave blank if you did not own your principal residence. If you have a spouse or common-law partner, only one of you can claim.',
+    },
+    taxAdvance: {
+      label: 'Homeowners credit advance on your property tax statement',
+      hint: 'The advance shown on your statement, in dollars, or the credit added to your tax account for a late designation of your principal residence. Leave blank if you did not get one.',
+    },
+    daysAtAddress: {
+      label: (taxYear: number) =>
+        `Days in ${String(taxYear)} that you qualified for the homeowners credit`,
+      hint: 'Whole days, up to the days in the year.',
+      invalid: (maxDays: number) =>
+        `Enter a whole number of days from 0 to ${String(maxDays)}.`,
+    },
+    amountInvalid:
+      'Enter the amount in dollars as a plain number with up to two decimals, like 1200 or 1200.50.',
+    amountNegative: 'Enter an amount of zero or more.',
     territoryDays: {
       label: (taxYear: number) =>
         `Days you lived in the territory in ${String(taxYear)}`,
