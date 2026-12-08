@@ -19,6 +19,11 @@ const GROUPS: Partial<Record<AnswerField, HomeGroup>> = {
   days_at_address: 'own',
 };
 
+/** Only a place that asks owners' questions too groups its home questions, so British Columbia's single rent box stays plain. */
+function groupsHome(asked: readonly AnswerField[]): boolean {
+  return asked.includes('school_taxes_paid');
+}
+
 /**
  * The boxes still in play for a home choice: a place that asks owners' questions
  * too keeps only the group chosen (none for Other); every other box stays.
@@ -27,7 +32,7 @@ export function visibleFields(
   asked: readonly AnswerField[],
   home: HomeChoice,
 ): AnswerField[] {
-  if (!asked.includes('school_taxes_paid')) return [...asked];
+  if (!groupsHome(asked)) return [...asked];
   return asked.filter((f) => GROUPS[f] === undefined || GROUPS[f] === home);
 }
 
@@ -62,8 +67,7 @@ export function questionViews(
   taxYear: number,
 ): QuestionView[] {
   const copy = strings.optionalQuestions;
-  // Only a place that asks owners' questions too groups them, so British Columbia's single rent box stays plain.
-  const grouped = asked.includes('school_taxes_paid');
+  const grouped = groupsHome(asked);
   return asked.map((field): QuestionView => {
     const view = viewOf(field);
     return view.hint.length > LONG_HINT ? { ...view, foldHint: true } : view;

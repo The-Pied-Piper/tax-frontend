@@ -390,6 +390,47 @@ describe('useTakeHome optional answers', () => {
     expect(JSON.stringify(body)).not.toContain('home');
   });
 
+  it('sends only the owner answers for Own and only the rent answers for Rent', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setJurisdictionCode('CA-MB');
+    });
+    act(() => {
+      hook.result.current.setAnswer('rent_paid', '9000');
+      hook.result.current.setAnswer('days_at_address', '200');
+      hook.result.current.setAnswer('school_taxes_paid', '1500');
+      hook.result.current.setHome('own');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    expect(
+      computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers?.map(
+        (a) => a.name,
+      ),
+    ).toEqual([
+      'ca-mb/mb479_school_taxes_line_20',
+      'ca-mb/mb479_days_at_address_line_24',
+    ]);
+    act(() => {
+      hook.result.current.setHome('rent');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(computeTakeHomeCalculation).toHaveBeenCalledTimes(2);
+    });
+    expect(
+      computeTakeHomeCalculation.mock.calls[1]?.[0]?.answers?.map(
+        (a) => a.name,
+      ),
+    ).toEqual(['ca-mb/mb479_rent_paid_line_30']);
+  });
+
   it('sends one days answer as both lines of the northern residents deduction', async () => {
     const { hook, computeTakeHomeCalculation } = await load();
     act(() => {

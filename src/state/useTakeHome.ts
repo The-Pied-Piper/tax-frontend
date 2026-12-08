@@ -300,6 +300,11 @@ export function useTakeHome(
     setAnswerProblems({});
   }
 
+  function chooseHome(choice: HomeChoice) {
+    setHome(choice);
+    setAnswerProblems({});
+  }
+
   function setAnswer(field: AnswerField, text: string) {
     setAnswers((a) => ({ ...a, [field]: text }));
     setAnswerProblems((p) => ({ ...p, [field]: undefined }));
@@ -424,7 +429,7 @@ export function useTakeHome(
     ),
     blockedByAnswers,
     home,
-    setHome,
+    setHome: chooseHome,
     setAnswer,
     backToSalaryOnly,
     payPeriod,
