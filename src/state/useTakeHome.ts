@@ -276,9 +276,8 @@ export function useTakeHome(
       ? jurisdictionsState.jurisdictions
       : [];
 
-  // A pre-built salary page is salary-only: it asks nothing.
   const asked: readonly AnswerField[] =
-    seed || values.year === null
+    values.year === null
       ? []
       : registry.questions(values.jurisdictionCode, values.year);
 
@@ -323,7 +322,7 @@ export function useTakeHome(
     const check = checkSalary(form.salary);
     setSalaryCheck(check);
     const askedHere =
-      form.year === null || seed
+      form.year === null
         ? []
         : visibleFields(
             registry.questions(form.jurisdictionCode, form.year),

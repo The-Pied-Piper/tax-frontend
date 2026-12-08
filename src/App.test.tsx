@@ -1299,9 +1299,9 @@ describe('the optional questions on the calculator page', () => {
   });
 });
 
-describe('a pre-built salary page without optional questions', () => {
-  it('stays salary-only: no optional section', () => {
-    const { client } = setupOptional();
+describe('the optional questions on a pre-built salary page', () => {
+  it('offers the same section and recalculates with the answer', async () => {
+    const { client, sent } = setupOptional();
     const data: SalaryPageData = {
       jurisdictions: optionalPlaces,
       response: compute2026 as SalaryPageData['response'],
@@ -1309,13 +1309,23 @@ describe('a pre-built salary page without optional questions', () => {
       year: 2026,
       salary: '70000',
     };
+    const user = userEvent.setup();
     render(<App client={client} initial={data} />);
-    const form = screen
-      .getByRole('button', { name: strings.form.calculate })
-      .closest('form');
-    expect(form).not.toBeNull();
-    if (form) {
-      expect(within(form).queryByText(optionalCopy.toggle)).toBeNull();
-    }
+    const toggle = screen.getByText(optionalCopy.toggle);
+    expect(toggle.closest('details')).not.toHaveAttribute('open');
+    await user.click(toggle);
+    await user.type(
+      screen.getByRole('textbox', { name: optionalCopy.birthYear.label }),
+      '1950',
+    );
+    await user.click(
+      screen.getByRole('button', { name: strings.form.calculate }),
+    );
+    await waitFor(() => {
+      expect(sent).toHaveLength(1);
+    });
+    expect(sent[0]?.answers).toEqual([
+      { name: 'ca/birth_year', value: '1950' },
+    ]);
   });
 });
