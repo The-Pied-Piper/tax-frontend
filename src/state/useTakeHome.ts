@@ -29,7 +29,12 @@ import {
   type AnswerTexts,
   type UsedAnswers,
 } from './answers';
-import { questionViews } from './optionalQuestions';
+import {
+  DEFAULT_HOME_CHOICE,
+  questionViews,
+  visibleFields,
+  type HomeChoice,
+} from './optionalQuestions';
 
 type Jurisdictions = ListJurisdictionsResponse['jurisdictions'];
 
@@ -219,6 +224,8 @@ export function useTakeHome(
   const [salaryCheck, setSalaryCheck] = useState<SalaryCheck>('ok');
   // The optional answers, as typed. Kept in memory only: never in the address, never stored.
   const [answers, setAnswers] = useState<AnswerTexts>({});
+  // The rent or own choice only picks which home boxes are read and sent; it is never sent itself.
+  const [home, setHome] = useState<HomeChoice>(DEFAULT_HOME_CHOICE);
   const [answerProblems, setAnswerProblems] = useState<AnswerProblems>({});
   // Counts the presses of Calculate an answer's problem stopped, so the form can open its section each time.
   const [blockedByAnswers, setBlockedByAnswers] = useState(0);
@@ -282,6 +289,7 @@ export function useTakeHome(
     const keep = year === null ? [] : registry.questions(code, year);
     setAnswers((a) => keepFields(a, keep));
     setAnswerProblems({});
+    setHome(DEFAULT_HOME_CHOICE);
   }
 
   function setYear(year: number) {
@@ -311,7 +319,10 @@ export function useTakeHome(
     const askedHere =
       form.year === null || seed
         ? []
-        : registry.questions(form.jurisdictionCode, form.year);
+        : visibleFields(
+            registry.questions(form.jurisdictionCode, form.year),
+            home,
+          );
     const read =
       form.year === null
         ? { used: {}, problems: {} }
@@ -386,6 +397,7 @@ export function useTakeHome(
   function backToSalaryOnly() {
     if (request.status !== 'success') return;
     const { asked: card, response } = request;
+    setHome(DEFAULT_HOME_CHOICE);
     run({}, true, {
       jurisdictionCode: card.jurisdictionCode,
       year: card.year,
@@ -411,6 +423,8 @@ export function useTakeHome(
       values.year ?? now().getFullYear(),
     ),
     blockedByAnswers,
+    home,
+    setHome,
     setAnswer,
     backToSalaryOnly,
     payPeriod,

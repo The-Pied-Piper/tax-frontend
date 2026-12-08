@@ -1,6 +1,10 @@
 import { useId, useState, type ReactNode } from 'react';
 import type { AnswerField } from '../adapters';
-import type { HomeGroup, QuestionView } from '../state/optionalQuestions';
+import {
+  DEFAULT_HOME_CHOICE,
+  type HomeChoice,
+  type QuestionView,
+} from '../state/optionalQuestions';
 import { strings } from '../strings';
 import styles from './OptionalQuestions.module.css';
 
@@ -9,6 +13,9 @@ type Props = {
   /** Goes up each time a press of Calculate was stopped by an answer; the section opens on each. */
   blocked?: number;
   onChange: (field: AnswerField, text: string) => void;
+  /** The answer to "Do you rent or own your home?"; Other when not given. */
+  home?: HomeChoice;
+  onHomeChange?: (home: HomeChoice) => void;
 };
 
 // A closed-by-default disclosure that a stopped press of Calculate opens, even
@@ -41,13 +48,19 @@ function Disclosure({
   );
 }
 
-const GROUP_ORDER: readonly HomeGroup[] = ['rent', 'own'];
+const HOME_CHOICES: readonly HomeChoice[] = ['rent', 'own', 'other'];
 
 // Display only: the boxes, their words and problems come ready from the page
-// hook. Closed by default, so the form is the one it always was. Home
-// questions, when a place asks them, sit under "Your home" in two closed
-// groups, so a renter is not shown the owner's questions unless they open them.
-export function OptionalQuestions({ questions, blocked = 0, onChange }: Props) {
+// hook. Closed by default, so the form is the one it always was. When a place
+// asks home questions, one plain question "Do you rent or own your home?" with
+// Rent, Own and Other (the default) picks which of them show.
+export function OptionalQuestions({
+  questions,
+  blocked = 0,
+  onChange,
+  home = DEFAULT_HOME_CHOICE,
+  onHomeChange,
+}: Props) {
   const id = useId();
   if (questions.length === 0) return null;
   const copy = strings.optionalQuestions;
@@ -97,33 +110,36 @@ export function OptionalQuestions({ questions, blocked = 0, onChange }: Props) {
   }
 
   const plain = questions.filter((q) => q.group === undefined);
-  const home = GROUP_ORDER.map((group) => ({
-    group,
-    members: questions.filter((q) => q.group === group),
-  })).filter((g) => g.members.length > 0);
-  const groupTitle = { rent: copy.home.rentGroup, own: copy.home.ownGroup };
+  const hasHome = questions.some((q) => q.group !== undefined);
+  const chosen = questions.filter((q) => q.group === home);
+  const homeCopy = copy.home;
   return (
     <Disclosure summary={copy.toggle} blocked={blocked}>
       <div className={styles.questions}>
         <p className={styles.intro}>{copy.intro}</p>
         {plain.map(field)}
-        {home.length > 0 && (
-          <div className={styles.home}>
-            <Disclosure summary={copy.home.heading} blocked={blocked}>
-              <div className={styles.questions}>
-                {home.map((g) => (
-                  <div className={styles.group} key={g.group}>
-                    <Disclosure summary={groupTitle[g.group]} blocked={blocked}>
-                      <div className={styles.questions}>
-                        {g.members.map(field)}
-                      </div>
-                    </Disclosure>
-                  </div>
-                ))}
-              </div>
-            </Disclosure>
-          </div>
+        {hasHome && (
+          <fieldset className={styles.home}>
+            <legend className={styles.homeLegend}>{homeCopy.legend}</legend>
+            <div className={styles.choices}>
+              {HOME_CHOICES.map((choice) => (
+                <label key={choice} className={styles.choice}>
+                  <input
+                    type="radio"
+                    name={`${id}-home`}
+                    value={choice}
+                    checked={home === choice}
+                    onChange={() => {
+                      onHomeChange?.(choice);
+                    }}
+                  />
+                  {homeCopy[choice]}
+                </label>
+              ))}
+            </div>
+          </fieldset>
         )}
+        {chosen.map(field)}
       </div>
     </Disclosure>
   );

@@ -2,8 +2,14 @@ import type { AnswerField } from '../adapters';
 import { strings } from '../strings';
 import { daysInYear, type AnswerProblems, type AnswerTexts } from './answers';
 
-/** The groups of the home questions, listed under "Your home". */
+/** The groups of the home questions, one per answer of "Do you rent or own your home?". */
 export type HomeGroup = 'rent' | 'own';
+
+/** The answer to "Do you rent or own your home?"; Other asks no home question. Never sent. */
+export type HomeChoice = HomeGroup | 'other';
+
+/** The choice a form starts with. */
+export const DEFAULT_HOME_CHOICE: HomeChoice = 'other';
 
 const GROUPS: Partial<Record<AnswerField, HomeGroup>> = {
   rent_paid: 'rent',
@@ -12,6 +18,18 @@ const GROUPS: Partial<Record<AnswerField, HomeGroup>> = {
   homeowner_credit_advance: 'own',
   days_at_address: 'own',
 };
+
+/**
+ * The boxes still in play for a home choice: a place that asks owners' questions
+ * too keeps only the group chosen (none for Other); every other box stays.
+ */
+export function visibleFields(
+  asked: readonly AnswerField[],
+  home: HomeChoice,
+): AnswerField[] {
+  if (!asked.includes('school_taxes_paid')) return [...asked];
+  return asked.filter((f) => GROUPS[f] === undefined || GROUPS[f] === home);
+}
 
 /** A hint longer than this many characters is folded into closed help. */
 const LONG_HINT = 160;
@@ -31,7 +49,7 @@ export type QuestionView = {
   decimal?: boolean;
   /** True when the hint is long enough to show as closed help under the box rather than a line. */
   foldHint?: boolean;
-  /** The small group the box is listed under ("Your home"), when its place groups its home questions. */
+  /** The home group the box belongs to, when its place groups its home questions. */
   group?: HomeGroup;
   problem: string | null;
 };

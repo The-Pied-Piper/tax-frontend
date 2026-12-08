@@ -1,5 +1,5 @@
 import { strings } from '../strings';
-import { questionViews } from './optionalQuestions';
+import { questionViews, visibleFields } from './optionalQuestions';
 
 const copy = strings.optionalQuestions;
 
@@ -106,5 +106,25 @@ describe('questionViews', () => {
 
   it('draws nothing when nothing is asked', () => {
     expect(questionViews([], {}, {}, 2025)).toEqual([]);
+  });
+
+  it('keeps only the chosen home group, birth year always, and none for Other', () => {
+    expect(visibleFields(MANITOBA, 'rent')).toEqual([
+      'birth_year',
+      'rent_paid',
+      'months_rent_paid',
+    ]);
+    expect(visibleFields(MANITOBA, 'own')).toEqual([
+      'birth_year',
+      'school_taxes_paid',
+      'homeowner_credit_advance',
+      'days_at_address',
+    ]);
+    expect(visibleFields(MANITOBA, 'other')).toEqual(['birth_year']);
+  });
+
+  it('leaves a place without owner questions alone, whatever the choice', () => {
+    const bc = ['birth_year', 'months_rent_paid'] as const;
+    expect(visibleFields(bc, 'other')).toEqual([...bc]);
   });
 });

@@ -462,11 +462,12 @@ export const strings = {
       hint: 'Leave blank if you did not rent. You need at least 6 months of rent paid to someone you are not related to.',
       invalid: 'Enter a whole number of months from 0 to 12.',
     },
-    // Manitoba's home questions: rent, or school taxes if you own.
+    // Manitoba's home questions: one question, and the choice picks which boxes show.
     home: {
-      heading: 'Your home',
-      rentGroup: 'Rent',
-      ownGroup: 'Own',
+      legend: 'Do you rent or own your home?',
+      rent: 'Rent',
+      own: 'Own',
+      other: 'Other',
     },
     rentMonthsManitoba: {
       hint: 'Leave blank if you did not rent. Count a month only if you qualified and lived there for more than half of it. Do not count a month if you shared the home with its owner or also claimed it as an owner. If you rented more than one home, add the months together. Only one person can claim a home for a month. Without the months, no rent credit is counted.',

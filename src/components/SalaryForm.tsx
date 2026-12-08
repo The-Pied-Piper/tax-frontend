@@ -13,7 +13,7 @@ import {
   toDisplaySalary,
   toPlainSalary,
 } from '../money/salaryInput';
-import type { QuestionView } from '../state/optionalQuestions';
+import type { HomeChoice, QuestionView } from '../state/optionalQuestions';
 import type { SalaryCheck } from '../state/salary';
 import type { FormValues, JurisdictionsState } from '../state/useTakeHome';
 import { languageCode, strings } from '../strings';
@@ -35,6 +35,9 @@ type Props = {
   /** Goes up each time an answer's problem stopped a press of Calculate. */
   questionsBlocked?: number;
   onAnswerChange?: (field: AnswerField, text: string) => void;
+  /** The answer to "Do you rent or own your home?", for a place that asks home questions. */
+  home?: HomeChoice;
+  onHomeChange?: (home: HomeChoice) => void;
   onJurisdictionChange: (code: string) => void;
   onYearChange: (year: number) => void;
   onSalaryChange: (salary: string) => void;
@@ -58,6 +61,8 @@ export function SalaryForm({
   questions = [],
   questionsBlocked,
   onAnswerChange,
+  home,
+  onHomeChange,
   onJurisdictionChange,
   onYearChange,
   onSalaryChange,
@@ -222,6 +227,8 @@ export function SalaryForm({
             questions={questions}
             blocked={questionsBlocked}
             onChange={onAnswerChange}
+            home={home}
+            onHomeChange={onHomeChange}
           />
         </div>
       )}

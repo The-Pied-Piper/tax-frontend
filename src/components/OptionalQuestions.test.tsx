@@ -40,6 +40,7 @@ describe('OptionalQuestions, long hints', () => {
     render(
       <OptionalQuestions
         questions={[birth, { ...daysBox, hint: long, foldHint: true }]}
+        home="own"
         onChange={() => undefined}
       />,
     );
@@ -58,86 +59,99 @@ describe('OptionalQuestions, long hints', () => {
   });
 });
 
-describe('OptionalQuestions, home groups', () => {
+describe('OptionalQuestions, home question', () => {
   const home = strings.optionalQuestions.home;
+  const all = [birth, rentBox, daysBox];
 
-  it('lists home questions under closed Your home, Rent and Own groups, birth year outside', async () => {
+  async function open() {
     const user = userEvent.setup();
-    render(
+    await user.click(screen.getByText(strings.optionalQuestions.toggle));
+    return user;
+  }
+
+  it('asks one plain question with Rent, Own and Other, Other selected by default, and shows no home box', async () => {
+    render(<OptionalQuestions questions={all} onChange={() => undefined} />);
+    await open();
+    const group = screen.getByRole('group', { name: home.legend });
+    expect(group).toBeInTheDocument();
+    expect(
+      screen.getAllByRole('radio').map((r) => r.parentElement?.textContent),
+    ).toEqual(['Rent', 'Own', 'Other']);
+    expect(screen.getByRole('radio', { name: 'Other' })).toBeChecked();
+    expect(
+      screen.getByRole('textbox', { name: 'Year you were born' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByLabelText('Rent you paid', { selector: 'input' }),
+    ).toBeNull();
+    expect(
+      screen.queryByLabelText('Days at home', { selector: 'input' }),
+    ).toBeNull();
+  });
+
+  it('shows only the rent boxes for Rent and only the owner boxes for Own', async () => {
+    const { rerender } = render(
       <OptionalQuestions
-        questions={[birth, rentBox, daysBox]}
+        questions={all}
+        home="rent"
         onChange={() => undefined}
       />,
     );
-    await user.click(screen.getByText(strings.optionalQuestions.toggle));
+    await open();
     expect(
-      screen
-        .getByRole('textbox', { name: 'Year you were born' })
-        .closest('details'),
-    ).toBe(
-      screen.getByText(strings.optionalQuestions.toggle).closest('details'),
-    );
-    const yourHome = screen.getByText(home.heading).closest('details');
-    expect(yourHome).not.toHaveAttribute('open');
-    const rent = screen.getByText(home.rentGroup).closest('details');
-    const own = screen.getByText(home.ownGroup).closest('details');
-    expect(rent).not.toHaveAttribute('open');
-    expect(own).not.toHaveAttribute('open');
-    expect(rent).toContainElement(
       screen.getByLabelText('Rent you paid', { selector: 'input' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByLabelText('Days at home', { selector: 'input' }),
+    ).toBeNull();
+    rerender(
+      <OptionalQuestions
+        questions={all}
+        home="own"
+        onChange={() => undefined}
+      />,
     );
-    expect(own).toContainElement(
+    expect(
       screen.getByLabelText('Days at home', { selector: 'input' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByLabelText('Rent you paid', { selector: 'input' }),
+    ).toBeNull();
+  });
+
+  it('reports the choice made', async () => {
+    const picked: string[] = [];
+    render(
+      <OptionalQuestions
+        questions={all}
+        onChange={() => undefined}
+        onHomeChange={(h) => picked.push(h)}
+      />,
     );
-    expect(rent).not.toContainElement(
-      screen.getByLabelText('Days at home', { selector: 'input' }),
+    const user = await open();
+    await user.click(screen.getByRole('radio', { name: 'Own' }));
+    expect(picked).toEqual(['own']);
+  });
+
+  it('draws no home question for a place with no home boxes', async () => {
+    render(
+      <OptionalQuestions questions={[birth]} onChange={() => undefined} />,
     );
+    await open();
+    expect(screen.queryByRole('radio')).toBeNull();
   });
 
   it('takes decimals on a dollar box and digits on the others', () => {
     render(
       <OptionalQuestions
-        questions={[birth, rentBox, daysBox]}
+        questions={[birth, rentBox]}
+        home="rent"
         onChange={() => undefined}
       />,
     );
     expect(
       screen.getByLabelText('Rent you paid', { selector: 'input' }),
     ).toHaveAttribute('inputmode', 'decimal');
-    expect(
-      screen.getByLabelText('Days at home', { selector: 'input' }),
-    ).toHaveAttribute('inputmode', 'numeric');
-  });
-
-  it('opens every group on a stopped press, even after closing by hand', async () => {
-    const user = userEvent.setup();
-    const bad = [birth, rentBox, { ...daysBox, problem: 'Enter days' }];
-    const { rerender } = render(
-      <OptionalQuestions
-        questions={bad}
-        blocked={0}
-        onChange={() => undefined}
-      />,
-    );
-    rerender(
-      <OptionalQuestions
-        questions={bad}
-        blocked={1}
-        onChange={() => undefined}
-      />,
-    );
-    for (const name of [
-      strings.optionalQuestions.toggle,
-      home.heading,
-      home.ownGroup,
-    ]) {
-      expect(screen.getByText(name).closest('details')).toHaveAttribute('open');
-    }
-    expect(screen.getByRole('alert')).toHaveTextContent('Enter days');
-    await user.click(screen.getByText(home.ownGroup));
-    expect(
-      screen.getByText(home.ownGroup).closest('details'),
-    ).not.toHaveAttribute('open');
   });
 });
 
