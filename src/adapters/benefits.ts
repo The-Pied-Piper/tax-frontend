@@ -1,6 +1,6 @@
 import type { Benefit, ComputeTakeHomeCalculationResponse } from '../api';
-import { sumAmounts } from '../money/sum';
 import { isPositive } from '../money/sign';
+import { sumAmounts } from '../money/sum';
 import { strings } from '../strings';
 import { responseUnit } from './fallback';
 import type { BenefitRow, BenefitsView } from './types';
