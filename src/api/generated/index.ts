@@ -2,6 +2,7 @@
 
 export type {
   Answer,
+  Benefit,
   ClientOptions,
   ComputeTakeHomeCalculationData,
   ComputeTakeHomeCalculationError,
