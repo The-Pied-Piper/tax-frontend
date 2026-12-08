@@ -103,7 +103,7 @@ export function App({ client, registry, initial, clock }: Props) {
       // A pre-built salary page stays salary-only: it draws no optional boxes.
       onAnswerChange={answerFirst ? undefined : page.setAnswer}
       home={page.home}
-      onHomeChange={page.setHome}
+      onHomeChange={answerFirst ? undefined : page.setHome}
       onJurisdictionChange={page.setJurisdictionCode}
       onYearChange={page.setYear}
       onSalaryChange={page.setSalary}
