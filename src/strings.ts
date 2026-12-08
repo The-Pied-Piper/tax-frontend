@@ -540,6 +540,53 @@ export const strings = {
         'A rent credit does not change your take-home. It comes off the tax you owe when you file, and any extra is refunded to you.',
     },
   },
+  // The credits and benefits card under the take-home card. Amounts are yearly
+  // and are not counted in take-home.
+  benefitsCard: {
+    heading: 'Credits and benefits you can claim',
+    yearlyNote:
+      'Yearly amounts. They are not counted in your take-home, and the pay-period switch does not change them.',
+    returnSection: 'Claimed on your return',
+    otherSection: 'Paid to you separately, not with your refund',
+    total: 'Total',
+    zeroDisclosure: 'No amount for you in these',
+    allZero:
+      'Checked for credits and benefits you can claim: $0 at this salary',
+    rows: {
+      eiOverpayment: {
+        name: 'EI you paid in too much',
+        claimed: 'Worked out for you when you file',
+      },
+      quebecEiOverpayment: {
+        name: 'EI you paid in too much, minus your Québec parental insurance premium',
+        claimed: 'Worked out for you when you file your federal return',
+      },
+      canadaWorkersBenefit: {
+        name: 'Canada workers benefit',
+        claimed: 'Claimed with Schedule 6',
+      },
+      provincialCredits: {
+        name: 'Provincial or territorial credits',
+        claimed:
+          'Claimed on your province or territory credit form, filed with your return',
+      },
+      quebecMedicalSupplement: {
+        name: 'Québec medical expense supplement',
+        claimed:
+          'Claimed with a worksheet, only if you claimed medical expenses',
+      },
+      quebecWorkPremium: {
+        name: 'Québec work premium',
+        claimed:
+          'Claimed on your Québec return. Schedule P makes sure you get the full amount',
+      },
+      quebecSolidarity: {
+        name: 'Québec solidarity tax credit',
+        claimed:
+          'Claimed with Schedule D, and you must be registered for direct deposit. Revenu Québec pays it monthly, four times a year or once a year.',
+      },
+    },
+  },
   answer: {
     heading: 'Your estimate',
     label: {
