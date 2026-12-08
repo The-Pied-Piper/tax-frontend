@@ -35,9 +35,6 @@ export function visibleFields(
   });
 }
 
-/** A hint longer than this many characters is folded into closed help. */
-const LONG_HINT = 160;
-
 /** The widest dollar text: 14 digits, a point and two decimals. */
 const DOLLARS_LENGTH = 17;
 
@@ -51,8 +48,6 @@ export type QuestionView = {
   maxLength: number;
   /** Dollar boxes take decimals; the others whole numbers. */
   decimal?: boolean;
-  /** True when the hint is long enough to show as closed help under the box rather than a line. */
-  foldHint?: boolean;
   /** The home group the box belongs to: shown only while that group is ticked. */
   group?: HomeGroup;
   problem: string | null;
@@ -67,10 +62,7 @@ export function questionViews(
 ): QuestionView[] {
   const copy = strings.optionalQuestions;
   const owners = asksOwners(asked);
-  return asked.map((field): QuestionView => {
-    const view = viewOf(field);
-    return view.hint.length > LONG_HINT ? { ...view, foldHint: true } : view;
-  });
+  return asked.map(viewOf);
 
   function viewOf(field: AnswerField): QuestionView {
     const common = {

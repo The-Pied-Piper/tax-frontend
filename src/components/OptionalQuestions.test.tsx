@@ -33,29 +33,30 @@ const daysBox: QuestionView = {
   problem: null,
 };
 
-describe('OptionalQuestions, long hints', () => {
-  it('keeps a short hint under its box and closes a long one under "More about this question"', async () => {
+describe('OptionalQuestions, hints', () => {
+  it('closes every hint, short or long, under "More about this question"', async () => {
     const user = userEvent.setup();
     const long = 'A long explanation. '.repeat(12);
     render(
       <OptionalQuestions
-        questions={[birth, { ...daysBox, hint: long, foldHint: true }]}
+        questions={[birth, { ...daysBox, hint: long }]}
         year={2025}
         home={{ rent: false, own: true }}
         onChange={() => undefined}
       />,
     );
     await user.click(screen.getByText(strings.optionalQuestions.toggle));
-    expect(screen.getByText('A hint').closest('details')).toBe(
-      screen.getByText(strings.optionalQuestions.toggle).closest('details'),
+    const [shortMore, more] = screen.getAllByText(
+      strings.optionalQuestions.moreHelp,
     );
-    const more = screen.getByText(strings.optionalQuestions.moreHelp);
-    const help = more.closest('details');
+    expect(shortMore?.closest('details')).not.toHaveAttribute('open');
+    expect(shortMore?.closest('details')).toHaveTextContent('A hint');
+    const help = more?.closest('details');
     expect(help).not.toHaveAttribute('open');
     expect(help).toHaveTextContent(long.trim());
     const box = screen.getByLabelText('Days at home', { selector: 'input' });
     expect(box).toHaveAccessibleDescription(long.trim());
-    await user.click(more);
+    if (more) await user.click(more);
     expect(help).toHaveAttribute('open');
   });
 });

@@ -14,7 +14,6 @@ describe('questionViews', () => {
     expect(views).toEqual([
       {
         field: 'birth_year',
-        foldHint: true,
         label: copy.birthYear.label,
         hint: copy.birthYear.hint,
         value: '1958',
@@ -89,20 +88,6 @@ describe('questionViews', () => {
     );
     expect(rent?.group).toBe('rent');
     expect(rent?.hint).toBe(copy.rentMonths.hint);
-  });
-
-  it('folds a hint over 160 characters into closed help and leaves short ones as lines', () => {
-    const views = questionViews(MANITOBA, {}, {}, 2025);
-    for (const v of views) {
-      expect(v.foldHint === true, v.field).toBe(v.hint.length > 160);
-    }
-    expect(views.find((v) => v.field === 'school_taxes_paid')?.foldHint).toBe(
-      true,
-    );
-    expect(views.find((v) => v.field === 'birth_year')?.foldHint).toBe(true);
-    expect(
-      questionViews(['months_rent_paid'], {}, {}, 2025)[0]?.foldHint,
-    ).toBeUndefined();
   });
 
   it('draws nothing when nothing is asked', () => {

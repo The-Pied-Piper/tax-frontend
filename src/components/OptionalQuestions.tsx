@@ -92,19 +92,13 @@ export function OptionalQuestions({
             aria-describedby={q.problem ? `${hintId} ${errorId}` : hintId}
           />
         </div>
-        {q.foldHint ? (
-          // A long explanation stays closed until asked for, so the form stays short.
-          <details className={styles.help}>
-            <summary className={styles.helpSummary}>{copy.moreHelp}</summary>
-            <span id={hintId} className={styles.hint}>
-              {q.hint}
-            </span>
-          </details>
-        ) : (
+        {/* Every explanation stays closed until asked for, so the form stays short. */}
+        <details className={styles.help}>
+          <summary className={styles.helpSummary}>{copy.moreHelp}</summary>
           <span id={hintId} className={styles.hint}>
             {q.hint}
           </span>
-        )}
+        </details>
         {q.problem && (
           <p id={errorId} className={styles.error} role="alert">
             {q.problem}
