@@ -8,8 +8,8 @@ import { cad, months } from '../test/units';
 import { adapters } from './index';
 import { caAbAdapter } from './ca-ab';
 
-const r2025 = fixture2025 as ComputeTakeHomeCalculationResponse;
-const r2026 = fixture2026 as ComputeTakeHomeCalculationResponse;
+const r2025 = fixture2025 as unknown as ComputeTakeHomeCalculationResponse;
+const r2026 = fixture2026 as unknown as ComputeTakeHomeCalculationResponse;
 
 function figures(response: ComputeTakeHomeCalculationResponse) {
   const result = caAbAdapter.adapt(response);

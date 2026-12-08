@@ -1,4 +1,5 @@
 import type { ComputeTakeHomeCalculationResponse } from '../api';
+import { adaptBenefits } from './benefits';
 import { fallbackResult } from './fallback';
 import { ENGINE_NAMES, SHARED_QUESTIONS } from './questions';
 import type { AdaptedResult, AnswerField, JurisdictionAdapter } from './types';
@@ -71,7 +72,8 @@ export class AdapterRegistry {
     response: ComputeTakeHomeCalculationResponse,
   ): AdaptedResult {
     const adapter = this.find(jurisdictionCode, year);
-    return adapter ? adapter.adapt(response) : fallbackResult(response);
+    const output = adapter ? adapter.adapt(response) : fallbackResult(response);
+    return { ...output, benefits: adaptBenefits(response) };
   }
 }
 

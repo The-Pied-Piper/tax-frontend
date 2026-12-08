@@ -3,6 +3,7 @@ import type { ApiClient } from './api';
 import { AdvancedView } from './components/AdvancedView';
 import { AnswerCard } from './components/AnswerCard';
 import { Breadcrumb } from './components/Breadcrumb';
+import { BenefitsCard } from './components/BenefitsCard';
 import { Breakdown } from './components/Breakdown';
 import { ErrorNotice } from './components/ErrorNotice';
 import { LearnMore } from './components/LearnMore';
@@ -79,6 +80,7 @@ export function App({ client, registry, initial, clock }: Props) {
         />
         <AdvancedView groups={shown.adapted.advanced} />
       </AnswerCard>
+      <BenefitsCard view={shown.adapted.benefits} />
       {text && (
         <section className="page-summary-section">
           <h2>{strings.summaryHeading}</h2>

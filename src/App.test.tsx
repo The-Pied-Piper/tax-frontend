@@ -15,6 +15,7 @@ import {
 } from './api';
 import compute2026 from './api/fixtures/compute-on-2026-70000.json';
 import compute2025 from './api/fixtures/compute-on-2025-70000.json';
+import computeOn20000 from './api/fixtures/compute-on-2026-20000.json';
 import computeAb2025 from './api/fixtures/compute-ab-2025-70000.json';
 import computeAb2026 from './api/fixtures/compute-ab-2026-70000.json';
 import computeBc2025 from './api/fixtures/compute-bc-2025-70000.json';
@@ -1048,7 +1049,7 @@ describe.each(['light', 'dark'] as const)(
     it('has the same footer links in the pre-rendered salary page', () => {
       const data: SalaryPageData = {
         jurisdictions: jurisdictions.jurisdictions,
-        response: compute2026 as SalaryPageData['response'],
+        response: compute2026 as unknown as SalaryPageData['response'],
         jurisdictionCode: 'CA-ON',
         year: 2026,
         salary: '70000',
@@ -1304,7 +1305,7 @@ describe('a pre-built salary page without optional questions', () => {
     const { client } = setupOptional();
     const data: SalaryPageData = {
       jurisdictions: optionalPlaces,
-      response: compute2026 as SalaryPageData['response'],
+      response: compute2026 as unknown as SalaryPageData['response'],
       jurisdictionCode: 'CA-ON',
       year: 2026,
       salary: '70000',
@@ -1317,5 +1318,69 @@ describe('a pre-built salary page without optional questions', () => {
     if (form) {
       expect(within(form).queryByText(optionalCopy.toggle)).toBeNull();
     }
+  });
+});
+
+describe('the credits and benefits card', () => {
+  const copy = strings.benefitsCard;
+  const salaryPage = (answer: unknown): SalaryPageData => ({
+    jurisdictions: jurisdictions.jurisdictions,
+    response: answer as SalaryPageData['response'],
+    jurisdictionCode: 'CA-ON',
+    year: 2026,
+    salary: '20000',
+  });
+
+  const cardOf = () =>
+    screen
+      .getByRole('heading', { name: copy.heading })
+      .closest('section') as HTMLElement;
+
+  it('sits under the take-home card, which keeps its own figures', () => {
+    render(<App initial={salaryPage(computeOn20000)} />);
+    const answer = screen
+      .getByRole('heading', { name: strings.answer.heading })
+      .closest('section');
+    const card = screen
+      .getByRole('heading', { name: copy.heading })
+      .closest('section');
+    expect(answer).not.toBeNull();
+    expect(card).not.toBeNull();
+    expect(answer).not.toContainElement(card);
+    expect(
+      (answer as Node).compareDocumentPosition(card as Node) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(within(card as HTMLElement).getByText('$1,665.00')).toBeVisible();
+    expect(
+      within(answer as HTMLElement).getAllByText('$18,588.76'),
+    ).not.toHaveLength(0);
+  });
+
+  it('does not change when the pay period changes', async () => {
+    const user = userEvent.setup();
+    render(<App initial={salaryPage(computeOn20000)} />);
+    await user.click(
+      screen.getByRole('radio', { name: strings.payPeriod.monthly }),
+    );
+    const card = cardOf();
+    expect(within(card).getByText('$1,665.00')).toBeVisible();
+    expect(within(card).queryByText('$138.75')).toBeNull();
+  });
+
+  it('is drawn after a calculation on the calculator page', async () => {
+    const user = userEvent.setup();
+    render(<App client={fixtureClient(undefined, computeOn20000)} />);
+    await user.type(
+      await screen.findByRole('textbox', { name: strings.form.salary }),
+      '20000',
+    );
+    await user.click(
+      screen.getByRole('button', { name: strings.form.calculate }),
+    );
+    expect(
+      await screen.findByRole('heading', { name: copy.heading }),
+    ).toBeVisible();
+    expect(within(cardOf()).getByText('$1,665.00')).toBeVisible();
   });
 });

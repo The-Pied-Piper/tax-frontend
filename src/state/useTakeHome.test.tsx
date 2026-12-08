@@ -6,7 +6,7 @@ import { ontarioTargets } from '../test/pageLinks';
 import { strings } from '../strings';
 import { useTakeHome, type SalaryPageData } from './useTakeHome';
 
-const compute = computeFixture as ComputeTakeHomeCalculationResponse;
+const compute = computeFixture as unknown as ComputeTakeHomeCalculationResponse;
 
 const initial: SalaryPageData = {
   jurisdictions: jurisdictions.jurisdictions,

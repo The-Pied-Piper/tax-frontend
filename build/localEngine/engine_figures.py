@@ -923,6 +923,15 @@ class Figures:
                 raise ValueError(f"{code} {year}: the engine declares no rates")
             return {"amount": str(value.value), "unit": _unit(value.unit)}
 
+        def benefit(part) -> dict:
+            """One money part paid to the person (tax-service #81): the engine's title, line and amount."""
+            return {
+                "title": part.title,
+                "reference": _present(part.reference),
+                "amount": str(part.amount.quantize(CENTS)),
+                "unit": _unit(part.unit),
+            }
+
         answer = {
             "salary": str(result.salary),
             "total_deductions": str(result.total_deductions.quantize(CENTS)),
@@ -931,6 +940,8 @@ class Figures:
             "unit": _unit(result.unit),
             "average_income_tax_rate": rate(result.average_tax_rate),
             "marginal_income_tax_rate": rate(result.marginal_tax_rate),
+            "return_benefits": [benefit(part) for part in result.return_benefits],
+            "other_benefits": [benefit(part) for part in result.other_benefits],
         }
         if with_trace:
             answer["trace"] = [

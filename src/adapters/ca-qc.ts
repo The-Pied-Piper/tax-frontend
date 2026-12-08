@@ -7,7 +7,7 @@ import { strings } from '../strings';
 import { find, row, sameUnit, type Found, type Wanted } from './ca-federal';
 import { advancedGroups, fallbackResult, responseUnit } from './fallback';
 import type {
-  AdaptedResult,
+  AdapterOutput,
   AdvancedGroup,
   JurisdictionAdapter,
 } from './types';
@@ -88,14 +88,14 @@ function quebecGroups(groups: AdvancedGroup[]): AdvancedGroup[] {
 /** The shared fallback (no simple rows), with the Québec wording on its advanced view. */
 function quebecFallback(
   response: ComputeTakeHomeCalculationResponse,
-): AdaptedResult {
+): AdapterOutput {
   const fallback = fallbackResult(response);
   return { ...fallback, advanced: quebecGroups(fallback.advanced) };
 }
 
 export const caQcAdapter: JurisdictionAdapter = {
   jurisdictionCode: 'CA-QC',
-  adapt(response): AdaptedResult {
+  adapt(response): AdapterOutput {
     const found: Record<keyof typeof LABELS, Found | undefined> = {
       qpp: find(response, LABELS.qpp),
       qpp2: find(response, LABELS.qpp2),

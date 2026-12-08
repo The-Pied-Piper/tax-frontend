@@ -12,7 +12,7 @@ import type { BuiltProvince } from './generate';
 import type { EngineSweep } from '../localEngine/read';
 import { provinceSweeps } from './sweep';
 
-const saved = fixture70000 as ComputeTakeHomeCalculationResponse;
+const saved = fixture70000 as unknown as ComputeTakeHomeCalculationResponse;
 const list: ListJurisdictionsResponse = jurisdictions;
 const [ontario, alberta] = provinces;
 if (!ontario || !alberta) throw new Error('province list');
