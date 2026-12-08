@@ -81,6 +81,8 @@ export function engineOf(
     unit: response.unit,
     average_income_tax_rate: response.average_income_tax_rate,
     marginal_income_tax_rate: response.marginal_income_tax_rate,
+    return_benefits: response.return_benefits,
+    other_benefits: response.other_benefits,
     trace: response.trace,
   };
 }

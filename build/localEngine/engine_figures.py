@@ -923,6 +923,17 @@ class Figures:
                 raise ValueError(f"{code} {year}: the engine declares no rates")
             return {"amount": str(value.value), "unit": _unit(value.unit)}
 
+        def benefits(parts) -> list[dict]:
+            return [
+                {
+                    "title": part.title,
+                    "reference": part.reference,
+                    "amount": str(part.amount.quantize(CENTS)),
+                    "unit": _unit(part.unit),
+                }
+                for part in parts
+            ]
+
         answer = {
             "salary": str(result.salary),
             "total_deductions": str(result.total_deductions.quantize(CENTS)),
@@ -931,6 +942,8 @@ class Figures:
             "unit": _unit(result.unit),
             "average_income_tax_rate": rate(result.average_tax_rate),
             "marginal_income_tax_rate": rate(result.marginal_tax_rate),
+            "return_benefits": benefits(result.return_benefits),
+            "other_benefits": benefits(result.other_benefits),
         }
         if with_trace:
             answer["trace"] = [
