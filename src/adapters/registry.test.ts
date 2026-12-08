@@ -174,6 +174,8 @@ describe('advancedGroups', () => {
       marginal_income_tax_rate: { amount: '0.2965', unit: percent },
       take_home: '1.00',
       unit: cad,
+      return_benefits: [],
+      other_benefits: [],
       provisional: false,
       trace: [
         {
@@ -247,6 +249,8 @@ describe('advancedGroups', () => {
         marginal_income_tax_rate: { amount: '0.2965', unit: percent },
         take_home: '1.00',
         unit: cad,
+        return_benefits: [],
+        other_benefits: [],
         provisional: false,
       }),
     ).toEqual([]);
