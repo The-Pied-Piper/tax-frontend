@@ -189,7 +189,7 @@ describe('SalaryForm optional questions', () => {
     ).toBeTruthy();
   });
 
-  it('draws no optional section without a handler (a pre-built salary page)', () => {
+  it('draws no optional section without a handler', () => {
     withQuestions({ questions: [question] });
     expect(screen.queryByText(strings.optionalQuestions.toggle)).toBeNull();
   });
