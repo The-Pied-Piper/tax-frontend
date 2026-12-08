@@ -54,7 +54,7 @@ describe('renderSalaryApp (the static body of a salary page)', () => {
 
   it('has the optional questions section, closed, in the HTML', () => {
     show(dataFor(compute70000, '70000'));
-    const toggle = screen.getByText('Make it more accurate (optional)');
+    const toggle = screen.getByText(strings.optionalQuestions.toggle);
     expect(toggle.closest('details')).not.toHaveAttribute('open');
   });
 
