@@ -1,4 +1,5 @@
 import type { AnswerField } from '../adapters';
+import type { Answer } from '../api';
 import { groupThousands, withUnit } from '../money/format';
 import { dollarsText } from '../money/dollarsText';
 import { wholeNumber } from '../money/wholeNumber';
@@ -136,4 +137,21 @@ export function basedOnParts(used: UsedAnswers): string[] {
   if (used.days_at_address !== undefined)
     parts.push(words.daysAtAddress(used.days_at_address));
   return parts;
+}
+
+/**
+ * The `answers` list of the request: one entry per engine input an answer
+ * sets, the value as text. Empty when nothing was answered.
+ */
+export function requestAnswers(
+  asked: readonly AnswerField[],
+  used: UsedAnswers,
+  namesOf: (field: AnswerField) => readonly string[],
+): Answer[] {
+  return asked.flatMap((field) => {
+    const value = used[field];
+    return value === undefined
+      ? []
+      : namesOf(field).map((name) => ({ name, value: String(value) }));
+  });
 }

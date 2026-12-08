@@ -35,6 +35,18 @@ describe('Manitoba adapter', () => {
     }
   });
 
+  it('sets its own months-of-rent engine input, and the shared ones for the rest', () => {
+    expect(adapters.answerNames('CA-MB', 2025, 'months_rent_paid')).toEqual([
+      'ca-mb/mb479_months_rented_line_37',
+    ]);
+    expect(adapters.answerNames('CA-MB', 2025, 'birth_year')).toEqual([
+      'ca/birth_year',
+    ]);
+    expect(adapters.answerNames('CA-BC', 2025, 'months_rent_paid')).toEqual([
+      'ca-bc/bc479_renters_months_line_37',
+    ]);
+  });
+
   it('shows the engine figures for $70,000 in 2025', () => {
     expect(figures(r2025)).toEqual([
       ['cpp', '3956.75'],

@@ -1,5 +1,10 @@
 import { strings } from '../strings';
-import { basedOnParts, daysInYear, readAnswers } from './answers';
+import {
+  basedOnParts,
+  daysInYear,
+  readAnswers,
+  requestAnswers,
+} from './answers';
 
 const copy = strings.optionalQuestions;
 const ALL = [
@@ -222,6 +227,36 @@ describe('basedOnParts', () => {
   it('keeps a zero answer: 0 months of rent is still an answer', () => {
     expect(basedOnParts({ months_rent_paid: 0 })).toEqual([
       'rent paid for 0 months',
+    ]);
+  });
+});
+
+describe('requestAnswers', () => {
+  const namesOf = (field: string) =>
+    field === 'days_lived_in_territory' ? ['a/one', 'a/two'] : [`n/${field}`];
+
+  it('is empty when nothing was answered', () => {
+    expect(requestAnswers(ALL, {}, namesOf)).toEqual([]);
+  });
+
+  it('lists one entry per engine input, values as text, in the asked order', () => {
+    expect(
+      requestAnswers(
+        ALL,
+        { days_lived_in_territory: 200, birth_year: 1950, rent_paid: '9000' },
+        namesOf,
+      ),
+    ).toEqual([
+      { name: 'n/birth_year', value: '1950' },
+      { name: 'a/one', value: '200' },
+      { name: 'a/two', value: '200' },
+      { name: 'n/rent_paid', value: '9000' },
+    ]);
+  });
+
+  it('keeps a zero answer: 0 months is still sent', () => {
+    expect(requestAnswers(ALL, { months_rent_paid: 0 }, namesOf)).toEqual([
+      { name: 'n/months_rent_paid', value: '0' },
     ]);
   });
 });

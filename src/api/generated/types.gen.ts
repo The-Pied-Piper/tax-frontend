@@ -30,40 +30,22 @@ export type ComputeTakeHomeCalculationRequest = {
    */
   include_trace?: boolean;
   /**
-   * Year of birth, a whole year from 1900 to the tax year. Optional; leave it out when not asking. Taken by every jurisdiction.
+   * Answers to the optional questions beside the salary, each the name of an input of the jurisdiction's return and its value. Leave it out, or send an empty list, when not asking. A name that is not an input of the return, a name sent twice and a value not written as its input's kind are refused. Answers are never logged.
    *
    */
-  birth_year?: number;
+  answers?: Array<Answer>;
+};
+
+export type Answer = {
   /**
-   * Months of rent paid in the tax year, 0 to 12. Optional; leave it out when not asking. Taken by British Columbia and Manitoba only; sent to another jurisdiction it is refused.
-   *
+   * The input's name, as the calculator lists it.
    */
-  months_rent_paid?: number;
+  name: string;
   /**
-   * Days lived in the territory in the tax year, from 1 to the number of days in the year. Optional; leave it out when not asking. Taken by Yukon, Northwest Territories and Nunavut only; sent to another jurisdiction it is refused.
+   * The value as text: digits for a whole number, digits with up to two decimals for an amount, a decimal number for a rate.
    *
    */
-  days_lived_in_territory?: number;
-  /**
-   * Rent paid in the tax year, in dollars with up to two decimals, 0 or more and below 1e15 (Manitoba MB479 line 30). Optional; leave it out when not asking. Taken by Manitoba only; sent to another jurisdiction it is refused.
-   *
-   */
-  rent_paid?: string;
-  /**
-   * School taxes paid in the tax year, in dollars with up to two decimals, 0 or more and below 1e15 (Manitoba MB479 line 20). Optional; leave it out when not asking. Taken by Manitoba only; sent to another jurisdiction it is refused.
-   *
-   */
-  school_taxes_paid?: string;
-  /**
-   * Homeowners affordability tax credit advance shown on the property tax statement, in dollars with up to two decimals, 0 or more and below 1e15 (Manitoba MB479 line 21). Optional; leave it out when none was received or not asking. Taken by Manitoba only; sent to another jurisdiction it is refused.
-   *
-   */
-  homeowner_credit_advance?: string;
-  /**
-   * Days lived at the address in the tax year, from 1 to the number of days in the year (Manitoba MB479 line 24). Optional; leave it out when not asking. Taken by Manitoba only; sent to another jurisdiction it is refused.
-   *
-   */
-  days_at_address?: number;
+  value: string;
 };
 
 export type ComputeTakeHomeCalculationResponse = {

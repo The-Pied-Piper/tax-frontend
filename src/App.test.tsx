@@ -1238,8 +1238,10 @@ describe('the optional questions on the calculator page', () => {
     });
     expect(sent[0]).toMatchObject({
       jurisdiction_code: 'CA-BC',
-      birth_year: 1950,
-      months_rent_paid: 12,
+      answers: [
+        { name: 'ca/birth_year', value: '1950' },
+        { name: 'ca-bc/bc479_renters_months_line_37', value: '12' },
+      ],
     });
     expect(window.location.search).toBe('');
     expect(window.location.hash).toBe('');
@@ -1250,8 +1252,7 @@ describe('the optional questions on the calculator page', () => {
     await waitFor(() => {
       expect(sent).toHaveLength(2);
     });
-    expect(sent[1]).not.toHaveProperty('birth_year');
-    expect(sent[1]).not.toHaveProperty('months_rent_paid');
+    expect(sent[1]).not.toHaveProperty('answers');
     await waitFor(() => {
       expect(
         screen.queryByText(optionalCopy.basedOn.lead, { exact: false }),

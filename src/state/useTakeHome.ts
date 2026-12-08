@@ -24,6 +24,7 @@ import { placeOptions, type PlaceOption } from './places';
 import { checkSalary, type SalaryCheck } from './salary';
 import {
   readAnswers,
+  requestAnswers,
   type AnswerProblems,
   type AnswerTexts,
   type UsedAnswers,
@@ -307,14 +308,14 @@ export function useTakeHome(
     const form = target ?? values;
     const check = checkSalary(form.salary);
     setSalaryCheck(check);
+    const askedHere =
+      form.year === null || seed
+        ? []
+        : registry.questions(form.jurisdictionCode, form.year);
     const read =
       form.year === null
         ? { used: {}, problems: {} }
-        : readAnswers(
-            seed ? [] : registry.questions(form.jurisdictionCode, form.year),
-            texts,
-            form.year,
-          );
+        : readAnswers(askedHere, texts, form.year);
     setAnswerProblems(read.problems);
     if (Object.keys(read.problems).length > 0)
       setBlockedByAnswers((n) => n + 1);
@@ -334,6 +335,9 @@ export function useTakeHome(
     const jurisdictionName =
       jurisdictions.find((j) => j.code === jurisdictionCode)?.name ??
       jurisdictionCode;
+    const answers = requestAnswers(askedHere, read.used, (field) =>
+      registry.answerNames(jurisdictionCode, year, field),
+    );
     latest.current += 1;
     const mine = latest.current;
     setRequest((r) => ({
@@ -347,7 +351,7 @@ export function useTakeHome(
         salary: form.salary.trim(),
         language_code: languageCode,
         include_trace: true,
-        ...read.used,
+        ...(answers.length > 0 ? { answers } : {}),
       })
       .then(
         (response) => {

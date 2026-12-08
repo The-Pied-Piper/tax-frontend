@@ -93,6 +93,8 @@ export interface JurisdictionAdapter {
   years?: readonly number[];
   /** The optional answers this jurisdiction asks; left out, only the shared ones (`SHARED_QUESTIONS`). */
   questions?: readonly AnswerField[];
+  /** Engine input names that differ from the shared ones (`ENGINE_NAMES`), by answer. */
+  answerNames?: Partial<Record<AnswerField, readonly string[]>>;
   adapt(response: ComputeTakeHomeCalculationResponse): AdaptedResult;
 }
 

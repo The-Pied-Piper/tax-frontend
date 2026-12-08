@@ -335,12 +335,52 @@ describe('useTakeHome optional answers', () => {
       expect(hook.result.current.request.status).toBe('success');
     });
     const body = computeTakeHomeCalculation.mock.calls[0]?.[0];
-    expect(body).toMatchObject({
-      school_taxes_paid: '1500.00',
-      days_at_address: 200,
+    expect(body?.answers).toEqual([
+      { name: 'ca-mb/mb479_school_taxes_line_20', value: '1500.00' },
+      { name: 'ca-mb/mb479_days_at_address_line_24', value: '200' },
+    ]);
+    expect(body).not.toHaveProperty('school_taxes_paid');
+  });
+
+  it("names Manitoba's months of rent as its own line, not British Columbia's", async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setJurisdictionCode('CA-MB');
     });
-    expect(body).not.toHaveProperty('homeowner_credit_advance');
-    expect(body).not.toHaveProperty('rent_paid');
+    act(() => {
+      hook.result.current.setAnswer('months_rent_paid', '12');
+      hook.result.current.setAnswer('rent_paid', '9000.5');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    expect(computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers).toEqual([
+      { name: 'ca-mb/mb479_rent_paid_line_30', value: '9000.5' },
+      { name: 'ca-mb/mb479_months_rented_line_37', value: '12' },
+    ]);
+  });
+
+  it('sends one days answer as both lines of the northern residents deduction', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setJurisdictionCode('CA-NU');
+    });
+    act(() => {
+      hook.result.current.setAnswer('days_lived_in_territory', '200');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    expect(computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers).toEqual([
+      { name: 'ca/t2222_line_1_days', value: '200' },
+      { name: 'ca/t2222_line_2_days', value: '200' },
+    ]);
   });
 
   it('sends a salary-only request exactly as before when nothing is typed', async () => {
@@ -378,8 +418,11 @@ describe('useTakeHome optional answers', () => {
       expect(hook.result.current.request.status).toBe('success');
     });
     const body = computeTakeHomeCalculation.mock.calls[0]?.[0];
-    expect(body).toMatchObject({ birth_year: 1950, months_rent_paid: 12 });
-    expect(body).not.toHaveProperty('days_lived_in_territory');
+    expect(body?.answers).toEqual([
+      { name: 'ca/birth_year', value: '1950' },
+      { name: 'ca-bc/bc479_renters_months_line_37', value: '12' },
+    ]);
+    expect(body).not.toHaveProperty('birth_year');
     const { request } = hook.result.current;
     expect(request.status === 'success' && request.used).toEqual({
       birth_year: 1950,
@@ -431,9 +474,9 @@ describe('useTakeHome optional answers', () => {
     await waitFor(() => {
       expect(computeTakeHomeCalculation).toHaveBeenCalled();
     });
-    expect(computeTakeHomeCalculation.mock.calls[0]?.[0]).not.toHaveProperty(
-      'months_rent_paid',
-    );
+    expect(computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers).toEqual([
+      { name: 'ca/birth_year', value: '1950' },
+    ]);
   });
 
   it('goes back to salary only: clears the answers and asks again without them', async () => {
@@ -454,7 +497,7 @@ describe('useTakeHome optional answers', () => {
       expect(computeTakeHomeCalculation).toHaveBeenCalledTimes(2);
     });
     expect(computeTakeHomeCalculation.mock.calls[1]?.[0]).not.toHaveProperty(
-      'birth_year',
+      'answers',
     );
     await waitFor(() => {
       const { request } = hook.result.current;

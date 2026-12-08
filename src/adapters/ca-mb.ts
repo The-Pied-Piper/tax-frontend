@@ -31,5 +31,7 @@ export const caMbAdapter: JurisdictionAdapter = {
     HOMEOWNER_CREDIT_ADVANCE,
     DAYS_AT_ADDRESS,
   ],
+  // Manitoba's months of rent are its own line of the renters credit.
+  answerNames: { months_rent_paid: ['ca-mb/mb479_months_rented_line_37'] },
   adapt: (response) => adaptCanadian(response, MANITOBA),
 };
