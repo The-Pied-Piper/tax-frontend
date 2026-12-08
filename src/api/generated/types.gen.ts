@@ -66,6 +66,14 @@ export type ComputeTakeHomeCalculationResponse = {
   average_income_tax_rate: Rate;
   marginal_income_tax_rate: Rate;
   /**
+   * The refundable parts of the return: money the return pays or refunds to the person, on top of take-home. Every part the jurisdiction's return has is listed, at "0.00" when the person gets nothing from it, so the list has the same entries for every salary. Nothing here counts in total_deductions or take_home.
+   */
+  return_benefits: Array<Benefit>;
+  /**
+   * Money paid outside the return. Every part is listed, at "0.00" when it is nothing; the list is empty where the calculator has none for the jurisdiction. Nothing here counts in total_deductions or take_home.
+   */
+  other_benefits: Array<Benefit>;
+  /**
    * True when the year's figures are provisional.
    */
   provisional: boolean;
@@ -73,6 +81,25 @@ export type ComputeTakeHomeCalculationResponse = {
    * Present only when include_trace is true; one entry per form.
    */
   trace?: Array<FormTrace>;
+};
+
+/**
+ * One money part paid to the person, outside their pay.
+ */
+export type Benefit = {
+  /**
+   * Name of the part, in English.
+   */
+  title: string;
+  /**
+   * What the form prints beside the part (for example its line number); null when the form prints none.
+   */
+  reference?: string | null;
+  /**
+   * The amount, as a decimal string; "0.00" when the person gets nothing.
+   */
+  amount: string;
+  unit: Unit;
 };
 
 /**
