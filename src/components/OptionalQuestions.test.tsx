@@ -40,7 +40,8 @@ describe('OptionalQuestions, long hints', () => {
     render(
       <OptionalQuestions
         questions={[birth, { ...daysBox, hint: long, foldHint: true }]}
-        home="own"
+        year={2025}
+        home={{ rent: false, own: true }}
         onChange={() => undefined}
       />,
     );
@@ -59,9 +60,16 @@ describe('OptionalQuestions, long hints', () => {
   });
 });
 
-describe('OptionalQuestions, home question', () => {
+describe('OptionalQuestions, home questions', () => {
   const home = strings.optionalQuestions.home;
   const all = [birth, rentBox, daysBox];
+  const none = { rent: false, own: false };
+  const monthsBox: QuestionView = {
+    ...rentBox,
+    field: 'months_rent_paid',
+    label: 'Months you paid rent',
+    group: 'rent',
+  };
 
   async function open() {
     const user = userEvent.setup();
@@ -69,15 +77,23 @@ describe('OptionalQuestions, home question', () => {
     return user;
   }
 
-  it('asks one plain question with Rent, Own and Other, Other selected by default, and shows no home box', async () => {
-    render(<OptionalQuestions questions={all} onChange={() => undefined} />);
+  it('asks one plain question with Rent and Own tick boxes, nothing ticked, and no home box', async () => {
+    render(
+      <OptionalQuestions
+        questions={all}
+        year={2026}
+        onChange={() => undefined}
+      />,
+    );
     await open();
-    const group = screen.getByRole('group', { name: home.legend });
-    expect(group).toBeInTheDocument();
     expect(
-      screen.getAllByRole('radio').map((r) => r.parentElement?.textContent),
-    ).toEqual(['Rent', 'Own', 'Other']);
-    expect(screen.getByRole('radio', { name: 'Other' })).toBeChecked();
+      screen.getByRole('group', { name: home.rentOrOwnLegend(2026) }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByRole('checkbox').map((c) => c.parentElement?.textContent),
+    ).toEqual(['Rent', 'Own']);
+    for (const box of screen.getAllByRole('checkbox'))
+      expect(box).not.toBeChecked();
     expect(
       screen.getByRole('textbox', { name: 'Year you were born' }),
     ).toBeInTheDocument();
@@ -89,11 +105,12 @@ describe('OptionalQuestions, home question', () => {
     ).toBeNull();
   });
 
-  it('shows only the rent boxes for Rent and only the owner boxes for Own', async () => {
+  it('shows the boxes of each ticked group, both when both are ticked', async () => {
     const { rerender } = render(
       <OptionalQuestions
         questions={all}
-        home="rent"
+        year={2025}
+        home={{ ...none, rent: true }}
         onChange={() => undefined}
       />,
     );
@@ -107,7 +124,8 @@ describe('OptionalQuestions, home question', () => {
     rerender(
       <OptionalQuestions
         questions={all}
-        home="own"
+        year={2025}
+        home={{ ...none, own: true }}
         onChange={() => undefined}
       />,
     );
@@ -117,35 +135,90 @@ describe('OptionalQuestions, home question', () => {
     expect(
       screen.queryByLabelText('Rent you paid', { selector: 'input' }),
     ).toBeNull();
+    rerender(
+      <OptionalQuestions
+        questions={all}
+        year={2025}
+        home={{ rent: true, own: true }}
+        onChange={() => undefined}
+      />,
+    );
+    expect(
+      screen.getByLabelText('Rent you paid', { selector: 'input' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByLabelText('Days at home', { selector: 'input' }),
+    ).toBeInTheDocument();
   });
 
-  it('reports the choice made', async () => {
-    const picked: string[] = [];
+  it('reports each tick made', async () => {
+    const ticked: [string, boolean][] = [];
     render(
       <OptionalQuestions
         questions={all}
+        year={2025}
         onChange={() => undefined}
-        onHomeChange={(h) => picked.push(h)}
+        onHomeChange={(g, t) => ticked.push([g, t])}
       />,
     );
     const user = await open();
-    await user.click(screen.getByRole('radio', { name: 'Own' }));
-    expect(picked).toEqual(['own']);
+    await user.click(screen.getByRole('checkbox', { name: 'Own' }));
+    await user.click(screen.getByRole('checkbox', { name: 'Rent' }));
+    expect(ticked).toEqual([
+      ['own', true],
+      ['rent', true],
+    ]);
+  });
+
+  it('asks British Columbia only "Did you rent your home in <year>?" with a Yes box that shows the months', async () => {
+    const { rerender } = render(
+      <OptionalQuestions
+        questions={[birth, monthsBox]}
+        year={2027}
+        onChange={() => undefined}
+      />,
+    );
+    await open();
+    expect(
+      screen.getByRole('group', { name: 'Did you rent your home in 2027?' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByRole('checkbox').map((c) => c.parentElement?.textContent),
+    ).toEqual(['Yes']);
+    expect(
+      screen.queryByLabelText('Months you paid rent', { selector: 'input' }),
+    ).toBeNull();
+    rerender(
+      <OptionalQuestions
+        questions={[birth, monthsBox]}
+        year={2027}
+        home={{ ...none, rent: true }}
+        onChange={() => undefined}
+      />,
+    );
+    expect(
+      screen.getByLabelText('Months you paid rent', { selector: 'input' }),
+    ).toBeInTheDocument();
   });
 
   it('draws no home question for a place with no home boxes', async () => {
     render(
-      <OptionalQuestions questions={[birth]} onChange={() => undefined} />,
+      <OptionalQuestions
+        questions={[birth]}
+        year={2025}
+        onChange={() => undefined}
+      />,
     );
     await open();
-    expect(screen.queryByRole('radio')).toBeNull();
+    expect(screen.queryByRole('checkbox')).toBeNull();
   });
 
-  it('takes decimals on a dollar box and digits on the others', () => {
+  it('takes decimals on a dollar box', () => {
     render(
       <OptionalQuestions
         questions={[birth, rentBox]}
-        home="rent"
+        year={2025}
+        home={{ ...none, rent: true }}
         onChange={() => undefined}
       />,
     );

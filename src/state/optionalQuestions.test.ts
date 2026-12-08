@@ -27,6 +27,7 @@ describe('questionViews', () => {
         hint: copy.rentMonths.hint,
         value: '',
         maxLength: 2,
+        group: 'rent',
         problem: 'bad',
       },
     ]);
@@ -79,14 +80,14 @@ describe('questionViews', () => {
     );
   });
 
-  it('leaves British Columbia single rent box ungrouped with its own hint', () => {
+  it('gives the single British Columbia rent box the rent group and its own hint', () => {
     const [, rent] = questionViews(
       ['birth_year', 'months_rent_paid'],
       {},
       {},
       2025,
     );
-    expect(rent?.group).toBeUndefined();
+    expect(rent?.group).toBe('rent');
     expect(rent?.hint).toBe(copy.rentMonths.hint);
   });
 
@@ -108,23 +109,30 @@ describe('questionViews', () => {
     expect(questionViews([], {}, {}, 2025)).toEqual([]);
   });
 
-  it('keeps only the chosen home group, birth year always, and none for Other', () => {
-    expect(visibleFields(MANITOBA, 'rent')).toEqual([
+  it('keeps birth year always and a home group only while it is ticked', () => {
+    const none = { rent: false, own: false };
+    expect(visibleFields(MANITOBA, none)).toEqual(['birth_year']);
+    expect(visibleFields(MANITOBA, { ...none, rent: true })).toEqual([
       'birth_year',
       'rent_paid',
       'months_rent_paid',
     ]);
-    expect(visibleFields(MANITOBA, 'own')).toEqual([
+    expect(visibleFields(MANITOBA, { ...none, own: true })).toEqual([
       'birth_year',
       'school_taxes_paid',
       'homeowner_credit_advance',
       'days_at_address',
     ]);
-    expect(visibleFields(MANITOBA, 'other')).toEqual(['birth_year']);
+    expect(visibleFields(MANITOBA, { rent: true, own: true })).toEqual([
+      ...MANITOBA,
+    ]);
   });
 
-  it('leaves a place without owner questions alone, whatever the choice', () => {
+  it("shows British Columbia's months only once rent is ticked", () => {
     const bc = ['birth_year', 'months_rent_paid'] as const;
-    expect(visibleFields(bc, 'other')).toEqual([...bc]);
+    expect(visibleFields(bc, { rent: false, own: false })).toEqual([
+      'birth_year',
+    ]);
+    expect(visibleFields(bc, { rent: true, own: false })).toEqual([...bc]);
   });
 });

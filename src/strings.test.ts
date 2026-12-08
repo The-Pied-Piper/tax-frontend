@@ -207,12 +207,15 @@ describe('the Manitoba home question copy', () => {
   const copy = strings.optionalQuestions;
 
   it('is the approved wording, word for word', () => {
-    expect(copy.home).toEqual({
-      legend: 'Do you rent or own your home?',
-      rent: 'Rent',
-      own: 'Own',
-      other: 'Other',
-    });
+    expect([copy.home.rent, copy.home.own, copy.home.yes]).toEqual([
+      'Rent',
+      'Own',
+      'Yes',
+    ]);
+    expect(copy.home.rentOrOwnLegend(2026)).toBe(
+      'Did you rent or own your home in 2026?',
+    );
+    expect(copy.home.rentLegend(2027)).toBe('Did you rent your home in 2027?');
     expect(copy.rentMonthsManitoba.hint).toBe(
       'Leave blank if you did not rent. Count a month only if you qualified and lived there for more than half of it. Do not count a month if you shared the home with its owner or also claimed it as an owner. If you rented more than one home, add the months together. Only one person can claim a home for a month. Without the months, no rent credit is counted.',
     );

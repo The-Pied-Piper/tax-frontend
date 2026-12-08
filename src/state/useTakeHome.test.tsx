@@ -324,7 +324,7 @@ describe('useTakeHome optional answers', () => {
       hook.result.current.setJurisdictionCode('CA-MB');
     });
     act(() => {
-      hook.result.current.setHome('own');
+      hook.result.current.tickHome('own', true);
     });
     act(() => {
       hook.result.current.setAnswer('school_taxes_paid', '1500.00');
@@ -351,7 +351,7 @@ describe('useTakeHome optional answers', () => {
       hook.result.current.setJurisdictionCode('CA-MB');
     });
     act(() => {
-      hook.result.current.setHome('rent');
+      hook.result.current.tickHome('rent', true);
     });
     act(() => {
       hook.result.current.setAnswer('months_rent_paid', '12');
@@ -369,12 +369,12 @@ describe('useTakeHome optional answers', () => {
     ]);
   });
 
-  it('starts on Other, and drops answers in a home group that is not chosen, with no problem shown', async () => {
+  it('starts with nothing ticked, and drops answers in a home group that is not ticked, with no problem shown', async () => {
     const { hook, computeTakeHomeCalculation } = await load();
     act(() => {
       hook.result.current.setJurisdictionCode('CA-MB');
     });
-    expect(hook.result.current.home).toBe('other');
+    expect(hook.result.current.home).toEqual({ rent: false, own: false });
     act(() => {
       hook.result.current.setAnswer('rent_paid', '9000');
       hook.result.current.setAnswer('days_at_address', 'abc');
@@ -390,7 +390,7 @@ describe('useTakeHome optional answers', () => {
     expect(JSON.stringify(body)).not.toContain('home');
   });
 
-  it('sends only the owner answers for Own and only the rent answers for Rent', async () => {
+  it('sends the owner answers for Own, the rent answers for Rent, and both when both are ticked', async () => {
     const { hook, computeTakeHomeCalculation } = await load();
     act(() => {
       hook.result.current.setJurisdictionCode('CA-MB');
@@ -399,7 +399,7 @@ describe('useTakeHome optional answers', () => {
       hook.result.current.setAnswer('rent_paid', '9000');
       hook.result.current.setAnswer('days_at_address', '200');
       hook.result.current.setAnswer('school_taxes_paid', '1500');
-      hook.result.current.setHome('own');
+      hook.result.current.tickHome('own', true);
     });
     act(() => {
       hook.result.current.submit();
@@ -416,7 +416,8 @@ describe('useTakeHome optional answers', () => {
       'ca-mb/mb479_days_at_address_line_24',
     ]);
     act(() => {
-      hook.result.current.setHome('rent');
+      hook.result.current.tickHome('own', false);
+      hook.result.current.tickHome('rent', true);
     });
     act(() => {
       hook.result.current.submit();
@@ -429,6 +430,24 @@ describe('useTakeHome optional answers', () => {
         (a) => a.name,
       ),
     ).toEqual(['ca-mb/mb479_rent_paid_line_30']);
+    act(() => {
+      hook.result.current.tickHome('own', true);
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(computeTakeHomeCalculation).toHaveBeenCalledTimes(3);
+    });
+    expect(
+      computeTakeHomeCalculation.mock.calls[2]?.[0]?.answers?.map(
+        (a) => a.name,
+      ),
+    ).toEqual([
+      'ca-mb/mb479_rent_paid_line_30',
+      'ca-mb/mb479_school_taxes_line_20',
+      'ca-mb/mb479_days_at_address_line_24',
+    ]);
   });
 
   it('sends one days answer as both lines of the northern residents deduction', async () => {
@@ -474,6 +493,9 @@ describe('useTakeHome optional answers', () => {
     const { hook, computeTakeHomeCalculation } = await load();
     act(() => {
       hook.result.current.setJurisdictionCode('CA-BC');
+    });
+    act(() => {
+      hook.result.current.tickHome('rent', true);
     });
     act(() => {
       hook.result.current.setAnswer('birth_year', ' 1950 ');

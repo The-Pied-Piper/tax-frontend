@@ -30,10 +30,11 @@ import {
   type UsedAnswers,
 } from './answers';
 import {
-  DEFAULT_HOME_CHOICE,
+  NO_HOME_TICKS,
   questionViews,
   visibleFields,
-  type HomeChoice,
+  type HomeGroup,
+  type HomeTicks,
 } from './optionalQuestions';
 
 type Jurisdictions = ListJurisdictionsResponse['jurisdictions'];
@@ -224,8 +225,8 @@ export function useTakeHome(
   const [salaryCheck, setSalaryCheck] = useState<SalaryCheck>('ok');
   // The optional answers, as typed. Kept in memory only: never in the address, never stored.
   const [answers, setAnswers] = useState<AnswerTexts>({});
-  // The rent or own choice only picks which home boxes are read and sent; it is never sent itself.
-  const [home, setHome] = useState<HomeChoice>(DEFAULT_HOME_CHOICE);
+  // The rent and own ticks only pick which home boxes are read and sent; they are never sent themselves.
+  const [home, setHome] = useState<HomeTicks>(NO_HOME_TICKS);
   const [answerProblems, setAnswerProblems] = useState<AnswerProblems>({});
   // Counts the presses of Calculate an answer's problem stopped, so the form can open its section each time.
   const [blockedByAnswers, setBlockedByAnswers] = useState(0);
@@ -289,7 +290,7 @@ export function useTakeHome(
     const keep = year === null ? [] : registry.questions(code, year);
     setAnswers((a) => keepFields(a, keep));
     setAnswerProblems({});
-    setHome(DEFAULT_HOME_CHOICE);
+    setHome(NO_HOME_TICKS);
   }
 
   function setYear(year: number) {
@@ -300,8 +301,8 @@ export function useTakeHome(
     setAnswerProblems({});
   }
 
-  function chooseHome(choice: HomeChoice) {
-    setHome(choice);
+  function tickHome(group: HomeGroup, ticked: boolean) {
+    setHome((h) => ({ ...h, [group]: ticked }));
     setAnswerProblems({});
   }
 
@@ -402,7 +403,7 @@ export function useTakeHome(
   function backToSalaryOnly() {
     if (request.status !== 'success') return;
     const { asked: card, response } = request;
-    setHome(DEFAULT_HOME_CHOICE);
+    setHome(NO_HOME_TICKS);
     run({}, true, {
       jurisdictionCode: card.jurisdictionCode,
       year: card.year,
@@ -429,7 +430,7 @@ export function useTakeHome(
     ),
     blockedByAnswers,
     home,
-    setHome: chooseHome,
+    tickHome,
     setAnswer,
     backToSalaryOnly,
     payPeriod,

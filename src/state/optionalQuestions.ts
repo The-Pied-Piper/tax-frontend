@@ -2,14 +2,14 @@ import type { AnswerField } from '../adapters';
 import { strings } from '../strings';
 import { daysInYear, type AnswerProblems, type AnswerTexts } from './answers';
 
-/** The groups of the home questions, one per answer of "Do you rent or own your home?". */
+/** The groups of the home questions: the rent ones and the owner ones. */
 export type HomeGroup = 'rent' | 'own';
 
-/** The answer to "Do you rent or own your home?"; Other asks no home question. Never sent. */
-export type HomeChoice = HomeGroup | 'other';
+/** Which home groups are ticked ("rent", "own", both or neither). Never sent. */
+export type HomeTicks = Record<HomeGroup, boolean>;
 
-/** The choice a form starts with. */
-export const DEFAULT_HOME_CHOICE: HomeChoice = 'other';
+/** Nothing ticked: no home question shows. */
+export const NO_HOME_TICKS: HomeTicks = { rent: false, own: false };
 
 const GROUPS: Partial<Record<AnswerField, HomeGroup>> = {
   rent_paid: 'rent',
@@ -19,21 +19,20 @@ const GROUPS: Partial<Record<AnswerField, HomeGroup>> = {
   days_at_address: 'own',
 };
 
-/** Only a place that asks owners' questions too groups its home questions, so British Columbia's single rent box stays plain. */
-function groupsHome(asked: readonly AnswerField[]): boolean {
+/** True for a place that asks owners' questions too (Manitoba), which words its rent boxes for that. */
+export function asksOwners(asked: readonly AnswerField[]): boolean {
   return asked.includes('school_taxes_paid');
 }
 
-/**
- * The boxes still in play for a home choice: a place that asks owners' questions
- * too keeps only the group chosen (none for Other); every other box stays.
- */
+/** The boxes still in play: every box outside a home group, and those of a ticked group. */
 export function visibleFields(
   asked: readonly AnswerField[],
-  home: HomeChoice,
+  home: HomeTicks,
 ): AnswerField[] {
-  if (!groupsHome(asked)) return [...asked];
-  return asked.filter((f) => GROUPS[f] === undefined || GROUPS[f] === home);
+  return asked.filter((f) => {
+    const group = GROUPS[f];
+    return group === undefined || home[group];
+  });
 }
 
 /** A hint longer than this many characters is folded into closed help. */
@@ -54,7 +53,7 @@ export type QuestionView = {
   decimal?: boolean;
   /** True when the hint is long enough to show as closed help under the box rather than a line. */
   foldHint?: boolean;
-  /** The home group the box belongs to, when its place groups its home questions. */
+  /** The home group the box belongs to: shown only while that group is ticked. */
   group?: HomeGroup;
   problem: string | null;
 };
@@ -67,7 +66,7 @@ export function questionViews(
   taxYear: number,
 ): QuestionView[] {
   const copy = strings.optionalQuestions;
-  const grouped = groupsHome(asked);
+  const owners = asksOwners(asked);
   return asked.map((field): QuestionView => {
     const view = viewOf(field);
     return view.hint.length > LONG_HINT ? { ...view, foldHint: true } : view;
@@ -78,7 +77,7 @@ export function questionViews(
       field,
       value: texts[field] ?? '',
       problem: problems[field] ?? null,
-      ...(grouped && GROUPS[field] ? { group: GROUPS[field] } : {}),
+      ...(GROUPS[field] ? { group: GROUPS[field] } : {}),
     };
     switch (field) {
       case 'birth_year':
@@ -92,7 +91,7 @@ export function questionViews(
         return {
           ...common,
           label: copy.rentMonths.label(taxYear),
-          hint: grouped ? copy.rentMonthsManitoba.hint : copy.rentMonths.hint,
+          hint: owners ? copy.rentMonthsManitoba.hint : copy.rentMonths.hint,
           maxLength: 2,
         };
       case 'days_lived_in_territory':

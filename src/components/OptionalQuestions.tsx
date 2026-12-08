@@ -1,8 +1,9 @@
 import { useId, useState, type ReactNode } from 'react';
 import type { AnswerField } from '../adapters';
 import {
-  DEFAULT_HOME_CHOICE,
-  type HomeChoice,
+  NO_HOME_TICKS,
+  type HomeGroup,
+  type HomeTicks,
   type QuestionView,
 } from '../state/optionalQuestions';
 import { strings } from '../strings';
@@ -13,9 +14,11 @@ type Props = {
   /** Goes up each time a press of Calculate was stopped by an answer; the section opens on each. */
   blocked?: number;
   onChange: (field: AnswerField, text: string) => void;
-  /** The answer to "Do you rent or own your home?"; Other when not given. */
-  home?: HomeChoice;
-  onHomeChange?: (home: HomeChoice) => void;
+  /** Which home groups are ticked; none when not given. */
+  home?: HomeTicks;
+  onHomeChange?: (group: HomeGroup, ticked: boolean) => void;
+  /** The tax year the home questions ask about; without it they are not drawn. */
+  year?: number;
 };
 
 // A closed-by-default disclosure that a stopped press of Calculate opens, even
@@ -48,18 +51,20 @@ function Disclosure({
   );
 }
 
-const HOME_CHOICES: readonly HomeChoice[] = ['rent', 'own', 'other'];
+const HOME_GROUPS: readonly HomeGroup[] = ['rent', 'own'];
 
 // Display only: the boxes, their words and problems come ready from the page
 // hook. Closed by default, so the form is the one it always was. When a place
-// asks home questions, one plain question "Do you rent or own your home?" with
-// Rent, Own and Other (the default) picks which of them show.
+// asks home questions, one plain question with tick boxes picks which of them
+// show: Rent and Own where both are asked (tick both if both apply), or a
+// single Yes where only rent is asked.
 export function OptionalQuestions({
   questions,
   blocked = 0,
   onChange,
-  home = DEFAULT_HOME_CHOICE,
+  home = NO_HOME_TICKS,
   onHomeChange,
+  year,
 }: Props) {
   const id = useId();
   if (questions.length === 0) return null;
@@ -110,36 +115,44 @@ export function OptionalQuestions({
   }
 
   const plain = questions.filter((q) => q.group === undefined);
-  const hasHome = questions.some((q) => q.group !== undefined);
-  const chosen = questions.filter((q) => q.group === home);
+  const shown = questions.filter((q) => q.group !== undefined && home[q.group]);
+  const groups = HOME_GROUPS.filter((g) =>
+    questions.some((q) => q.group === g),
+  );
+  const both = groups.length > 1;
   const homeCopy = copy.home;
+  const legend =
+    year === undefined || groups.length === 0
+      ? null
+      : both
+        ? homeCopy.rentOrOwnLegend(year)
+        : homeCopy.rentLegend(year);
   return (
     <Disclosure summary={copy.toggle} blocked={blocked}>
       <div className={styles.questions}>
         <p className={styles.intro}>{copy.intro}</p>
         {plain.map(field)}
-        {hasHome && (
+        {legend !== null && (
           <fieldset className={styles.home}>
-            <legend className={styles.homeLegend}>{homeCopy.legend}</legend>
+            <legend className={styles.homeLegend}>{legend}</legend>
             <div className={styles.choices}>
-              {HOME_CHOICES.map((choice) => (
-                <label key={choice} className={styles.choice}>
+              {groups.map((group) => (
+                <label key={group} className={styles.choice}>
                   <input
-                    type="radio"
-                    name={`${id}-home`}
-                    value={choice}
-                    checked={home === choice}
-                    onChange={() => {
-                      onHomeChange?.(choice);
+                    type="checkbox"
+                    name={`${id}-home-${group}`}
+                    checked={home[group]}
+                    onChange={(e) => {
+                      onHomeChange?.(group, e.target.checked);
                     }}
                   />
-                  {homeCopy[choice]}
+                  {both ? homeCopy[group] : homeCopy.yes}
                 </label>
               ))}
             </div>
           </fieldset>
         )}
-        {chosen.map(field)}
+        {legend !== null && shown.map(field)}
       </div>
     </Disclosure>
   );
