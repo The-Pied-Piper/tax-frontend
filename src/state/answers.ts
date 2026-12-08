@@ -12,14 +12,6 @@ export type AnswerTexts = Partial<Record<AnswerField, string>>;
 export type MoneyField =
   'rent_paid' | 'school_taxes_paid' | 'homeowner_credit_advance';
 
-export function isMoneyField(field: AnswerField): field is MoneyField {
-  return (
-    field === 'rent_paid' ||
-    field === 'school_taxes_paid' ||
-    field === 'homeowner_credit_advance'
-  );
-}
-
 /**
  * The answers that go in the request, only for boxes that were filled in:
  * whole numbers for years, months and days, and dollars as text like the salary.
@@ -44,6 +36,20 @@ export function daysInYear(year: number): number {
 }
 
 const FOUR_DIGITS = /^[0-9]{4}$/;
+/** Dollars as text, or the sentence that says why the box is not acceptable (a minus sign has its own). */
+function readDollars(text: string): { value: string } | { problem: string } {
+  const value = dollarsText(text);
+  if (value !== null) return { value };
+  const negative =
+    text.trim().startsWith('-') &&
+    dollarsText(text.trim().replace(/^-/, '')) !== null;
+  return {
+    problem: negative
+      ? strings.optionalQuestions.amountNegative
+      : strings.optionalQuestions.amountInvalid,
+  };
+}
+
 /** The answer a box holds, or the sentence that says why it is not acceptable. Same limits as the service. */
 function readOne(
   field: AnswerField,
@@ -51,19 +57,12 @@ function readOne(
   taxYear: number,
 ): { value: number | string } | { problem: string } {
   const copy = strings.optionalQuestions;
-  if (isMoneyField(field)) {
-    const value = dollarsText(text);
-    if (value !== null) return { value };
-    const unsigned = dollarsText(text.trim().replace(/^-/, ''));
-    return {
-      problem:
-        text.trim().startsWith('-') && unsigned !== null
-          ? copy.amountNegative
-          : copy.amountInvalid,
-    };
-  }
   const value = wholeNumber(text);
   switch (field) {
+    case 'rent_paid':
+    case 'school_taxes_paid':
+    case 'homeowner_credit_advance':
+      return readDollars(text);
     case 'birth_year':
       if (value === null || !FOUR_DIGITS.test(text.trim())) {
         return { problem: copy.birthYear.invalid };

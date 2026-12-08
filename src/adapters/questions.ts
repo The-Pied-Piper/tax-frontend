@@ -17,7 +17,8 @@ export const SHARED_QUESTIONS: readonly AnswerField[] = [BIRTH_YEAR];
 /**
  * The engine inputs each answer sets, by the name the service takes in its
  * `answers` list. One days answer sets both lines of the northern residents
- * deduction, and the service refuses one alone.
+ * deduction, and the service refuses one alone. The months of rent are British
+ * Columbia's line here; a jurisdiction with its own line lists it in `answerNames`.
  */
 export const ENGINE_NAMES: Record<AnswerField, readonly string[]> = {
   birth_year: ['ca/birth_year'],

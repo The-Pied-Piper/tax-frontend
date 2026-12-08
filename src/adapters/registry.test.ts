@@ -41,6 +41,27 @@ describe('AdapterRegistry', () => {
     expect(registry.questions('YY', 2025)).toEqual(['birth_year']);
   });
 
+  it("names the engine inputs an answer sets: the adapter's own, else the shared ones", () => {
+    const registry = new AdapterRegistry();
+    registry.register({
+      ...fake('XX', 'a', [2026]),
+      answerNames: { months_rent_paid: ['xx/months'] },
+    });
+    registry.register(fake('XX', 'b', [2025]));
+    expect(registry.answerNames('XX', 2026, 'months_rent_paid')).toEqual([
+      'xx/months',
+    ]);
+    expect(registry.answerNames('XX', 2026, 'birth_year')).toEqual([
+      'ca/birth_year',
+    ]);
+    expect(registry.answerNames('XX', 2025, 'months_rent_paid')).toEqual([
+      'ca-bc/bc479_renters_months_line_37',
+    ]);
+    expect(registry.answerNames('YY', 2025, 'days_lived_in_territory')).toEqual(
+      ['ca/t2222_line_1_days', 'ca/t2222_line_2_days'],
+    );
+  });
+
   it('finds the adapter by jurisdiction code', () => {
     const registry = new AdapterRegistry();
     const adapter = fake('XX', 'a');
