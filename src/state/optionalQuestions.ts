@@ -13,6 +13,9 @@ const GROUPS: Partial<Record<AnswerField, HomeGroup>> = {
   days_at_address: 'own',
 };
 
+/** A hint longer than this many characters is folded into closed help. */
+const LONG_HINT = 160;
+
 /** The widest dollar text: 14 digits, a point and two decimals. */
 const DOLLARS_LENGTH = 17;
 
@@ -26,6 +29,8 @@ export type QuestionView = {
   maxLength: number;
   /** Dollar boxes take decimals; the others whole numbers. */
   decimal?: boolean;
+  /** True when the hint is long enough to show as closed help under the box rather than a line. */
+  foldHint?: boolean;
   /** The small group the box is listed under ("Your home"), when its place groups its home questions. */
   group?: HomeGroup;
   problem: string | null;
@@ -42,6 +47,11 @@ export function questionViews(
   // Only a place that asks owners' questions too groups them, so British Columbia's single rent box stays plain.
   const grouped = asked.includes('school_taxes_paid');
   return asked.map((field): QuestionView => {
+    const view = viewOf(field);
+    return view.hint.length > LONG_HINT ? { ...view, foldHint: true } : view;
+  });
+
+  function viewOf(field: AnswerField): QuestionView {
     const common = {
       field,
       value: texts[field] ?? '',
@@ -102,5 +112,5 @@ export function questionViews(
           decimal: true,
         };
     }
-  });
+  }
 }

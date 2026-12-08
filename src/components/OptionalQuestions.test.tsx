@@ -39,7 +39,7 @@ describe('OptionalQuestions, long hints', () => {
     const long = 'A long explanation. '.repeat(12);
     render(
       <OptionalQuestions
-        questions={[birth, { ...daysBox, hint: long }]}
+        questions={[birth, { ...daysBox, hint: long, foldHint: true }]}
         onChange={() => undefined}
       />,
     );
