@@ -9,11 +9,14 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-// The saved fixtures predate the `income_tax` field of the response (tax-service #83), which the
-// spec now requires; the shape tests add it so they test the rest of the answer.
+// The saved fixtures predate the `income_tax` field of the response (tax-service #83) and the
+// benefit lists (tax-service #81), which the spec now requires; the shape tests add them so they
+// test the rest of the answer.
 const saved = {
   ...(compute70000 as ComputeTakeHomeCalculationResponse),
   income_tax: '11133.93',
+  return_benefits: [],
+  other_benefits: [],
 };
 
 describe('the OpenAPI check', () => {
