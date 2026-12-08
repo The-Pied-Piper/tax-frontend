@@ -1318,14 +1318,25 @@ describe('the optional questions on a pre-built salary page', () => {
       screen.getByRole('textbox', { name: optionalCopy.birthYear.label }),
       '1950',
     );
-    await user.click(
-      screen.getByRole('button', { name: strings.form.calculate }),
-    );
+    await user.click(calculateOptional());
     await waitFor(() => {
       expect(sent).toHaveLength(1);
     });
     expect(sent[0]?.answers).toEqual([
       { name: 'ca/birth_year', value: '1950' },
     ]);
+    await screen.findByText(optionalCopy.basedOn.lead, { exact: false });
+    await user.click(
+      screen.getByRole('button', { name: optionalCopy.basedOn.back }),
+    );
+    await waitFor(() => {
+      expect(sent).toHaveLength(2);
+    });
+    expect(sent[1]?.answers).toBeUndefined();
+    await waitFor(() => {
+      expect(
+        screen.queryByText(optionalCopy.basedOn.lead, { exact: false }),
+      ).toBeNull();
+    });
   });
 });
