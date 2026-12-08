@@ -1,5 +1,5 @@
 import { strings } from '../strings';
-import { questionViews } from './optionalQuestions';
+import { questionViews, visibleFields } from './optionalQuestions';
 
 const copy = strings.optionalQuestions;
 
@@ -14,7 +14,6 @@ describe('questionViews', () => {
     expect(views).toEqual([
       {
         field: 'birth_year',
-        foldHint: true,
         label: copy.birthYear.label,
         hint: copy.birthYear.hint,
         value: '1958',
@@ -27,6 +26,7 @@ describe('questionViews', () => {
         hint: copy.rentMonths.hint,
         value: '',
         maxLength: 2,
+        group: 'rent',
         problem: 'bad',
       },
     ]);
@@ -79,32 +79,45 @@ describe('questionViews', () => {
     );
   });
 
-  it('leaves British Columbia single rent box ungrouped with its own hint', () => {
+  it('gives the single British Columbia rent box the rent group and its own hint', () => {
     const [, rent] = questionViews(
       ['birth_year', 'months_rent_paid'],
       {},
       {},
       2025,
     );
-    expect(rent?.group).toBeUndefined();
+    expect(rent?.group).toBe('rent');
     expect(rent?.hint).toBe(copy.rentMonths.hint);
-  });
-
-  it('folds a hint over 160 characters into closed help and leaves short ones as lines', () => {
-    const views = questionViews(MANITOBA, {}, {}, 2025);
-    for (const v of views) {
-      expect(v.foldHint === true, v.field).toBe(v.hint.length > 160);
-    }
-    expect(views.find((v) => v.field === 'school_taxes_paid')?.foldHint).toBe(
-      true,
-    );
-    expect(views.find((v) => v.field === 'birth_year')?.foldHint).toBe(true);
-    expect(
-      questionViews(['months_rent_paid'], {}, {}, 2025)[0]?.foldHint,
-    ).toBeUndefined();
   });
 
   it('draws nothing when nothing is asked', () => {
     expect(questionViews([], {}, {}, 2025)).toEqual([]);
+  });
+
+  it('keeps birth year always and a home group only while it is ticked', () => {
+    const none = { rent: false, own: false };
+    expect(visibleFields(MANITOBA, none)).toEqual(['birth_year']);
+    expect(visibleFields(MANITOBA, { ...none, rent: true })).toEqual([
+      'birth_year',
+      'rent_paid',
+      'months_rent_paid',
+    ]);
+    expect(visibleFields(MANITOBA, { ...none, own: true })).toEqual([
+      'birth_year',
+      'school_taxes_paid',
+      'homeowner_credit_advance',
+      'days_at_address',
+    ]);
+    expect(visibleFields(MANITOBA, { rent: true, own: true })).toEqual([
+      ...MANITOBA,
+    ]);
+  });
+
+  it("shows British Columbia's months only once rent is ticked", () => {
+    const bc = ['birth_year', 'months_rent_paid'] as const;
+    expect(visibleFields(bc, { rent: false, own: false })).toEqual([
+      'birth_year',
+    ]);
+    expect(visibleFields(bc, { rent: true, own: false })).toEqual([...bc]);
   });
 });

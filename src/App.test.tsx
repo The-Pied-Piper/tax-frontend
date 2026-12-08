@@ -1192,6 +1192,14 @@ describe('the optional questions on the calculator page', () => {
     await user.click(screen.getByText(optionalCopy.toggle));
     await user.selectOptions(place, 'CA-BC');
     expect(
+      screen.queryByRole('textbox', {
+        name: optionalCopy.rentMonths.label(2025),
+      }),
+    ).toBeNull();
+    await user.click(
+      screen.getByRole('checkbox', { name: optionalCopy.home.yes }),
+    );
+    expect(
       screen.getByRole('textbox', {
         name: optionalCopy.rentMonths.label(2025),
       }),
@@ -1225,6 +1233,12 @@ describe('the optional questions on the calculator page', () => {
     await user.type(
       screen.getByRole('textbox', { name: optionalCopy.birthYear.label }),
       '1950',
+    );
+    expect(
+      screen.getByRole('group', { name: optionalCopy.home.rentLegend(2025) }),
+    ).toBeInTheDocument();
+    await user.click(
+      screen.getByRole('checkbox', { name: optionalCopy.home.yes }),
     );
     await user.type(
       screen.getByRole('textbox', {

@@ -102,6 +102,9 @@ export function App({ client, registry, initial, clock }: Props) {
       questionsBlocked={page.blockedByAnswers}
       // A pre-built salary page stays salary-only: it draws no optional boxes.
       onAnswerChange={answerFirst ? undefined : page.setAnswer}
+      home={page.home}
+      onHomeChange={answerFirst ? undefined : page.tickHome}
+      year={page.values.year ?? undefined}
       onJurisdictionChange={page.setJurisdictionCode}
       onYearChange={page.setYear}
       onSalaryChange={page.setSalary}

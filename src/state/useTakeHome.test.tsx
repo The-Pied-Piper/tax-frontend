@@ -324,6 +324,9 @@ describe('useTakeHome optional answers', () => {
       hook.result.current.setJurisdictionCode('CA-MB');
     });
     act(() => {
+      hook.result.current.tickHome('own', true);
+    });
+    act(() => {
       hook.result.current.setAnswer('school_taxes_paid', '1500.00');
       hook.result.current.setAnswer('homeowner_credit_advance', '  ');
       hook.result.current.setAnswer('days_at_address', '200');
@@ -348,6 +351,9 @@ describe('useTakeHome optional answers', () => {
       hook.result.current.setJurisdictionCode('CA-MB');
     });
     act(() => {
+      hook.result.current.tickHome('rent', true);
+    });
+    act(() => {
       hook.result.current.setAnswer('months_rent_paid', '12');
       hook.result.current.setAnswer('rent_paid', '9000.5');
     });
@@ -360,6 +366,87 @@ describe('useTakeHome optional answers', () => {
     expect(computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers).toEqual([
       { name: 'ca-mb/mb479_rent_paid_line_30', value: '9000.5' },
       { name: 'ca-mb/mb479_months_rented_line_37', value: '12' },
+    ]);
+  });
+
+  it('starts with nothing ticked, and drops answers in a home group that is not ticked, with no problem shown', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setJurisdictionCode('CA-MB');
+    });
+    expect(hook.result.current.home).toEqual({ rent: false, own: false });
+    act(() => {
+      hook.result.current.setAnswer('rent_paid', '9000');
+      hook.result.current.setAnswer('days_at_address', 'abc');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    const body = computeTakeHomeCalculation.mock.calls[0]?.[0];
+    expect(body).not.toHaveProperty('answers');
+    expect(JSON.stringify(body)).not.toContain('home');
+  });
+
+  it('sends the owner answers for Own, the rent answers for Rent, and both when both are ticked', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setJurisdictionCode('CA-MB');
+    });
+    act(() => {
+      hook.result.current.setAnswer('rent_paid', '9000');
+      hook.result.current.setAnswer('days_at_address', '200');
+      hook.result.current.setAnswer('school_taxes_paid', '1500');
+      hook.result.current.tickHome('own', true);
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    expect(
+      computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers?.map(
+        (a) => a.name,
+      ),
+    ).toEqual([
+      'ca-mb/mb479_school_taxes_line_20',
+      'ca-mb/mb479_days_at_address_line_24',
+    ]);
+    act(() => {
+      hook.result.current.tickHome('own', false);
+      hook.result.current.tickHome('rent', true);
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(computeTakeHomeCalculation).toHaveBeenCalledTimes(2);
+    });
+    expect(
+      computeTakeHomeCalculation.mock.calls[1]?.[0]?.answers?.map(
+        (a) => a.name,
+      ),
+    ).toEqual(['ca-mb/mb479_rent_paid_line_30']);
+    act(() => {
+      hook.result.current.tickHome('own', true);
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(computeTakeHomeCalculation).toHaveBeenCalledTimes(3);
+    });
+    expect(
+      computeTakeHomeCalculation.mock.calls[2]?.[0]?.answers?.map(
+        (a) => a.name,
+      ),
+    ).toEqual([
+      'ca-mb/mb479_rent_paid_line_30',
+      'ca-mb/mb479_school_taxes_line_20',
+      'ca-mb/mb479_days_at_address_line_24',
     ]);
   });
 
@@ -406,6 +493,9 @@ describe('useTakeHome optional answers', () => {
     const { hook, computeTakeHomeCalculation } = await load();
     act(() => {
       hook.result.current.setJurisdictionCode('CA-BC');
+    });
+    act(() => {
+      hook.result.current.tickHome('rent', true);
     });
     act(() => {
       hook.result.current.setAnswer('birth_year', ' 1950 ');

@@ -33,111 +33,199 @@ const daysBox: QuestionView = {
   problem: null,
 };
 
-describe('OptionalQuestions, long hints', () => {
-  it('keeps a short hint under its box and closes a long one under "More about this question"', async () => {
+describe('OptionalQuestions, hints', () => {
+  it('closes every hint, short or long, under "More about this question"', async () => {
     const user = userEvent.setup();
     const long = 'A long explanation. '.repeat(12);
     render(
       <OptionalQuestions
-        questions={[birth, { ...daysBox, hint: long, foldHint: true }]}
+        questions={[birth, { ...daysBox, hint: long }]}
+        year={2025}
+        home={{ rent: false, own: true }}
         onChange={() => undefined}
       />,
     );
     await user.click(screen.getByText(strings.optionalQuestions.toggle));
-    expect(screen.getByText('A hint').closest('details')).toBe(
-      screen.getByText(strings.optionalQuestions.toggle).closest('details'),
+    const [shortMore, more] = screen.getAllByText(
+      strings.optionalQuestions.moreHelp,
     );
-    const more = screen.getByText(strings.optionalQuestions.moreHelp);
-    const help = more.closest('details');
+    expect(shortMore?.closest('details')).not.toHaveAttribute('open');
+    expect(shortMore?.closest('details')).toHaveTextContent('A hint');
+    const help = more?.closest('details');
     expect(help).not.toHaveAttribute('open');
     expect(help).toHaveTextContent(long.trim());
     const box = screen.getByLabelText('Days at home', { selector: 'input' });
     expect(box).toHaveAccessibleDescription(long.trim());
-    await user.click(more);
+    if (more) await user.click(more);
     expect(help).toHaveAttribute('open');
   });
 });
 
-describe('OptionalQuestions, home groups', () => {
+describe('OptionalQuestions, home questions', () => {
   const home = strings.optionalQuestions.home;
+  const all = [birth, rentBox, daysBox];
+  const none = { rent: false, own: false };
+  const monthsBox: QuestionView = {
+    ...rentBox,
+    field: 'months_rent_paid',
+    label: 'Months you paid rent',
+    group: 'rent',
+  };
 
-  it('lists home questions under closed Your home, Rent and Own groups, birth year outside', async () => {
+  async function open() {
     const user = userEvent.setup();
+    await user.click(screen.getByText(strings.optionalQuestions.toggle));
+    return user;
+  }
+
+  it('asks one plain question with Rent and Own tick boxes, nothing ticked, and no home box', async () => {
     render(
       <OptionalQuestions
-        questions={[birth, rentBox, daysBox]}
+        questions={all}
+        year={2026}
         onChange={() => undefined}
       />,
     );
-    await user.click(screen.getByText(strings.optionalQuestions.toggle));
+    await open();
     expect(
-      screen
-        .getByRole('textbox', { name: 'Year you were born' })
-        .closest('details'),
-    ).toBe(
-      screen.getByText(strings.optionalQuestions.toggle).closest('details'),
-    );
-    const yourHome = screen.getByText(home.heading).closest('details');
-    expect(yourHome).not.toHaveAttribute('open');
-    const rent = screen.getByText(home.rentGroup).closest('details');
-    const own = screen.getByText(home.ownGroup).closest('details');
-    expect(rent).not.toHaveAttribute('open');
-    expect(own).not.toHaveAttribute('open');
-    expect(rent).toContainElement(
-      screen.getByLabelText('Rent you paid', { selector: 'input' }),
-    );
-    expect(own).toContainElement(
-      screen.getByLabelText('Days at home', { selector: 'input' }),
-    );
-    expect(rent).not.toContainElement(
-      screen.getByLabelText('Days at home', { selector: 'input' }),
-    );
+      screen.getByRole('group', { name: home.rentOrOwnLegend(2026) }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByRole('checkbox').map((c) => c.parentElement?.textContent),
+    ).toEqual(['Rent', 'Own']);
+    for (const box of screen.getAllByRole('checkbox'))
+      expect(box).not.toBeChecked();
+    expect(
+      screen.getByRole('textbox', { name: 'Year you were born' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByLabelText('Rent you paid', { selector: 'input' }),
+    ).toBeNull();
+    expect(
+      screen.queryByLabelText('Days at home', { selector: 'input' }),
+    ).toBeNull();
   });
 
-  it('takes decimals on a dollar box and digits on the others', () => {
+  it('shows the boxes of each ticked group, both when both are ticked', async () => {
+    const { rerender } = render(
+      <OptionalQuestions
+        questions={all}
+        year={2025}
+        home={{ ...none, rent: true }}
+        onChange={() => undefined}
+      />,
+    );
+    await open();
+    expect(
+      screen.getByLabelText('Rent you paid', { selector: 'input' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByLabelText('Days at home', { selector: 'input' }),
+    ).toBeNull();
+    rerender(
+      <OptionalQuestions
+        questions={all}
+        year={2025}
+        home={{ ...none, own: true }}
+        onChange={() => undefined}
+      />,
+    );
+    expect(
+      screen.getByLabelText('Days at home', { selector: 'input' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByLabelText('Rent you paid', { selector: 'input' }),
+    ).toBeNull();
+    rerender(
+      <OptionalQuestions
+        questions={all}
+        year={2025}
+        home={{ rent: true, own: true }}
+        onChange={() => undefined}
+      />,
+    );
+    expect(
+      screen.getByLabelText('Rent you paid', { selector: 'input' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByLabelText('Days at home', { selector: 'input' }),
+    ).toBeInTheDocument();
+  });
+
+  it('reports each tick made', async () => {
+    const ticked: [string, boolean][] = [];
     render(
       <OptionalQuestions
-        questions={[birth, rentBox, daysBox]}
+        questions={all}
+        year={2025}
+        onChange={() => undefined}
+        onHomeChange={(g, t) => ticked.push([g, t])}
+      />,
+    );
+    const user = await open();
+    await user.click(screen.getByRole('checkbox', { name: 'Own' }));
+    await user.click(screen.getByRole('checkbox', { name: 'Rent' }));
+    expect(ticked).toEqual([
+      ['own', true],
+      ['rent', true],
+    ]);
+  });
+
+  it('asks British Columbia only "Did you rent your home in <year>?" with a Yes box that shows the months', async () => {
+    const { rerender } = render(
+      <OptionalQuestions
+        questions={[birth, monthsBox]}
+        year={2027}
+        onChange={() => undefined}
+      />,
+    );
+    await open();
+    expect(
+      screen.getByRole('group', { name: 'Did you rent your home in 2027?' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByRole('checkbox').map((c) => c.parentElement?.textContent),
+    ).toEqual(['Yes']);
+    expect(
+      screen.queryByLabelText('Months you paid rent', { selector: 'input' }),
+    ).toBeNull();
+    rerender(
+      <OptionalQuestions
+        questions={[birth, monthsBox]}
+        year={2027}
+        home={{ ...none, rent: true }}
+        onChange={() => undefined}
+      />,
+    );
+    expect(
+      screen.getByLabelText('Months you paid rent', { selector: 'input' }),
+    ).toBeInTheDocument();
+  });
+
+  it('draws no home question for a place with no home boxes', async () => {
+    render(
+      <OptionalQuestions
+        questions={[birth]}
+        year={2025}
+        onChange={() => undefined}
+      />,
+    );
+    await open();
+    expect(screen.queryByRole('checkbox')).toBeNull();
+  });
+
+  it('takes decimals on a dollar box', () => {
+    render(
+      <OptionalQuestions
+        questions={[birth, rentBox]}
+        year={2025}
+        home={{ ...none, rent: true }}
         onChange={() => undefined}
       />,
     );
     expect(
       screen.getByLabelText('Rent you paid', { selector: 'input' }),
     ).toHaveAttribute('inputmode', 'decimal');
-    expect(
-      screen.getByLabelText('Days at home', { selector: 'input' }),
-    ).toHaveAttribute('inputmode', 'numeric');
-  });
-
-  it('opens every group on a stopped press, even after closing by hand', async () => {
-    const user = userEvent.setup();
-    const bad = [birth, rentBox, { ...daysBox, problem: 'Enter days' }];
-    const { rerender } = render(
-      <OptionalQuestions
-        questions={bad}
-        blocked={0}
-        onChange={() => undefined}
-      />,
-    );
-    rerender(
-      <OptionalQuestions
-        questions={bad}
-        blocked={1}
-        onChange={() => undefined}
-      />,
-    );
-    for (const name of [
-      strings.optionalQuestions.toggle,
-      home.heading,
-      home.ownGroup,
-    ]) {
-      expect(screen.getByText(name).closest('details')).toHaveAttribute('open');
-    }
-    expect(screen.getByRole('alert')).toHaveTextContent('Enter days');
-    await user.click(screen.getByText(home.ownGroup));
-    expect(
-      screen.getByText(home.ownGroup).closest('details'),
-    ).not.toHaveAttribute('open');
   });
 });
 

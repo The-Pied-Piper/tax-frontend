@@ -1,6 +1,11 @@
 import { useId, useState, type ReactNode } from 'react';
 import type { AnswerField } from '../adapters';
-import type { HomeGroup, QuestionView } from '../state/optionalQuestions';
+import {
+  NO_HOME_TICKS,
+  type HomeGroup,
+  type HomeTicks,
+  type QuestionView,
+} from '../state/optionalQuestions';
 import { strings } from '../strings';
 import styles from './OptionalQuestions.module.css';
 
@@ -9,6 +14,11 @@ type Props = {
   /** Goes up each time a press of Calculate was stopped by an answer; the section opens on each. */
   blocked?: number;
   onChange: (field: AnswerField, text: string) => void;
+  /** Which home groups are ticked; none when not given. */
+  home?: HomeTicks;
+  onHomeChange?: (group: HomeGroup, ticked: boolean) => void;
+  /** The tax year the home questions ask about; without it they are not drawn. */
+  year?: number;
 };
 
 // A closed-by-default disclosure that a stopped press of Calculate opens, even
@@ -41,13 +51,21 @@ function Disclosure({
   );
 }
 
-const GROUP_ORDER: readonly HomeGroup[] = ['rent', 'own'];
+const HOME_GROUPS: readonly HomeGroup[] = ['rent', 'own'];
 
 // Display only: the boxes, their words and problems come ready from the page
-// hook. Closed by default, so the form is the one it always was. Home
-// questions, when a place asks them, sit under "Your home" in two closed
-// groups, so a renter is not shown the owner's questions unless they open them.
-export function OptionalQuestions({ questions, blocked = 0, onChange }: Props) {
+// hook. Closed by default, so the form is the one it always was. When a place
+// asks home questions, one plain question with tick boxes picks which of them
+// show: Rent and Own where both are asked (tick both if both apply), or a
+// single Yes where only rent is asked.
+export function OptionalQuestions({
+  questions,
+  blocked = 0,
+  onChange,
+  home = NO_HOME_TICKS,
+  onHomeChange,
+  year,
+}: Props) {
   const id = useId();
   if (questions.length === 0) return null;
   const copy = strings.optionalQuestions;
@@ -74,19 +92,13 @@ export function OptionalQuestions({ questions, blocked = 0, onChange }: Props) {
             aria-describedby={q.problem ? `${hintId} ${errorId}` : hintId}
           />
         </div>
-        {q.foldHint ? (
-          // A long explanation stays closed until asked for, so the form stays short.
-          <details className={styles.help}>
-            <summary className={styles.helpSummary}>{copy.moreHelp}</summary>
-            <span id={hintId} className={styles.hint}>
-              {q.hint}
-            </span>
-          </details>
-        ) : (
+        {/* Every explanation stays closed until asked for, so the form stays short. */}
+        <details className={styles.help}>
+          <summary className={styles.helpSummary}>{copy.moreHelp}</summary>
           <span id={hintId} className={styles.hint}>
             {q.hint}
           </span>
-        )}
+        </details>
         {q.problem && (
           <p id={errorId} className={styles.error} role="alert">
             {q.problem}
@@ -97,33 +109,44 @@ export function OptionalQuestions({ questions, blocked = 0, onChange }: Props) {
   }
 
   const plain = questions.filter((q) => q.group === undefined);
-  const home = GROUP_ORDER.map((group) => ({
-    group,
-    members: questions.filter((q) => q.group === group),
-  })).filter((g) => g.members.length > 0);
-  const groupTitle = { rent: copy.home.rentGroup, own: copy.home.ownGroup };
+  const shown = questions.filter((q) => q.group !== undefined && home[q.group]);
+  const groups = HOME_GROUPS.filter((g) =>
+    questions.some((q) => q.group === g),
+  );
+  const both = groups.length > 1;
+  const homeCopy = copy.home;
+  const legend =
+    year === undefined || groups.length === 0
+      ? null
+      : both
+        ? homeCopy.rentOrOwnLegend(year)
+        : homeCopy.rentLegend(year);
   return (
     <Disclosure summary={copy.toggle} blocked={blocked}>
       <div className={styles.questions}>
         <p className={styles.intro}>{copy.intro}</p>
         {plain.map(field)}
-        {home.length > 0 && (
-          <div className={styles.home}>
-            <Disclosure summary={copy.home.heading} blocked={blocked}>
-              <div className={styles.questions}>
-                {home.map((g) => (
-                  <div className={styles.group} key={g.group}>
-                    <Disclosure summary={groupTitle[g.group]} blocked={blocked}>
-                      <div className={styles.questions}>
-                        {g.members.map(field)}
-                      </div>
-                    </Disclosure>
-                  </div>
-                ))}
-              </div>
-            </Disclosure>
-          </div>
+        {legend !== null && (
+          <fieldset className={styles.home}>
+            <legend className={styles.homeLegend}>{legend}</legend>
+            <div className={styles.choices}>
+              {groups.map((group) => (
+                <label key={group} className={styles.choice}>
+                  <input
+                    type="checkbox"
+                    name={`${id}-home-${group}`}
+                    checked={home[group]}
+                    onChange={(e) => {
+                      onHomeChange?.(group, e.target.checked);
+                    }}
+                  />
+                  {both ? homeCopy[group] : homeCopy.yes}
+                </label>
+              ))}
+            </div>
+          </fieldset>
         )}
+        {legend !== null && shown.map(field)}
       </div>
     </Disclosure>
   );
