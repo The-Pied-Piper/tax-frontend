@@ -5,6 +5,27 @@ export const BIRTH_YEAR = 'birth_year' satisfies AnswerField;
 export const MONTHS_RENT_PAID = 'months_rent_paid' satisfies AnswerField;
 export const DAYS_LIVED_IN_TERRITORY =
   'days_lived_in_territory' satisfies AnswerField;
+export const RENT_PAID = 'rent_paid' satisfies AnswerField;
+export const SCHOOL_TAXES_PAID = 'school_taxes_paid' satisfies AnswerField;
+export const HOMEOWNER_CREDIT_ADVANCE =
+  'homeowner_credit_advance' satisfies AnswerField;
+export const DAYS_AT_ADDRESS = 'days_at_address' satisfies AnswerField;
 
 /** Asked of every jurisdiction. */
 export const SHARED_QUESTIONS: readonly AnswerField[] = [BIRTH_YEAR];
+
+/**
+ * The engine inputs each answer sets, by the name the service takes in its
+ * `answers` list. One days answer sets both lines of the northern residents
+ * deduction, and the service refuses one alone. The months of rent are British
+ * Columbia's line here; a jurisdiction with its own line lists it in `answerNames`.
+ */
+export const ENGINE_NAMES: Record<AnswerField, readonly string[]> = {
+  birth_year: ['ca/birth_year'],
+  months_rent_paid: ['ca-bc/bc479_renters_months_line_37'],
+  days_lived_in_territory: ['ca/t2222_line_1_days', 'ca/t2222_line_2_days'],
+  rent_paid: ['ca-mb/mb479_rent_paid_line_30'],
+  school_taxes_paid: ['ca-mb/mb479_school_taxes_line_20'],
+  homeowner_credit_advance: ['ca-mb/mb479_homeowners_advance_line_21'],
+  days_at_address: ['ca-mb/mb479_days_at_address_line_24'],
+};

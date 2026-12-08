@@ -22,6 +22,31 @@ describe('Manitoba adapter', () => {
     expect(adapters.find('CA-MB', 2026)?.jurisdictionCode).toBe('CA-MB');
   });
 
+  it('asks birth year, then rent, months of rent, school taxes, the advance and days at the address', () => {
+    for (const year of [2025, 2026]) {
+      expect(adapters.questions('CA-MB', year)).toEqual([
+        'birth_year',
+        'rent_paid',
+        'months_rent_paid',
+        'school_taxes_paid',
+        'homeowner_credit_advance',
+        'days_at_address',
+      ]);
+    }
+  });
+
+  it('sets its own months-of-rent engine input, and the shared ones for the rest', () => {
+    expect(adapters.answerNames('CA-MB', 2025, 'months_rent_paid')).toEqual([
+      'ca-mb/mb479_months_rented_line_37',
+    ]);
+    expect(adapters.answerNames('CA-MB', 2025, 'birth_year')).toEqual([
+      'ca/birth_year',
+    ]);
+    expect(adapters.answerNames('CA-BC', 2025, 'months_rent_paid')).toEqual([
+      'ca-bc/bc479_renters_months_line_37',
+    ]);
+  });
+
   it('shows the engine figures for $70,000 in 2025', () => {
     expect(figures(r2025)).toEqual([
       ['cpp', '3956.75'],

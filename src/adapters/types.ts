@@ -93,6 +93,8 @@ export interface JurisdictionAdapter {
   years?: readonly number[];
   /** The optional answers this jurisdiction asks; left out, only the shared ones (`SHARED_QUESTIONS`). */
   questions?: readonly AnswerField[];
+  /** Engine input names that differ from the shared ones (`ENGINE_NAMES`), by answer. */
+  answerNames?: Partial<Record<AnswerField, readonly string[]>>;
   adapt(response: ComputeTakeHomeCalculationResponse): AdaptedResult;
 }
 
@@ -101,4 +103,10 @@ export interface JurisdictionAdapter {
  * service names it. A jurisdiction lists the ones it asks in `questions`.
  */
 export type AnswerField =
-  'birth_year' | 'months_rent_paid' | 'days_lived_in_territory';
+  | 'birth_year'
+  | 'months_rent_paid'
+  | 'days_lived_in_territory'
+  | 'rent_paid'
+  | 'school_taxes_paid'
+  | 'homeowner_credit_advance'
+  | 'days_at_address';

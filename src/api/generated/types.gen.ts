@@ -30,20 +30,22 @@ export type ComputeTakeHomeCalculationRequest = {
    */
   include_trace?: boolean;
   /**
-   * Year of birth, a whole year from 1900 to the tax year. Optional; leave it out when not asking. Taken by every jurisdiction.
+   * Answers to the optional questions beside the salary, each the name of an input of the jurisdiction's return and its value. Leave it out, or send an empty list, when not asking. A name that is not an input of the return, a name sent twice and a value not written as its input's kind are refused. Answers are never logged.
    *
    */
-  birth_year?: number;
+  answers?: Array<Answer>;
+};
+
+export type Answer = {
   /**
-   * Months of rent paid in the tax year, 0 to 12. Optional; leave it out when not asking. Taken by British Columbia only; sent to another jurisdiction it is refused.
-   *
+   * The input's name, as the calculator lists it.
    */
-  months_rent_paid?: number;
+  name: string;
   /**
-   * Days lived in the territory in the tax year, from 1 to the number of days in the year. Optional; leave it out when not asking. Taken by Yukon, Northwest Territories and Nunavut only; sent to another jurisdiction it is refused.
+   * The value as text: digits for a whole number, digits with up to two decimals for an amount, a decimal number for a rate.
    *
    */
-  days_lived_in_territory?: number;
+  value: string;
 };
 
 export type ComputeTakeHomeCalculationResponse = {

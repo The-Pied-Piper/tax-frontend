@@ -1,12 +1,24 @@
 import type { AnswerField } from '../adapters';
+import type { Answer } from '../api';
+import { groupThousands, withUnit } from '../money/format';
+import { dollarsText } from '../money/dollarsText';
 import { wholeNumber } from '../money/wholeNumber';
 import { strings } from '../strings';
 
 /** What was typed in each optional box; a missing or blank one is not asked. */
 export type AnswerTexts = Partial<Record<AnswerField, string>>;
 
-/** The answers that go in the request: whole numbers, only for boxes that were filled in. */
-export type UsedAnswers = Partial<Record<AnswerField, number>>;
+/** The boxes that take dollars; the rest take whole numbers. */
+export type MoneyField =
+  'rent_paid' | 'school_taxes_paid' | 'homeowner_credit_advance';
+
+/**
+ * The answers that go in the request, only for boxes that were filled in:
+ * whole numbers for years, months and days, and dollars as text like the salary.
+ */
+export type UsedAnswers = {
+  [F in AnswerField]?: F extends MoneyField ? string : number;
+};
 
 /** The sentence to show under a box whose answer is not acceptable. */
 export type AnswerProblems = Partial<Record<AnswerField, string>>;
@@ -24,16 +36,33 @@ export function daysInYear(year: number): number {
 }
 
 const FOUR_DIGITS = /^[0-9]{4}$/;
+/** Dollars as text, or the sentence that says why the box is not acceptable (a minus sign has its own). */
+function readDollars(text: string): { value: string } | { problem: string } {
+  const value = dollarsText(text);
+  if (value !== null) return { value };
+  const negative =
+    text.trim().startsWith('-') &&
+    dollarsText(text.trim().replace(/^-/, '')) !== null;
+  return {
+    problem: negative
+      ? strings.optionalQuestions.amountNegative
+      : strings.optionalQuestions.amountInvalid,
+  };
+}
 
 /** The answer a box holds, or the sentence that says why it is not acceptable. Same limits as the service. */
 function readOne(
   field: AnswerField,
   text: string,
   taxYear: number,
-): { value: number } | { problem: string } {
+): { value: number | string } | { problem: string } {
   const copy = strings.optionalQuestions;
   const value = wholeNumber(text);
   switch (field) {
+    case 'rent_paid':
+    case 'school_taxes_paid':
+    case 'homeowner_credit_advance':
+      return readDollars(text);
     case 'birth_year':
       if (value === null || !FOUR_DIGITS.test(text.trim())) {
         return { problem: copy.birthYear.invalid };
@@ -49,6 +78,12 @@ function readOne(
       const most = daysInYear(taxYear);
       return value === null || value < 1 || value > most
         ? { problem: copy.territoryDays.invalid(most) }
+        : { value };
+    }
+    case 'days_at_address': {
+      const most = daysInYear(taxYear);
+      return value === null || value < 1 || value > most
+        ? { problem: copy.daysAtAddress.invalid(most) }
         : { value };
     }
   }
@@ -70,9 +105,14 @@ export function readAnswers(
     if (text === undefined || text.trim() === '') continue;
     const read = readOne(field, text, taxYear);
     if ('problem' in read) problems[field] = read.problem;
-    else used[field] = read.value;
+    else Object.assign(used, { [field]: read.value });
   }
   return { used, problems };
+}
+
+/** Dollars as shown: "9000" is "$9,000", cents kept as typed. */
+function shownDollars(amount: string): string {
+  return withUnit(groupThousands(amount), strings.fallbackUnit);
 }
 
 /** The phrases for the "Based on" line, in a fixed order. */
@@ -85,5 +125,32 @@ export function basedOnParts(used: UsedAnswers): string[] {
     parts.push(words.rentMonths(used.months_rent_paid));
   if (used.days_lived_in_territory !== undefined)
     parts.push(words.territoryDays(used.days_lived_in_territory));
+  if (used.rent_paid !== undefined)
+    parts.push(words.rentPaid(shownDollars(used.rent_paid)));
+  if (used.school_taxes_paid !== undefined)
+    parts.push(words.schoolTaxes(shownDollars(used.school_taxes_paid)));
+  if (used.homeowner_credit_advance !== undefined)
+    parts.push(
+      words.creditAdvance(shownDollars(used.homeowner_credit_advance)),
+    );
+  if (used.days_at_address !== undefined)
+    parts.push(words.daysAtAddress(used.days_at_address));
   return parts;
+}
+
+/**
+ * The `answers` list of the request: one entry per engine input an answer
+ * sets, the value as text. Empty when nothing was answered.
+ */
+export function requestAnswers(
+  asked: readonly AnswerField[],
+  used: UsedAnswers,
+  namesOf: (field: AnswerField) => readonly string[],
+): Answer[] {
+  return asked.flatMap((field) => {
+    const value = used[field];
+    return value === undefined
+      ? []
+      : namesOf(field).map((name) => ({ name, value: String(value) }));
+  });
 }

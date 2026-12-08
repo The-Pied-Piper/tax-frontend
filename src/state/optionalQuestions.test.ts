@@ -14,6 +14,7 @@ describe('questionViews', () => {
     expect(views).toEqual([
       {
         field: 'birth_year',
+        foldHint: true,
         label: copy.birthYear.label,
         hint: copy.birthYear.hint,
         value: '1958',
@@ -36,6 +37,71 @@ describe('questionViews', () => {
     expect(view?.label).toBe(copy.territoryDays.label(2024));
     expect(view?.hint).toBe(copy.territoryDays.hint);
     expect(view?.maxLength).toBe(3);
+  });
+
+  const MANITOBA = [
+    'birth_year',
+    'rent_paid',
+    'months_rent_paid',
+    'school_taxes_paid',
+    'homeowner_credit_advance',
+    'days_at_address',
+  ] as const;
+
+  it("groups Manitoba's home questions as Rent and Own, birth year ungrouped", () => {
+    const views = questionViews(MANITOBA, {}, {}, 2025);
+    expect(views.map((v) => [v.field, v.group])).toEqual([
+      ['birth_year', undefined],
+      ['rent_paid', 'rent'],
+      ['months_rent_paid', 'rent'],
+      ['school_taxes_paid', 'own'],
+      ['homeowner_credit_advance', 'own'],
+      ['days_at_address', 'own'],
+    ]);
+  });
+
+  it('takes decimals for dollar boxes only, and words Manitoba months without the British Columbia rule', () => {
+    const views = questionViews(MANITOBA, {}, {}, 2025);
+    expect(views.map((v) => [v.field, v.decimal === true])).toEqual([
+      ['birth_year', false],
+      ['rent_paid', true],
+      ['months_rent_paid', false],
+      ['school_taxes_paid', true],
+      ['homeowner_credit_advance', true],
+      ['days_at_address', false],
+    ]);
+    expect(views.find((v) => v.field === 'months_rent_paid')?.hint).toBe(
+      copy.rentMonthsManitoba.hint,
+    );
+    expect(views.find((v) => v.field === 'rent_paid')?.maxLength).toBe(17);
+    expect(views.find((v) => v.field === 'days_at_address')?.label).toBe(
+      copy.daysAtAddress.label(2025),
+    );
+  });
+
+  it('leaves British Columbia single rent box ungrouped with its own hint', () => {
+    const [, rent] = questionViews(
+      ['birth_year', 'months_rent_paid'],
+      {},
+      {},
+      2025,
+    );
+    expect(rent?.group).toBeUndefined();
+    expect(rent?.hint).toBe(copy.rentMonths.hint);
+  });
+
+  it('folds a hint over 160 characters into closed help and leaves short ones as lines', () => {
+    const views = questionViews(MANITOBA, {}, {}, 2025);
+    for (const v of views) {
+      expect(v.foldHint === true, v.field).toBe(v.hint.length > 160);
+    }
+    expect(views.find((v) => v.field === 'school_taxes_paid')?.foldHint).toBe(
+      true,
+    );
+    expect(views.find((v) => v.field === 'birth_year')?.foldHint).toBe(true);
+    expect(
+      questionViews(['months_rent_paid'], {}, {}, 2025)[0]?.foldHint,
+    ).toBeUndefined();
   });
 
   it('draws nothing when nothing is asked', () => {
