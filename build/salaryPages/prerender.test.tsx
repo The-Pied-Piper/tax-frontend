@@ -55,6 +55,12 @@ describe('renderSalaryApp (the static body of a salary page)', () => {
     expect(html).toContain('$70,000.00');
   });
 
+  it('has the optional questions section, closed, in the HTML', () => {
+    show(dataFor(compute70000, '70000'));
+    const toggle = screen.getByText(strings.optionalQuestions.toggle);
+    expect(toggle.closest('details')).not.toHaveAttribute('open');
+  });
+
   it('shows no CA$ in the text a visitor reads', () => {
     for (const response of [compute30000, compute70000, compute150000]) {
       const html = renderSalaryApp(dataFor(response, '70000'));

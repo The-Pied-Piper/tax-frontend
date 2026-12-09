@@ -627,11 +627,13 @@ describe('useTakeHome optional answers', () => {
     expect(hook.result.current.values.salary).toBe('70000.00');
   });
 
-  it('asks nothing on a pre-built salary page', () => {
+  it('asks the same questions on a pre-built salary page', () => {
     const { client } = fakeClient();
     const { result } = renderHook(() =>
       useTakeHome(client, undefined, initial),
     );
-    expect(result.current.questions).toEqual([]);
+    expect(result.current.questions.map((q) => q.field)).toEqual([
+      'birth_year',
+    ]);
   });
 });
