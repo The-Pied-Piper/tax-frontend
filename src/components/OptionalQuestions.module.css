@@ -216,3 +216,16 @@ details[open] > .summary::after {
   display: block;
   margin-top: 6px;
 }
+
+/* A yes or no question: the question, two choices, then its closed help. */
+.yesNo {
+  composes: home;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.yesNoLegend {
+  composes: homeLegend;
+  margin-bottom: 2px;
+}

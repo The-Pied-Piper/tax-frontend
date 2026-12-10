@@ -27,6 +27,8 @@ function fakeClient() {
   return { client, listJurisdictions, computeTakeHomeCalculation };
 }
 
+const SHARED = ['birth_year', 'spouse_or_partner', 'parent_of_a_child'];
+
 describe('useTakeHome with an initial state (a pre-built salary page)', () => {
   it('starts ready, pre-filled, with the result already shown', () => {
     const { client } = fakeClient();
@@ -292,15 +294,15 @@ describe('useTakeHome optional answers', () => {
 
   it('asks each place its own questions', async () => {
     const { hook } = await load();
-    expect(fields(hook)).toEqual(['birth_year']);
+    expect(fields(hook)).toEqual(SHARED);
     act(() => {
       hook.result.current.setJurisdictionCode('CA-BC');
     });
-    expect(fields(hook)).toEqual(['birth_year', 'months_rent_paid']);
+    expect(fields(hook)).toEqual([...SHARED, 'months_rent_paid']);
     act(() => {
       hook.result.current.setJurisdictionCode('CA-NU');
     });
-    expect(fields(hook)).toEqual(['birth_year', 'days_lived_in_territory']);
+    expect(fields(hook)).toEqual([...SHARED, 'days_lived_in_territory']);
   });
 
   it('asks Manitoba its home questions', async () => {
@@ -309,7 +311,7 @@ describe('useTakeHome optional answers', () => {
       hook.result.current.setJurisdictionCode('CA-MB');
     });
     expect(fields(hook)).toEqual([
-      'birth_year',
+      ...SHARED,
       'rent_paid',
       'months_rent_paid',
       'school_taxes_paid',
@@ -550,12 +552,18 @@ describe('useTakeHome optional answers', () => {
     act(() => {
       hook.result.current.setJurisdictionCode('CA-ON');
     });
-    expect(hook.result.current.questions.map((q) => q.value)).toEqual(['1950']);
+    expect(hook.result.current.questions.map((q) => q.value)).toEqual([
+      '1950',
+      '',
+      '',
+    ]);
     act(() => {
       hook.result.current.setJurisdictionCode('CA-BC');
     });
     expect(hook.result.current.questions.map((q) => q.value)).toEqual([
       '1950',
+      '',
+      '',
       '',
     ]);
     act(() => {
@@ -632,8 +640,6 @@ describe('useTakeHome optional answers', () => {
     const { result } = renderHook(() =>
       useTakeHome(client, undefined, initial),
     );
-    expect(result.current.questions.map((q) => q.field)).toEqual([
-      'birth_year',
-    ]);
+    expect(result.current.questions.map((q) => q.field)).toEqual(SHARED);
   });
 });

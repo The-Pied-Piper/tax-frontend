@@ -10,6 +10,8 @@ describe('Yukon adapter', () => {
   it('asks birth year and days lived there', () => {
     expect(adapters.questions('CA-YT', 2025)).toEqual([
       'birth_year',
+      'spouse_or_partner',
+      'parent_of_a_child',
       'days_lived_in_territory',
     ]);
   });

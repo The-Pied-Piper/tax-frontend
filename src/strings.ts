@@ -457,6 +457,19 @@ export const strings = {
       outOfRange: (taxYear: number) =>
         `Enter a year from 1900 to ${String(taxYear)}.`,
     },
+    // Yes or no questions; an answer is sent as 1 or 0, unanswered is not sent.
+    yes: 'Yes',
+    no: 'No',
+    yesNoInvalid: 'Choose Yes or No.',
+    spouse: {
+      label: (taxYear: number) =>
+        `Did you have a spouse or common-law partner on December 31, ${String(taxYear)}?`,
+      hint: 'Only matters if you were under 19 at the end of the year. Some credits in British Columbia and Manitoba are paid to people under 19 only if they have a spouse or common-law partner, or are a parent.',
+    },
+    parent: {
+      label: 'Are you a parent?',
+      hint: 'Only matters if you were under 19 at the end of the year. Answer Yes if you are the parent of a child. Some credits in British Columbia and Manitoba are paid to people under 19 only if they are a parent, or have a spouse or common-law partner.',
+    },
     rentMonths: {
       label: (taxYear: number) => `Months you paid rent in ${String(taxYear)}`,
       hint: 'Leave blank if you did not rent. You need at least 6 months of rent paid to someone you are not related to.',
@@ -515,6 +528,9 @@ export const strings = {
           ? 'lived in your home 1 day'
           : `lived in your home ${String(days)} days`,
       born: (year: string) => `born ${year}`,
+      spouse: (yes: boolean) =>
+        yes ? 'with a spouse or partner' : 'no spouse or partner',
+      parent: (yes: boolean) => (yes ? 'a parent' : 'not a parent'),
       rentMonths: (months: number) =>
         months === 1
           ? 'rent paid for 1 month'

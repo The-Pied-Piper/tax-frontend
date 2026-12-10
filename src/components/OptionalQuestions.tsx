@@ -70,7 +70,44 @@ export function OptionalQuestions({
   if (questions.length === 0) return null;
   const copy = strings.optionalQuestions;
 
+  function yesNoField(q: QuestionView) {
+    const name = `${id}-${q.field}`;
+    const hintId = `${name}-hint`;
+    return (
+      <fieldset className={styles.yesNo} key={q.field}>
+        <legend className={styles.yesNoLegend}>{q.label}</legend>
+        <div className={styles.choices}>
+          {[
+            ['1', copy.yes],
+            ['0', copy.no],
+          ].map(([value, words]) => (
+            <label key={value} className={styles.choice}>
+              <input
+                type="radio"
+                name={name}
+                value={value}
+                checked={q.value === value}
+                aria-describedby={hintId}
+                onChange={() => {
+                  onChange(q.field, value ?? '');
+                }}
+              />
+              {words}
+            </label>
+          ))}
+        </div>
+        <details className={styles.help}>
+          <summary className={styles.helpSummary}>{copy.moreHelp}</summary>
+          <span id={hintId} className={styles.hint}>
+            {q.hint}
+          </span>
+        </details>
+      </fieldset>
+    );
+  }
+
   function field(q: QuestionView) {
+    if (q.yesNo) return yesNoField(q);
     const inputId = `${id}-${q.field}`;
     const hintId = `${inputId}-hint`;
     const errorId = `${inputId}-error`;

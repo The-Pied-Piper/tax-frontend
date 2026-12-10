@@ -15,6 +15,8 @@ const ALL = [
   'school_taxes_paid',
   'homeowner_credit_advance',
   'days_at_address',
+  'spouse_or_partner',
+  'parent_of_a_child',
 ] as const;
 
 describe('daysInYear', () => {
@@ -23,6 +25,28 @@ describe('daysInYear', () => {
     expect(daysInYear(2024)).toBe(366);
     expect(daysInYear(1900)).toBe(365);
     expect(daysInYear(2000)).toBe(366);
+  });
+});
+
+describe('readAnswers, yes or no', () => {
+  it('reads 1 and 0, sends them as text, and names anything else', () => {
+    const asked = ['spouse_or_partner', 'parent_of_a_child'] as const;
+    const read = readAnswers(
+      asked,
+      { spouse_or_partner: '1', parent_of_a_child: '0' },
+      2025,
+    );
+    expect(read).toEqual({
+      used: { spouse_or_partner: 1, parent_of_a_child: 0 },
+      problems: {},
+    });
+    expect(requestAnswers(asked, read.used, (f) => [`ca/${f}`])).toEqual([
+      { name: 'ca/spouse_or_partner', value: '1' },
+      { name: 'ca/parent_of_a_child', value: '0' },
+    ]);
+    expect(
+      readAnswers(asked, { spouse_or_partner: '2' }, 2025).problems,
+    ).toEqual({ spouse_or_partner: copy.yesNoInvalid });
   });
 });
 
