@@ -88,7 +88,7 @@ export function engineOf(
 }
 
 const engineAnswer70000 = engineOf(
-  fixture70000 as ComputeTakeHomeCalculationResponse,
+  fixture70000 as unknown as ComputeTakeHomeCalculationResponse,
 );
 
 /**

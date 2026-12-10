@@ -1,4 +1,5 @@
 import type { ComputeTakeHomeCalculationResponse } from '../api';
+import { adaptBenefits } from './benefits';
 import { fallbackResult } from './fallback';
 import {
   DEFAULT_BIRTH_MONTH_AGES,
@@ -84,7 +85,8 @@ export class AdapterRegistry {
     response: ComputeTakeHomeCalculationResponse,
   ): AdaptedResult {
     const adapter = this.find(jurisdictionCode, year);
-    return adapter ? adapter.adapt(response) : fallbackResult(response);
+    const output = adapter ? adapter.adapt(response) : fallbackResult(response);
+    return { ...output, benefits: adaptBenefits(response) };
   }
 }
 

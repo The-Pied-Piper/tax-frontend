@@ -7,10 +7,12 @@ import fixture70000 from '../api/fixtures/compute-on-2026-70000.json';
 import jurisdictions from '../api/fixtures/jurisdictions.json';
 import type { SalaryPageData } from '../state/useTakeHome';
 
-export const compute30000 = fixture30000 as ComputeTakeHomeCalculationResponse;
-export const compute70000 = fixture70000 as ComputeTakeHomeCalculationResponse;
+export const compute30000 =
+  fixture30000 as unknown as ComputeTakeHomeCalculationResponse;
+export const compute70000 =
+  fixture70000 as unknown as ComputeTakeHomeCalculationResponse;
 export const compute150000 =
-  fixture150000 as ComputeTakeHomeCalculationResponse;
+  fixture150000 as unknown as ComputeTakeHomeCalculationResponse;
 
 /** A page's data for the real saved response of that salary. */
 export function pageData(

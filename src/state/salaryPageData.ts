@@ -15,6 +15,15 @@ function isRate(value: unknown): boolean {
   );
 }
 
+function isBenefit(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    typeof value.title === 'string' &&
+    typeof value.amount === 'string' &&
+    readUnit(value.unit) !== null
+  );
+}
+
 function isResponse(value: unknown): boolean {
   return (
     isRecord(value) &&
@@ -23,7 +32,11 @@ function isResponse(value: unknown): boolean {
     typeof value.take_home === 'string' &&
     readUnit(value.unit) !== null &&
     isRate(value.average_income_tax_rate) &&
-    isRate(value.marginal_income_tax_rate)
+    isRate(value.marginal_income_tax_rate) &&
+    Array.isArray(value.return_benefits) &&
+    value.return_benefits.every(isBenefit) &&
+    Array.isArray(value.other_benefits) &&
+    value.other_benefits.every(isBenefit)
   );
 }
 

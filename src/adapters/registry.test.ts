@@ -5,16 +5,16 @@ import { strings } from '../strings';
 import { cad, months, percent } from '../test/units';
 import { advancedGroups } from './fallback';
 import { AdapterRegistry } from './registry';
-import type { AdaptedResult, JurisdictionAdapter } from './types';
+import type { AdapterOutput, JurisdictionAdapter } from './types';
 
-const response = fixture as ComputeTakeHomeCalculationResponse;
+const response = fixture as unknown as ComputeTakeHomeCalculationResponse;
 
 function fake(
   jurisdictionCode: string,
   tag: string,
   years?: readonly number[],
 ): JurisdictionAdapter {
-  const result: AdaptedResult = {
+  const result: AdapterOutput = {
     rows: [
       { id: tag, name: tag, help: `${tag} help`, amount: '1.00', unit: null },
     ],

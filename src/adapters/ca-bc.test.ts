@@ -7,7 +7,7 @@ import { adapters } from './index';
 import { caBcAdapter } from './ca-bc';
 
 // A saved response from the running service for $70,000 in 2025.
-const r2025 = fixture2025 as ComputeTakeHomeCalculationResponse;
+const r2025 = fixture2025 as unknown as ComputeTakeHomeCalculationResponse;
 
 function figures(response: ComputeTakeHomeCalculationResponse) {
   const result = caBcAdapter.adapt(response);

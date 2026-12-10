@@ -19,9 +19,12 @@ import { bareLinks, ontarioTargets } from '../../src/test/pageLinks';
 import { strings } from '../../src/strings';
 import type { SalaryPageData } from '../../src/state/useTakeHome';
 
-const compute30000 = fixture30000 as ComputeTakeHomeCalculationResponse;
-const compute70000 = fixture70000 as ComputeTakeHomeCalculationResponse;
-const compute150000 = fixture150000 as ComputeTakeHomeCalculationResponse;
+const compute30000 =
+  fixture30000 as unknown as ComputeTakeHomeCalculationResponse;
+const compute70000 =
+  fixture70000 as unknown as ComputeTakeHomeCalculationResponse;
+const compute150000 =
+  fixture150000 as unknown as ComputeTakeHomeCalculationResponse;
 
 function dataFor(
   response: SalaryPageData['response'],

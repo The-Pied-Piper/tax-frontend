@@ -12,7 +12,7 @@ import {
 } from './questions';
 import { advancedGroups, fallbackResult, responseUnit } from './fallback';
 import type {
-  AdaptedResult,
+  AdapterOutput,
   AdvancedGroup,
   JurisdictionAdapter,
 } from './types';
@@ -93,7 +93,7 @@ function quebecGroups(groups: AdvancedGroup[]): AdvancedGroup[] {
 /** The shared fallback (no simple rows), with the Québec wording on its advanced view. */
 function quebecFallback(
   response: ComputeTakeHomeCalculationResponse,
-): AdaptedResult {
+): AdapterOutput {
   const fallback = fallbackResult(response);
   return { ...fallback, advanced: quebecGroups(fallback.advanced) };
 }
@@ -103,7 +103,7 @@ export const caQcAdapter: JurisdictionAdapter = {
   questions: [...SHARED_QUESTIONS, ELIGIBLE_DEPENDANT, DESIGNATED_CHILD],
   // The Québec Pension Plan has no stop at 70, so only turning 18 needs the month.
   birthMonthAges: [18],
-  adapt(response): AdaptedResult {
+  adapt(response): AdapterOutput {
     const found: Record<keyof typeof LABELS, Found | undefined> = {
       qpp: find(response, LABELS.qpp),
       qpp2: find(response, LABELS.qpp2),
