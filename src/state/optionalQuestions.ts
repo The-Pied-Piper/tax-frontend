@@ -35,6 +35,22 @@ export function visibleFields(
   });
 }
 
+/**
+ * Drops the birth month unless the birth year typed is exactly one of the ages
+ * (turning 18 or 70) before the tax year: only then does the month change a
+ * figure. Anything else typed in the year box counts as not matching.
+ */
+export function withBirthMonth(
+  asked: readonly AnswerField[],
+  texts: AnswerTexts,
+  taxYear: number,
+  ages: readonly number[],
+): AnswerField[] {
+  const year = (texts.birth_year ?? '').trim();
+  const matches = ages.some((age) => year === String(taxYear - age));
+  return asked.filter((f) => f !== 'birth_month' || matches);
+}
+
 /** The widest dollar text: 14 digits, a point and two decimals. */
 const DOLLARS_LENGTH = 17;
 
@@ -80,6 +96,13 @@ export function questionViews(
           label: copy.birthYear.label,
           hint: copy.birthYear.hint,
           maxLength: 4,
+        };
+      case 'birth_month':
+        return {
+          ...common,
+          label: copy.birthMonth.label,
+          hint: copy.birthMonth.hint,
+          maxLength: 2,
         };
       case 'spouse_or_partner':
         return {
