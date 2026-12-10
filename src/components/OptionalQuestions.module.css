@@ -85,6 +85,14 @@ details[open] > .summary::after {
   color: var(--faint);
 }
 
+.home {
+  grid-column: 1 / -1;
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
 .homeLegend {
   padding: 0;
   margin-bottom: 8px;
