@@ -97,6 +97,22 @@ export function questionViews(
           maxLength: 1,
           yesNo: true,
         };
+      case 'eligible_dependant':
+        return {
+          ...common,
+          label: copy.eligibleDependant.label(taxYear),
+          hint: copy.eligibleDependant.hint,
+          maxLength: 1,
+          yesNo: true,
+        };
+      case 'designated_child':
+        return {
+          ...common,
+          label: copy.designatedChild.label(taxYear),
+          hint: copy.designatedChild.hint,
+          maxLength: 1,
+          yesNo: true,
+        };
       case 'months_rent_paid':
         return {
           ...common,

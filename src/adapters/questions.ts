@@ -12,6 +12,8 @@ export const HOMEOWNER_CREDIT_ADVANCE =
 export const DAYS_AT_ADDRESS = 'days_at_address' satisfies AnswerField;
 export const SPOUSE_OR_PARTNER = 'spouse_or_partner' satisfies AnswerField;
 export const PARENT_OF_A_CHILD = 'parent_of_a_child' satisfies AnswerField;
+export const ELIGIBLE_DEPENDANT = 'eligible_dependant' satisfies AnswerField;
+export const DESIGNATED_CHILD = 'designated_child' satisfies AnswerField;
 
 /** Asked of every jurisdiction. */
 export const SHARED_QUESTIONS: readonly AnswerField[] = [
@@ -36,4 +38,6 @@ export const ENGINE_NAMES: Record<AnswerField, readonly string[]> = {
   days_at_address: ['ca-mb/mb479_days_at_address_line_24'],
   spouse_or_partner: ['ca/spouse_or_common_law_partner_on_december_31'],
   parent_of_a_child: ['ca/parent_of_a_child'],
+  eligible_dependant: ['ca-qc/cwb_eligible_dependant_line_38100'],
+  designated_child: ['ca-qc/schedule_p_designated_child_line_50'],
 };

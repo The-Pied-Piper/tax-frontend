@@ -273,6 +273,7 @@ describe('useTakeHome optional answers', () => {
             place('CA-BC'),
             place('CA-MB'),
             place('CA-NU'),
+            place('CA-QC'),
           ],
           next_page_token: '',
         }),
@@ -345,6 +346,32 @@ describe('useTakeHome optional answers', () => {
       { name: 'ca-mb/mb479_days_at_address_line_24', value: '200' },
     ]);
     expect(body).not.toHaveProperty('school_taxes_paid');
+  });
+
+  it('asks Québec its two child questions and sends 1 for yes and 0 for no', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setJurisdictionCode('CA-QC');
+    });
+    expect(fields(hook)).toEqual([
+      ...SHARED,
+      'eligible_dependant',
+      'designated_child',
+    ]);
+    act(() => {
+      hook.result.current.setAnswer('eligible_dependant', '1');
+      hook.result.current.setAnswer('designated_child', '0');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    expect(computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers).toEqual([
+      { name: 'ca-qc/cwb_eligible_dependant_line_38100', value: '1' },
+      { name: 'ca-qc/schedule_p_designated_child_line_50', value: '0' },
+    ]);
   });
 
   it("names Manitoba's months of rent as its own line, not British Columbia's", async () => {

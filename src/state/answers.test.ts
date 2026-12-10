@@ -16,6 +16,8 @@ const ALL = [
   'homeowner_credit_advance',
   'days_at_address',
   'spouse_or_partner',
+  'eligible_dependant',
+  'designated_child',
   'parent_of_a_child',
 ] as const;
 

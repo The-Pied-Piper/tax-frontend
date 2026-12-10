@@ -72,6 +72,8 @@ function readOne(
         : { value };
     case 'spouse_or_partner':
     case 'parent_of_a_child':
+    case 'eligible_dependant':
+    case 'designated_child':
       return value === 0 || value === 1
         ? { value }
         : { problem: copy.yesNoInvalid };
