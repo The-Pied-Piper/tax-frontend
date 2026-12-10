@@ -33,6 +33,7 @@ import {
   NO_HOME_TICKS,
   questionViews,
   visibleFields,
+  withBirthMonth,
   type HomeGroup,
   type HomeTicks,
 } from './optionalQuestions';
@@ -276,10 +277,16 @@ export function useTakeHome(
       ? jurisdictionsState.jurisdictions
       : [];
 
+  // The birth month is asked only once the birth year typed is one where it matters.
   const asked: readonly AnswerField[] =
     values.year === null
       ? []
-      : registry.questions(values.jurisdictionCode, values.year);
+      : withBirthMonth(
+          registry.questions(values.jurisdictionCode, values.year),
+          answers,
+          values.year,
+          registry.birthMonthAges(values.jurisdictionCode, values.year),
+        );
 
   function setJurisdictionCode(code: string) {
     const years = jurisdictions.find((j) => j.code === code)?.years ?? [];
@@ -325,7 +332,12 @@ export function useTakeHome(
       form.year === null
         ? []
         : visibleFields(
-            registry.questions(form.jurisdictionCode, form.year),
+            withBirthMonth(
+              registry.questions(form.jurisdictionCode, form.year),
+              texts,
+              form.year,
+              registry.birthMonthAges(form.jurisdictionCode, form.year),
+            ),
             home,
           );
     const read =

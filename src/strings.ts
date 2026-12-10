@@ -1,6 +1,21 @@
 // All user-facing text lives here (English only for now).
 export const languageCode = 'en';
 
+const MONTH_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
 export const strings = {
   title: 'What will I take home?',
   intro:
@@ -457,6 +472,11 @@ export const strings = {
       outOfRange: (taxYear: number) =>
         `Enter a year from 1900 to ${String(taxYear)}.`,
     },
+    birthMonth: {
+      label: 'Month you were born',
+      hint: 'Enter 1 for January up to 12 for December. Pension plan payments start the month after you turn 18 and stop after the month you turn 70, so the month you were born changes how many months of payments count this year. Leave blank to count the whole year.',
+      invalid: 'Enter the month you were born as a number from 1 to 12.',
+    },
     rentMonths: {
       label: (taxYear: number) => `Months you paid rent in ${String(taxYear)}`,
       hint: 'Leave blank if you did not rent. You need at least 6 months of rent paid to someone you are not related to.',
@@ -515,6 +535,7 @@ export const strings = {
           ? 'lived in your home 1 day'
           : `lived in your home ${String(days)} days`,
       born: (year: string) => `born ${year}`,
+      bornMonth: (month: number) => `born in ${MONTH_NAMES[month - 1] ?? ''}`,
       rentMonths: (months: number) =>
         months === 1
           ? 'rent paid for 1 month'

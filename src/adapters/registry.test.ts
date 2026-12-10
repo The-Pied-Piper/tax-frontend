@@ -37,8 +37,21 @@ describe('AdapterRegistry', () => {
       'birth_year',
       'months_rent_paid',
     ]);
-    expect(registry.questions('XX', 2025)).toEqual(['birth_year']);
-    expect(registry.questions('YY', 2025)).toEqual(['birth_year']);
+    expect(registry.questions('XX', 2025)).toEqual([
+      'birth_year',
+      'birth_month',
+    ]);
+    expect(registry.questions('YY', 2025)).toEqual([
+      'birth_year',
+      'birth_month',
+    ]);
+  });
+
+  it('asks for the birth month at 18 and 70 unless the adapter lists its own ages', () => {
+    const registry = new AdapterRegistry();
+    registry.register({ ...fake('XX', 'a', [2026]), birthMonthAges: [18] });
+    expect(registry.birthMonthAges('XX', 2026)).toEqual([18]);
+    expect(registry.birthMonthAges('YY', 2026)).toEqual([18, 70]);
   });
 
   it("names the engine inputs an answer sets: the adapter's own, else the shared ones", () => {

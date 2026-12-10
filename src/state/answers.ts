@@ -70,6 +70,10 @@ function readOne(
       return value < FIRST_BIRTH_YEAR || value > taxYear
         ? { problem: copy.birthYear.outOfRange(taxYear) }
         : { value };
+    case 'birth_month':
+      return value === null || value < 1 || value > MONTHS_IN_YEAR
+        ? { problem: copy.birthMonth.invalid }
+        : { value };
     case 'months_rent_paid':
       return value === null || value > MONTHS_IN_YEAR
         ? { problem: copy.rentMonths.invalid }
@@ -121,6 +125,8 @@ export function basedOnParts(used: UsedAnswers): string[] {
   const parts: string[] = [];
   if (used.birth_year !== undefined)
     parts.push(words.born(String(used.birth_year)));
+  if (used.birth_month !== undefined)
+    parts.push(words.bornMonth(used.birth_month));
   if (used.months_rent_paid !== undefined)
     parts.push(words.rentMonths(used.months_rent_paid));
   if (used.days_lived_in_territory !== undefined)

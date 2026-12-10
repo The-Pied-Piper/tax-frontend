@@ -22,6 +22,7 @@ describe('British Columbia adapter', () => {
   it('asks birth year and months of rent paid', () => {
     expect(adapters.questions('CA-BC', 2025)).toEqual([
       'birth_year',
+      'birth_month',
       'months_rent_paid',
     ]);
   });

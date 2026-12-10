@@ -10,6 +10,7 @@ describe('Northwest Territories adapter', () => {
   it('asks birth year and days lived there', () => {
     expect(adapters.questions('CA-NT', 2025)).toEqual([
       'birth_year',
+      'birth_month',
       'days_lived_in_territory',
     ]);
   });

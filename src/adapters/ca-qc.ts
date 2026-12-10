@@ -95,6 +95,8 @@ function quebecFallback(
 
 export const caQcAdapter: JurisdictionAdapter = {
   jurisdictionCode: 'CA-QC',
+  // The Québec Pension Plan has no stop at 70, so only turning 18 needs the month.
+  birthMonthAges: [18],
   adapt(response): AdaptedResult {
     const found: Record<keyof typeof LABELS, Found | undefined> = {
       qpp: find(response, LABELS.qpp),
