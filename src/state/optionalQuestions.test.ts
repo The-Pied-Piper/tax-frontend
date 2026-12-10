@@ -1,5 +1,9 @@
 import { strings } from '../strings';
-import { questionViews, visibleFields } from './optionalQuestions';
+import {
+  questionViews,
+  visibleFields,
+  withBirthMonth,
+} from './optionalQuestions';
 
 const copy = strings.optionalQuestions;
 
@@ -148,5 +152,28 @@ describe('questionViews', () => {
       'birth_year',
     ]);
     expect(visibleFields(bc, { rent: true, own: false })).toEqual([...bc]);
+  });
+});
+
+describe('withBirthMonth', () => {
+  const asked = ['birth_year', 'birth_month'] as const;
+
+  it('keeps the month only when the year is the tax year minus a listed age', () => {
+    expect(
+      withBirthMonth(asked, { birth_year: '2007' }, 2025, [18, 70]),
+    ).toEqual(asked);
+    expect(
+      withBirthMonth(asked, { birth_year: ' 1955 ' }, 2025, [18, 70]),
+    ).toEqual(asked);
+    expect(
+      withBirthMonth(asked, { birth_year: '1980' }, 2025, [18, 70]),
+    ).toEqual(['birth_year']);
+    expect(withBirthMonth(asked, {}, 2025, [18, 70])).toEqual(['birth_year']);
+  });
+
+  it('drops the month for a year that matches only an age the place does not list', () => {
+    expect(withBirthMonth(asked, { birth_year: '1955' }, 2025, [18])).toEqual([
+      'birth_year',
+    ]);
   });
 });

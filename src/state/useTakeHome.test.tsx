@@ -306,6 +306,53 @@ describe('useTakeHome optional answers', () => {
     expect(fields(hook)).toEqual([...SHARED, 'days_lived_in_territory']);
   });
 
+  it('asks for the birth month only when the birth year is 18 or 70 years back, and sends it', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setAnswer('birth_year', '1980');
+    });
+    expect(fields(hook)).not.toContain('birth_month');
+    act(() => {
+      hook.result.current.setAnswer('birth_year', '1955');
+    });
+    expect(fields(hook)).toContain('birth_month');
+    act(() => {
+      hook.result.current.setAnswer('birth_month', '4');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    expect(computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers).toEqual([
+      { name: 'ca/birth_year', value: '1955' },
+      { name: 'ca/birth_month', value: '4' },
+    ]);
+  });
+
+  it('does not send a typed month once the birth year no longer matches', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setAnswer('birth_year', '2007');
+    });
+    act(() => {
+      hook.result.current.setAnswer('birth_month', '4');
+    });
+    act(() => {
+      hook.result.current.setAnswer('birth_year', '1980');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    expect(computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers).toEqual([
+      { name: 'ca/birth_year', value: '1980' },
+    ]);
+  });
+
   it('asks Manitoba its home questions', async () => {
     const { hook } = await load();
     act(() => {

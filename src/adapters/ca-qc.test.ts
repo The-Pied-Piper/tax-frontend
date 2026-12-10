@@ -21,16 +21,22 @@ describe('Québec adapter', () => {
     expect(adapters.find('CA-QC', 2026)?.jurisdictionCode).toBe('CA-QC');
   });
 
-  it('asks birth year, spouse, parent and the two child questions', () => {
+  it('asks the shared questions and the two child questions', () => {
     for (const year of [2025, 2026]) {
       expect(adapters.questions('CA-QC', year)).toEqual([
         'birth_year',
+        'birth_month',
         'spouse_or_partner',
         'parent_of_a_child',
         'eligible_dependant',
         'designated_child',
       ]);
     }
+  });
+
+  it('asks the birth month only for turning 18: its plan has no stop at 70', () => {
+    expect(adapters.birthMonthAges('CA-QC', 2025)).toEqual([18]);
+    expect(adapters.birthMonthAges('CA-ON', 2025)).toEqual([18, 70]);
   });
 
   it('shows the engine figures for $70,000 in 2025', () => {
