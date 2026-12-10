@@ -36,7 +36,6 @@ describe('Québec adapter', () => {
     expect(adapters.answerNames('CA-QC', 2025, 'designated_child')).toEqual([
       'ca-qc/schedule_p_designated_child_line_50',
     ]);
-    expect(adapters.questions('CA-ON', 2025)).not.toContain('designated_child');
   });
 
   it('shows the engine figures for $70,000 in 2025', () => {

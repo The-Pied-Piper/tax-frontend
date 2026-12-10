@@ -541,6 +541,10 @@ export const strings = {
       born: (year: string) => `born ${year}`,
       spouse: (yes: boolean) =>
         yes ? 'with a spouse or partner' : 'no spouse or partner',
+      eligibleDependant: (yes: boolean) =>
+        yes ? 'a child under 19 lived with you' : 'no child under 19 at home',
+      designatedChild: (yes: boolean) =>
+        yes ? 'a dependent child' : 'no dependent child',
       parent: (yes: boolean) => (yes ? 'a parent' : 'not a parent'),
       rentMonths: (months: number) =>
         months === 1

@@ -253,6 +253,12 @@ describe('basedOnParts', () => {
     ).toEqual(['with a spouse or partner', 'not a parent']);
   });
 
+  it('words yes and no answers to the Québec child questions', () => {
+    expect(
+      basedOnParts({ eligible_dependant: 1, designated_child: 0 }),
+    ).toEqual(['a child under 19 lived with you', 'no dependent child']);
+  });
+
   it('keeps a zero answer: 0 months of rent is still an answer', () => {
     expect(basedOnParts({ months_rent_paid: 0 })).toEqual([
       'rent paid for 0 months',

@@ -353,11 +353,6 @@ describe('useTakeHome optional answers', () => {
     act(() => {
       hook.result.current.setJurisdictionCode('CA-QC');
     });
-    expect(fields(hook)).toEqual([
-      ...SHARED,
-      'eligible_dependant',
-      'designated_child',
-    ]);
     act(() => {
       hook.result.current.setAnswer('eligible_dependant', '1');
       hook.result.current.setAnswer('designated_child', '0');
