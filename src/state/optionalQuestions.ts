@@ -46,6 +46,8 @@ export type QuestionView = {
   value: string;
   /** The longest text the box takes. */
   maxLength: number;
+  /** A yes or no question: drawn as a tick box that answers 1 (ticked) or 0 (unticked after being ticked). */
+  yesNo?: true;
   /** Dollar boxes take decimals; the others whole numbers. */
   decimal?: boolean;
   /** The home group the box belongs to: shown only while that group is ticked. */
@@ -99,6 +101,22 @@ export function questionViews(
           label: copy.daysAtAddress.label(taxYear),
           hint: copy.daysAtAddress.hint,
           maxLength: String(daysInYear(taxYear)).length,
+        };
+      case 'eligible_dependant':
+        return {
+          ...common,
+          label: copy.eligibleDependant.label(taxYear),
+          hint: copy.eligibleDependant.hint,
+          maxLength: 1,
+          yesNo: true,
+        };
+      case 'designated_child':
+        return {
+          ...common,
+          label: copy.designatedChild.label(taxYear),
+          hint: copy.designatedChild.hint,
+          maxLength: 1,
+          yesNo: true,
         };
       case 'rent_paid':
         return {

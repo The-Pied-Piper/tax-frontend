@@ -33,6 +33,36 @@ const daysBox: QuestionView = {
   problem: null,
 };
 
+describe('OptionalQuestions, yes or no question', () => {
+  it('draws a tick box that answers 1 when ticked and 0 when unticked', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    const child: QuestionView = {
+      field: 'designated_child',
+      label: 'Did you have a child?',
+      hint: 'Child hint',
+      value: '',
+      maxLength: 1,
+      yesNo: true,
+      problem: null,
+    };
+    const { rerender } = render(
+      <OptionalQuestions questions={[child]} onChange={onChange} />,
+    );
+    await user.click(screen.getByText(strings.optionalQuestions.toggle));
+    await user.click(screen.getByLabelText('Did you have a child?'));
+    expect(onChange).toHaveBeenLastCalledWith('designated_child', '1');
+    rerender(
+      <OptionalQuestions
+        questions={[{ ...child, value: '1' }]}
+        onChange={onChange}
+      />,
+    );
+    await user.click(screen.getByLabelText('Did you have a child?'));
+    expect(onChange).toHaveBeenLastCalledWith('designated_child', '0');
+  });
+});
+
 describe('OptionalQuestions, hints', () => {
   it('closes every hint, short or long, under "More about this question"', async () => {
     const user = userEvent.setup();

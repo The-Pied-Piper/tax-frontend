@@ -70,6 +70,11 @@ function readOne(
       return value < FIRST_BIRTH_YEAR || value > taxYear
         ? { problem: copy.birthYear.outOfRange(taxYear) }
         : { value };
+    case 'eligible_dependant':
+    case 'designated_child':
+      return value === 0 || value === 1
+        ? { value }
+        : { problem: copy.yesNoInvalid };
     case 'months_rent_paid':
       return value === null || value > MONTHS_IN_YEAR
         ? { problem: copy.rentMonths.invalid }
@@ -135,6 +140,8 @@ export function basedOnParts(used: UsedAnswers): string[] {
     );
   if (used.days_at_address !== undefined)
     parts.push(words.daysAtAddress(used.days_at_address));
+  if (used.eligible_dependant === 1) parts.push(words.eligibleDependant);
+  if (used.designated_child === 1) parts.push(words.designatedChild);
   return parts;
 }
 

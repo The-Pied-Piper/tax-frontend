@@ -74,6 +74,30 @@ export function OptionalQuestions({
     const inputId = `${id}-${q.field}`;
     const hintId = `${inputId}-hint`;
     const errorId = `${inputId}-error`;
+    if (q.yesNo) {
+      return (
+        <div className={styles.field} key={q.field}>
+          <label className={styles.choice}>
+            <input
+              id={inputId}
+              type="checkbox"
+              checked={q.value === '1'}
+              onChange={(e) => {
+                onChange(q.field, e.target.checked ? '1' : '0');
+              }}
+              aria-describedby={hintId}
+            />
+            {q.label}
+          </label>
+          <details className={styles.help}>
+            <summary className={styles.helpSummary}>{copy.moreHelp}</summary>
+            <span id={hintId} className={styles.hint}>
+              {q.hint}
+            </span>
+          </details>
+        </div>
+      );
+    }
     return (
       <div className={styles.field} key={q.field}>
         <label htmlFor={inputId}>{q.label}</label>

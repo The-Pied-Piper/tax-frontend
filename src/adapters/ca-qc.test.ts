@@ -21,6 +21,23 @@ describe('Québec adapter', () => {
     expect(adapters.find('CA-QC', 2026)?.jurisdictionCode).toBe('CA-QC');
   });
 
+  it('asks birth year and the two child questions, sent under the Québec engine inputs', () => {
+    for (const year of [2025, 2026]) {
+      expect(adapters.questions('CA-QC', year)).toEqual([
+        'birth_year',
+        'eligible_dependant',
+        'designated_child',
+      ]);
+    }
+    expect(adapters.answerNames('CA-QC', 2025, 'eligible_dependant')).toEqual([
+      'ca-qc/cwb_eligible_dependant_line_38100',
+    ]);
+    expect(adapters.answerNames('CA-QC', 2025, 'designated_child')).toEqual([
+      'ca-qc/schedule_p_designated_child_line_50',
+    ]);
+    expect(adapters.questions('CA-ON', 2025)).not.toContain('designated_child');
+  });
+
   it('shows the engine figures for $70,000 in 2025', () => {
     expect(all(r2025).map((r) => [r.id, r.amount])).toEqual([
       ['qpp', '4256.00'],

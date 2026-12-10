@@ -15,6 +15,8 @@ const ALL = [
   'school_taxes_paid',
   'homeowner_credit_advance',
   'days_at_address',
+  'eligible_dependant',
+  'designated_child',
 ] as const;
 
 describe('daysInYear', () => {
@@ -191,6 +193,21 @@ describe('readAnswers', () => {
     );
     expect(read.used).toEqual({ birth_year: 1958 });
     expect(Object.keys(read.problems)).toEqual(['months_rent_paid']);
+  });
+});
+
+describe('yes or no answers', () => {
+  it('reads 1 and 0, refuses anything else, and words only a yes', () => {
+    expect(
+      readAnswers(ALL, { eligible_dependant: '1', designated_child: '0' }, 2025)
+        .used,
+    ).toEqual({ eligible_dependant: 1, designated_child: 0 });
+    expect(readAnswers(ALL, { designated_child: '2' }, 2025).problems).toEqual({
+      designated_child: copy.yesNoInvalid,
+    });
+    expect(
+      basedOnParts({ eligible_dependant: 1, designated_child: 0 }),
+    ).toEqual(['a child under 19 lived with you']);
   });
 });
 

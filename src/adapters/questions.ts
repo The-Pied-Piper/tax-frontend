@@ -10,6 +10,8 @@ export const SCHOOL_TAXES_PAID = 'school_taxes_paid' satisfies AnswerField;
 export const HOMEOWNER_CREDIT_ADVANCE =
   'homeowner_credit_advance' satisfies AnswerField;
 export const DAYS_AT_ADDRESS = 'days_at_address' satisfies AnswerField;
+export const ELIGIBLE_DEPENDANT = 'eligible_dependant' satisfies AnswerField;
+export const DESIGNATED_CHILD = 'designated_child' satisfies AnswerField;
 
 /** Asked of every jurisdiction. */
 export const SHARED_QUESTIONS: readonly AnswerField[] = [BIRTH_YEAR];
@@ -28,4 +30,6 @@ export const ENGINE_NAMES: Record<AnswerField, readonly string[]> = {
   school_taxes_paid: ['ca-mb/mb479_school_taxes_line_20'],
   homeowner_credit_advance: ['ca-mb/mb479_homeowners_advance_line_21'],
   days_at_address: ['ca-mb/mb479_days_at_address_line_24'],
+  eligible_dependant: ['ca-qc/cwb_eligible_dependant_line_38100'],
+  designated_child: ['ca-qc/schedule_p_designated_child_line_50'],
 };
