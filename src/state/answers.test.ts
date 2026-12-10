@@ -197,7 +197,7 @@ describe('readAnswers', () => {
 });
 
 describe('yes or no answers', () => {
-  it('reads 1 and 0, refuses anything else, and words only a yes', () => {
+  it('reads 1 and 0, refuses anything else, and adds nothing to "Based on" (take-home is unchanged)', () => {
     expect(
       readAnswers(ALL, { eligible_dependant: '1', designated_child: '0' }, 2025)
         .used,
@@ -207,7 +207,7 @@ describe('yes or no answers', () => {
     });
     expect(
       basedOnParts({ eligible_dependant: 1, designated_child: 0 }),
-    ).toEqual(['a child under 19 lived with you']);
+    ).toEqual([]);
   });
 });
 

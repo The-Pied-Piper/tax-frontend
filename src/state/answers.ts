@@ -140,8 +140,6 @@ export function basedOnParts(used: UsedAnswers): string[] {
     );
   if (used.days_at_address !== undefined)
     parts.push(words.daysAtAddress(used.days_at_address));
-  if (used.eligible_dependant === 1) parts.push(words.eligibleDependant);
-  if (used.designated_child === 1) parts.push(words.designatedChild);
   return parts;
 }
 

@@ -499,12 +499,12 @@ export const strings = {
     eligibleDependant: {
       label: (taxYear: number) =>
         `Did you have a child under 19 who lived with you on December 31, ${String(taxYear)}?`,
-      hint: 'Tick if you had a child of yours (or of your spouse or common-law partner) who was under 19 and lived with you on December 31. We assume you had no spouse or common-law partner. Used for the Canada workers benefit, which is paid on top of your take-home. Leave unticked if it does not apply.',
+      hint: 'Tick if you had a child of yours, or of your spouse or common-law partner, who was under 19 and lived with you on December 31. The child must not be entitled to the Canada workers benefit themselves. We assume you had no spouse or common-law partner. Used for the Canada workers benefit, which is paid on top of your take-home. Leave unticked if it does not apply.',
     },
     designatedChild: {
       label: (taxYear: number) =>
         `Did you have a child who counted as your dependent child in ${String(taxYear)}?`,
-      hint: 'Tick if you had a child of yours (or of your spouse or common-law partner) on December 31 who got the Family Allowance for December, was a full-time student, or was under 18, lived with you and had no child of their own living with them. We assume you had no spouse or common-law partner. Used for Québec’s work premium, which is paid on top of your take-home. Leave unticked if it does not apply.',
+      hint: 'Tick if you had a child of yours, or of your spouse or common-law partner, on December 31 who got the Family Allowance for December. Also tick for a child who was a full-time student and counts as your dependant, or who was under 18, lived with you, had no child of their own at home and was not an emancipated minor. We assume you had no spouse or common-law partner. Used for Québec’s work premium, which is paid on top of your take-home. Leave unticked if it does not apply.',
     },
     yesNoInvalid: 'Answer yes or no.',
     amountInvalid:
@@ -527,8 +527,6 @@ export const strings = {
           ? 'lived in your home 1 day'
           : `lived in your home ${String(days)} days`,
       born: (year: string) => `born ${year}`,
-      eligibleDependant: 'a child under 19 lived with you',
-      designatedChild: 'a dependent child',
       rentMonths: (months: number) =>
         months === 1
           ? 'rent paid for 1 month'
