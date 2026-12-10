@@ -5,6 +5,11 @@ import { isPositive, isZero } from '../money/sign';
 import { sumAmounts } from '../money/sum';
 import { strings } from '../strings';
 import { find, row, sameUnit, type Found, type Wanted } from './ca-federal';
+import {
+  DESIGNATED_CHILD,
+  ELIGIBLE_DEPENDANT,
+  SHARED_QUESTIONS,
+} from './questions';
 import { advancedGroups, fallbackResult, responseUnit } from './fallback';
 import type {
   AdaptedResult,
@@ -95,6 +100,7 @@ function quebecFallback(
 
 export const caQcAdapter: JurisdictionAdapter = {
   jurisdictionCode: 'CA-QC',
+  questions: [...SHARED_QUESTIONS, ELIGIBLE_DEPENDANT, DESIGNATED_CHILD],
   // The Québec Pension Plan has no stop at 70, so only turning 18 needs the month.
   birthMonthAges: [18],
   adapt(response): AdaptedResult {

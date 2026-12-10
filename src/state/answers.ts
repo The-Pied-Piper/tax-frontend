@@ -76,6 +76,8 @@ function readOne(
         : { value };
     case 'spouse_or_partner':
     case 'parent_of_a_child':
+    case 'eligible_dependant':
+    case 'designated_child':
       return value === 0 || value === 1
         ? { value }
         : { problem: copy.yesNoInvalid };
@@ -150,6 +152,10 @@ export function basedOnParts(used: UsedAnswers): string[] {
     parts.push(words.spouse(used.spouse_or_partner === 1));
   if (used.parent_of_a_child !== undefined)
     parts.push(words.parent(used.parent_of_a_child === 1));
+  if (used.eligible_dependant !== undefined)
+    parts.push(words.eligibleDependant(used.eligible_dependant === 1));
+  if (used.designated_child !== undefined)
+    parts.push(words.designatedChild(used.designated_child === 1));
   return parts;
 }
 

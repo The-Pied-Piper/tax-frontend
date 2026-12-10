@@ -118,4 +118,6 @@ export type AnswerField =
   | 'homeowner_credit_advance'
   | 'days_at_address'
   | 'spouse_or_partner'
-  | 'parent_of_a_child';
+  | 'parent_of_a_child'
+  | 'eligible_dependant'
+  | 'designated_child';

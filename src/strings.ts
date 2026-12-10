@@ -473,6 +473,17 @@ export const strings = {
       label: 'Are you a parent?',
       hint: 'Only matters if you were under 19 at the end of the year.',
     },
+    // Québec: yes or no questions on the children who count for two payments made on top of take-home.
+    eligibleDependant: {
+      label: (taxYear: number) =>
+        `Did you have a child under 19 who lived with you on December 31, ${String(taxYear)}?`,
+      hint: 'A child of yours, or of your spouse or common-law partner, who was under 19 and lived with you on December 31. The child must not be entitled to the Canada workers benefit themselves. We assume you had no spouse or common-law partner. Used for the Canada workers benefit, which is paid on top of your take-home.',
+    },
+    designatedChild: {
+      label: (taxYear: number) =>
+        `Did you have a child who counted as your dependent child in ${String(taxYear)}?`,
+      hint: 'A child of yours, or of your spouse or common-law partner, on December 31 who got the Family Allowance for December. Also a child who was a full-time student and counts as your dependant, or who was under 18, lived with you, had no child of their own at home and was not an emancipated minor. We assume you had no spouse or common-law partner. Used for Québec’s work premium, which is paid on top of your take-home.',
+    },
     rentMonths: {
       label: (taxYear: number) => `Months you paid rent in ${String(taxYear)}`,
       hint: 'Leave blank if you did not rent. You need at least 6 months of rent paid to someone you are not related to.',
@@ -551,6 +562,10 @@ export const strings = {
         `born in ${strings.optionalQuestions.basedOn.monthNames[month - 1] ?? ''}`,
       spouse: (yes: boolean) =>
         yes ? 'with a spouse or partner' : 'no spouse or partner',
+      eligibleDependant: (yes: boolean) =>
+        yes ? 'a child under 19 lived with you' : 'no child under 19 at home',
+      designatedChild: (yes: boolean) =>
+        yes ? 'a dependent child' : 'no dependent child',
       parent: (yes: boolean) => (yes ? 'a parent' : 'not a parent'),
       rentMonths: (months: number) =>
         months === 1

@@ -17,6 +17,8 @@ const ALL = [
   'homeowner_credit_advance',
   'days_at_address',
   'spouse_or_partner',
+  'eligible_dependant',
+  'designated_child',
   'parent_of_a_child',
 ] as const;
 
@@ -250,6 +252,12 @@ describe('basedOnParts', () => {
     expect(
       basedOnParts({ spouse_or_partner: 1, parent_of_a_child: 0 }),
     ).toEqual(['with a spouse or partner', 'not a parent']);
+  });
+
+  it('words yes and no answers to the Québec child questions', () => {
+    expect(
+      basedOnParts({ eligible_dependant: 1, designated_child: 0 }),
+    ).toEqual(['a child under 19 lived with you', 'no dependent child']);
   });
 
   it('keeps a zero answer: 0 months of rent is still an answer', () => {
