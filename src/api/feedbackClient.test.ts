@@ -5,6 +5,7 @@ import {
   FeedbackTimeoutError,
 } from './feedbackClient';
 import { feedbackBaseUrl } from './config';
+import { problemBody } from '../test/feedbackFetch';
 
 function answer(status: number, body: unknown): typeof fetch {
   return vi.fn(() =>
@@ -73,24 +74,15 @@ describe('createFeedbackClient', () => {
   });
 
   it('throws the service reason and its field violations on a 422', async () => {
-    const fetcher = answer(422, {
-      error: {
-        code: 422,
-        status: 'INVALID_ARGUMENT',
-        message: 'Please remove the links and try again.',
-        details: [
-          {
-            '@type': 'type.googleapis.com/google.rpc.BadRequest',
-            fieldViolations: [
-              {
-                field: 'message',
-                description: 'Please remove the links and try again.',
-              },
-            ],
-          },
-        ],
-      },
-    });
+    const fetcher = answer(
+      422,
+      problemBody(422, 'Please remove the links and try again.', [
+        {
+          field: 'message',
+          description: 'Please remove the links and try again.',
+        },
+      ]),
+    );
     const sent = createFeedbackClient({ fetch: fetcher }).send('bug', {
       message: 'x',
     });
@@ -109,9 +101,7 @@ describe('createFeedbackClient', () => {
   it('throws the status on a 429, and on an answer that is not JSON', async () => {
     await expect(
       createFeedbackClient({
-        fetch: answer(429, {
-          error: { code: 429, status: 'X', message: 'slow down' },
-        }),
+        fetch: answer(429, problemBody(429, 'slow down')),
       }).send('bug', {}),
     ).rejects.toMatchObject({
       status: 429,
