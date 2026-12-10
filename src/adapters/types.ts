@@ -96,7 +96,7 @@ export interface JurisdictionAdapter {
   /**
    * The ages at which the birth month matters for pension plan payments, which
    * start the month after you turn 18 and stop after the month you turn 70.
-   * Left out, both. Quebec's plan has no stop at 70.
+   * Left out, both. Québec's plan has no stop at 70.
    */
   birthMonthAges?: readonly number[];
   /** Engine input names that differ from the shared ones (`ENGINE_NAMES`), by answer. */

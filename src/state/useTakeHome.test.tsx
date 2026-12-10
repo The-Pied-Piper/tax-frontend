@@ -328,6 +328,28 @@ describe('useTakeHome optional answers', () => {
     ]);
   });
 
+  it('does not send a typed month once the birth year no longer matches', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setAnswer('birth_year', '2007');
+    });
+    act(() => {
+      hook.result.current.setAnswer('birth_month', '4');
+    });
+    act(() => {
+      hook.result.current.setAnswer('birth_year', '1980');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    expect(computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers).toEqual([
+      { name: 'ca/birth_year', value: '1980' },
+    ]);
+  });
+
   it('asks Manitoba its home questions', async () => {
     const { hook } = await load();
     act(() => {

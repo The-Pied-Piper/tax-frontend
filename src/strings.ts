@@ -1,21 +1,6 @@
 // All user-facing text lives here (English only for now).
 export const languageCode = 'en';
 
-const MONTH_NAMES = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
-
 export const strings = {
   title: 'What will I take home?',
   intro:
@@ -535,7 +520,22 @@ export const strings = {
           ? 'lived in your home 1 day'
           : `lived in your home ${String(days)} days`,
       born: (year: string) => `born ${year}`,
-      bornMonth: (month: number) => `born in ${MONTH_NAMES[month - 1] ?? ''}`,
+      monthNames: [
+        'January',
+        'February',
+        'March',
+        'April',
+        'May',
+        'June',
+        'July',
+        'August',
+        'September',
+        'October',
+        'November',
+        'December',
+      ],
+      bornMonth: (month: number) =>
+        `born in ${strings.optionalQuestions.basedOn.monthNames[month - 1] ?? ''}`,
       rentMonths: (months: number) =>
         months === 1
           ? 'rent paid for 1 month'

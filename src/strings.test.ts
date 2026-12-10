@@ -137,6 +137,14 @@ describe('the optional question copy', () => {
     expect(copy.birthYear.outOfRange(2025)).toBe(
       'Enter a year from 1900 to 2025.',
     );
+    expect(copy.birthMonth.label).toBe('Month you were born');
+    expect(copy.birthMonth.hint).toBe(
+      'Enter 1 for January up to 12 for December. Pension plan payments start the month after you turn 18 and stop after the month you turn 70, so the month you were born changes how many months of payments count this year. Leave blank to count the whole year.',
+    );
+    expect(copy.birthMonth.invalid).toBe(
+      'Enter the month you were born as a number from 1 to 12.',
+    );
+    expect(copy.basedOn.bornMonth(4)).toBe('born in April');
     expect(copy.rentMonths.label(2025)).toBe('Months you paid rent in 2025');
     expect(copy.rentMonths.hint).toBe(
       'Leave blank if you did not rent. You need at least 6 months of rent paid to someone you are not related to.',

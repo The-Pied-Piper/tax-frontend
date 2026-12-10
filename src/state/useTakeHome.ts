@@ -199,6 +199,21 @@ function seedFrom(
 
 const defaultClient = createApiClient();
 
+/** The questions a place asks for a year, the birth month only once the birth year typed makes it matter. */
+function questionsFor(
+  registry: AdapterRegistry,
+  code: string,
+  year: number,
+  texts: AnswerTexts,
+): readonly AnswerField[] {
+  return withBirthMonth(
+    registry.questions(code, year),
+    texts,
+    year,
+    registry.birthMonthAges(code, year),
+  );
+}
+
 function keepFields(texts: AnswerTexts, keep: readonly AnswerField[]) {
   const kept: AnswerTexts = {};
   for (const field of keep) {
@@ -281,12 +296,7 @@ export function useTakeHome(
   const asked: readonly AnswerField[] =
     values.year === null
       ? []
-      : withBirthMonth(
-          registry.questions(values.jurisdictionCode, values.year),
-          answers,
-          values.year,
-          registry.birthMonthAges(values.jurisdictionCode, values.year),
-        );
+      : questionsFor(registry, values.jurisdictionCode, values.year, answers);
 
   function setJurisdictionCode(code: string) {
     const years = jurisdictions.find((j) => j.code === code)?.years ?? [];
@@ -332,12 +342,7 @@ export function useTakeHome(
       form.year === null
         ? []
         : visibleFields(
-            withBirthMonth(
-              registry.questions(form.jurisdictionCode, form.year),
-              texts,
-              form.year,
-              registry.birthMonthAges(form.jurisdictionCode, form.year),
-            ),
+            questionsFor(registry, form.jurisdictionCode, form.year, texts),
             home,
           );
     const read =

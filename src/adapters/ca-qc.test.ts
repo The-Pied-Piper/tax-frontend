@@ -21,6 +21,11 @@ describe('Québec adapter', () => {
     expect(adapters.find('CA-QC', 2026)?.jurisdictionCode).toBe('CA-QC');
   });
 
+  it('asks the birth month only for turning 18: its plan has no stop at 70', () => {
+    expect(adapters.birthMonthAges('CA-QC', 2025)).toEqual([18]);
+    expect(adapters.birthMonthAges('CA-ON', 2025)).toEqual([18, 70]);
+  });
+
   it('shows the engine figures for $70,000 in 2025', () => {
     expect(all(r2025).map((r) => [r.id, r.amount])).toEqual([
       ['qpp', '4256.00'],
