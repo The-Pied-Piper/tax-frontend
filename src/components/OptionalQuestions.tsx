@@ -70,38 +70,69 @@ export function OptionalQuestions({
   if (questions.length === 0) return null;
   const copy = strings.optionalQuestions;
 
+  function help(hintId: string, hint: string) {
+    // Every explanation stays closed until asked for, so the form stays short.
+    return (
+      <details className={styles.help}>
+        <summary className={styles.helpSummary}>{copy.moreHelp}</summary>
+        <span id={hintId} className={styles.hint}>
+          {hint}
+        </span>
+      </details>
+    );
+  }
+
+  function problem(q: QuestionView, errorId: string) {
+    return (
+      q.problem && (
+        <p id={errorId} className={styles.error} role="alert">
+          {q.problem}
+        </p>
+      )
+    );
+  }
+
   function yesNoField(q: QuestionView) {
     const name = `${id}-${q.field}`;
     const hintId = `${name}-hint`;
+    const errorId = `${name}-error`;
+    const choices = [
+      { value: '1', words: copy.home.yes },
+      { value: '0', words: copy.home.no },
+    ];
     return (
       <fieldset className={styles.yesNo} key={q.field}>
         <legend className={styles.yesNoLegend}>{q.label}</legend>
         <div className={styles.choices}>
-          {[
-            ['1', copy.yes],
-            ['0', copy.no],
-          ].map(([value, words]) => (
+          {choices.map(({ value, words }) => (
             <label key={value} className={styles.choice}>
               <input
                 type="radio"
                 name={name}
                 value={value}
                 checked={q.value === value}
-                aria-describedby={hintId}
+                aria-describedby={q.problem ? `${hintId} ${errorId}` : hintId}
                 onChange={() => {
-                  onChange(q.field, value ?? '');
+                  onChange(q.field, value);
                 }}
               />
               {words}
             </label>
           ))}
+          {q.value !== '' && (
+            <button
+              type="button"
+              className={styles.clear}
+              onClick={() => {
+                onChange(q.field, '');
+              }}
+            >
+              {copy.home.clear}
+            </button>
+          )}
         </div>
-        <details className={styles.help}>
-          <summary className={styles.helpSummary}>{copy.moreHelp}</summary>
-          <span id={hintId} className={styles.hint}>
-            {q.hint}
-          </span>
-        </details>
+        {help(hintId, q.hint)}
+        {problem(q, errorId)}
       </fieldset>
     );
   }
@@ -129,18 +160,8 @@ export function OptionalQuestions({
             aria-describedby={q.problem ? `${hintId} ${errorId}` : hintId}
           />
         </div>
-        {/* Every explanation stays closed until asked for, so the form stays short. */}
-        <details className={styles.help}>
-          <summary className={styles.helpSummary}>{copy.moreHelp}</summary>
-          <span id={hintId} className={styles.hint}>
-            {q.hint}
-          </span>
-        </details>
-        {q.problem && (
-          <p id={errorId} className={styles.error} role="alert">
-            {q.problem}
-          </p>
-        )}
+        {help(hintId, q.hint)}
+        {problem(q, errorId)}
       </div>
     );
   }

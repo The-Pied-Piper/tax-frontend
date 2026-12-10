@@ -28,28 +28,6 @@ describe('daysInYear', () => {
   });
 });
 
-describe('readAnswers, yes or no', () => {
-  it('reads 1 and 0, sends them as text, and names anything else', () => {
-    const asked = ['spouse_or_partner', 'parent_of_a_child'] as const;
-    const read = readAnswers(
-      asked,
-      { spouse_or_partner: '1', parent_of_a_child: '0' },
-      2025,
-    );
-    expect(read).toEqual({
-      used: { spouse_or_partner: 1, parent_of_a_child: 0 },
-      problems: {},
-    });
-    expect(requestAnswers(asked, read.used, (f) => [`ca/${f}`])).toEqual([
-      { name: 'ca/spouse_or_partner', value: '1' },
-      { name: 'ca/parent_of_a_child', value: '0' },
-    ]);
-    expect(
-      readAnswers(asked, { spouse_or_partner: '2' }, 2025).problems,
-    ).toEqual({ spouse_or_partner: copy.yesNoInvalid });
-  });
-});
-
 describe('readAnswers', () => {
   it('leaves out a blank or missing box', () => {
     expect(readAnswers(ALL, {}, 2025)).toEqual({ used: {}, problems: {} });
@@ -76,6 +54,25 @@ describe('readAnswers', () => {
         days_lived_in_territory: 200,
       },
       problems: {},
+    });
+  });
+
+  it('reads yes and no as 1 and 0 and names anything else', () => {
+    const asked = ['spouse_or_partner', 'parent_of_a_child'] as const;
+    expect(
+      readAnswers(
+        asked,
+        { spouse_or_partner: '1', parent_of_a_child: '0' },
+        2025,
+      ),
+    ).toEqual({
+      used: { spouse_or_partner: 1, parent_of_a_child: 0 },
+      problems: {},
+    });
+    expect(
+      readAnswers(asked, { spouse_or_partner: '2' }, 2025).problems,
+    ).toEqual({
+      spouse_or_partner: copy.yesNoInvalid,
     });
   });
 
@@ -248,6 +245,12 @@ describe('basedOnParts', () => {
     ]);
   });
 
+  it('words yes and no answers to the spouse and parent questions', () => {
+    expect(
+      basedOnParts({ spouse_or_partner: 1, parent_of_a_child: 0 }),
+    ).toEqual(['with a spouse or partner', 'not a parent']);
+  });
+
   it('keeps a zero answer: 0 months of rent is still an answer', () => {
     expect(basedOnParts({ months_rent_paid: 0 })).toEqual([
       'rent paid for 0 months',
@@ -275,6 +278,19 @@ describe('requestAnswers', () => {
       { name: 'a/one', value: '200' },
       { name: 'a/two', value: '200' },
       { name: 'n/rent_paid', value: '9000' },
+    ]);
+  });
+
+  it('sends yes and no as 1 and 0', () => {
+    expect(
+      requestAnswers(
+        ['spouse_or_partner', 'parent_of_a_child'],
+        { spouse_or_partner: 1, parent_of_a_child: 0 },
+        (f) => [`ca/${f}`],
+      ),
+    ).toEqual([
+      { name: 'ca/spouse_or_partner', value: '1' },
+      { name: 'ca/parent_of_a_child', value: '0' },
     ]);
   });
 

@@ -254,6 +254,21 @@ describe('OptionalQuestions, yes or no', () => {
     await user.click(no);
     expect(onChange).toHaveBeenLastCalledWith('spouse_or_partner', '0');
   });
+
+  it('clears an answer and shows a problem', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(
+      <OptionalQuestions
+        questions={[{ ...spouse, value: '1', problem: 'Choose Yes or No.' }]}
+        onChange={onChange}
+      />,
+    );
+    await user.click(screen.getByText(strings.optionalQuestions.toggle));
+    expect(screen.getByRole('alert')).toHaveTextContent('Choose Yes or No.');
+    await user.click(screen.getByRole('button', { name: 'Clear answer' }));
+    expect(onChange).toHaveBeenLastCalledWith('spouse_or_partner', '');
+  });
 });
 
 describe('OptionalQuestions', () => {
