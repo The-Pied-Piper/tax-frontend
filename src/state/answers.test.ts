@@ -9,12 +9,17 @@ import {
 const copy = strings.optionalQuestions;
 const ALL = [
   'birth_year',
+  'birth_month',
   'months_rent_paid',
   'days_lived_in_territory',
   'rent_paid',
   'school_taxes_paid',
   'homeowner_credit_advance',
   'days_at_address',
+  'spouse_or_partner',
+  'eligible_dependant',
+  'designated_child',
+  'parent_of_a_child',
 ] as const;
 
 describe('daysInYear', () => {
@@ -52,6 +57,25 @@ describe('readAnswers', () => {
         days_lived_in_territory: 200,
       },
       problems: {},
+    });
+  });
+
+  it('reads yes and no as 1 and 0 and names anything else', () => {
+    const asked = ['spouse_or_partner', 'parent_of_a_child'] as const;
+    expect(
+      readAnswers(
+        asked,
+        { spouse_or_partner: '1', parent_of_a_child: '0' },
+        2025,
+      ),
+    ).toEqual({
+      used: { spouse_or_partner: 1, parent_of_a_child: 0 },
+      problems: {},
+    });
+    expect(
+      readAnswers(asked, { spouse_or_partner: '2' }, 2025).problems,
+    ).toEqual({
+      spouse_or_partner: copy.yesNoInvalid,
     });
   });
 
@@ -224,6 +248,18 @@ describe('basedOnParts', () => {
     ]);
   });
 
+  it('words yes and no answers to the spouse and parent questions', () => {
+    expect(
+      basedOnParts({ spouse_or_partner: 1, parent_of_a_child: 0 }),
+    ).toEqual(['with a spouse or partner', 'not a parent']);
+  });
+
+  it('words yes and no answers to the Québec child questions', () => {
+    expect(
+      basedOnParts({ eligible_dependant: 1, designated_child: 0 }),
+    ).toEqual(['a child under 19 lived with you', 'no dependent child']);
+  });
+
   it('keeps a zero answer: 0 months of rent is still an answer', () => {
     expect(basedOnParts({ months_rent_paid: 0 })).toEqual([
       'rent paid for 0 months',
@@ -254,9 +290,35 @@ describe('requestAnswers', () => {
     ]);
   });
 
+  it('sends yes and no as 1 and 0', () => {
+    expect(
+      requestAnswers(
+        ['spouse_or_partner', 'parent_of_a_child'],
+        { spouse_or_partner: 1, parent_of_a_child: 0 },
+        (f) => [`ca/${f}`],
+      ),
+    ).toEqual([
+      { name: 'ca/spouse_or_partner', value: '1' },
+      { name: 'ca/parent_of_a_child', value: '0' },
+    ]);
+  });
+
   it('keeps a zero answer: 0 months is still sent', () => {
     expect(requestAnswers(ALL, { months_rent_paid: 0 }, namesOf)).toEqual([
       { name: 'n/months_rent_paid', value: '0' },
     ]);
+  });
+});
+
+describe('birth month', () => {
+  it('reads a month from 1 to 12 and refuses the rest', () => {
+    expect(
+      readAnswers(['birth_month'], { birth_month: '3' }, 2025).used,
+    ).toEqual({ birth_month: 3 });
+    for (const bad of ['0', '13', 'March']) {
+      expect(
+        readAnswers(['birth_month'], { birth_month: bad }, 2025).problems,
+      ).toEqual({ birth_month: copy.birthMonth.invalid });
+    }
   });
 });

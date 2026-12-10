@@ -229,6 +229,48 @@ describe('OptionalQuestions, home questions', () => {
   });
 });
 
+describe('OptionalQuestions, yes or no', () => {
+  const spouse: QuestionView = {
+    field: 'spouse_or_partner',
+    label: 'Spouse?',
+    hint: 'Spouse hint',
+    value: '',
+    maxLength: 1,
+    yesNo: true,
+    problem: null,
+  };
+
+  it('draws Yes and No unchosen and reports 1 or 0 when chosen', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<OptionalQuestions questions={[spouse]} onChange={onChange} />);
+    await user.click(screen.getByText(strings.optionalQuestions.toggle));
+    const yes = screen.getByRole('radio', { name: 'Yes' });
+    const no = screen.getByRole('radio', { name: 'No' });
+    expect(yes).not.toBeChecked();
+    expect(no).not.toBeChecked();
+    await user.click(yes);
+    expect(onChange).toHaveBeenLastCalledWith('spouse_or_partner', '1');
+    await user.click(no);
+    expect(onChange).toHaveBeenLastCalledWith('spouse_or_partner', '0');
+  });
+
+  it('clears an answer and shows a problem', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(
+      <OptionalQuestions
+        questions={[{ ...spouse, value: '1', problem: 'Choose Yes or No.' }]}
+        onChange={onChange}
+      />,
+    );
+    await user.click(screen.getByText(strings.optionalQuestions.toggle));
+    expect(screen.getByRole('alert')).toHaveTextContent('Choose Yes or No.');
+    await user.click(screen.getByRole('button', { name: 'Clear answer' }));
+    expect(onChange).toHaveBeenLastCalledWith('spouse_or_partner', '');
+  });
+});
+
 describe('OptionalQuestions', () => {
   it('draws nothing when no question is asked', () => {
     const { container } = render(

@@ -159,6 +159,18 @@ def _params(year: int, package: str, family: str) -> dict:
     return yaml.safe_load(text)
 
 
+def _months_table_amount(year: int, package: str, family: str) -> str:
+    """A figure the engine keeps as a table by months (0.10.0: Québec Schedule U lines 13, 14.1 and 18.8), read at the
+    12-month row, which is what a filer with a full year takes. An older engine keeps one `amount`; the release build may
+    still run on one."""
+    data = _params(year, package, family)
+    if "amounts" not in data:
+        return data["amount"]
+    # The table prints cents ("3500.00"); written without the trailing zeros, as the single amount was, so the figures
+    # computed from it come out in the same form.
+    return format(Decimal(data["amounts"]["12"]).normalize(), "f")
+
+
 def _pension_deduction(year: int) -> dict[str, Decimal]:
     """The enhanced Canada Pension Plan deducted from salary before it is taxable income (T4127: 1% of earnings
     above the basic exemption up to the earnings limit, plus the second tier): taxable income is `factor` x
@@ -487,9 +499,9 @@ def _qpp_deduction(year: int) -> dict[str, Decimal]:
     1% of earnings from the personal exemption up to the first limit, line 15, then 4% up to the second limit, line 21).
     The maximum of the first tier is that rate on the earnings between the two (nothing prints it), and the second
     tier's maximum is the one TP-1 line 98.2 prints."""
-    exemption = Decimal(_params(year, "ca_qc", "schedule_u_line_13_personal_qpp_exemption")["amount"])
-    limit = Decimal(_params(year, "ca_qc", "schedule_u_line_14_1_maximum_pensionable_earnings")["amount"])
-    second_limit = Decimal(_params(year, "ca_qc", "schedule_u_line_18_8_additional_maximum_pensionable_earnings")["amount"])
+    exemption = Decimal(_months_table_amount(year, "ca_qc", "schedule_u_line_13_personal_qpp_exemption"))
+    limit = Decimal(_months_table_amount(year, "ca_qc", "schedule_u_line_14_1_maximum_pensionable_earnings"))
+    second_limit = Decimal(_months_table_amount(year, "ca_qc", "schedule_u_line_18_8_additional_maximum_pensionable_earnings"))
     enhanced = Decimal(_params(year, "ca_qc", "schedule_u_line_15_rate")["rate"])
     second_rate = Decimal(_params(year, "ca_qc", "schedule_u_line_21_rate")["rate"])
     first_max = enhanced * (limit - exemption)

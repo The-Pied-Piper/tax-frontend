@@ -10,6 +10,9 @@ describe('Nunavut adapter', () => {
   it('asks birth year and days lived there', () => {
     expect(adapters.questions('CA-NU', 2025)).toEqual([
       'birth_year',
+      'birth_month',
+      'spouse_or_partner',
+      'parent_of_a_child',
       'days_lived_in_territory',
     ]);
   });

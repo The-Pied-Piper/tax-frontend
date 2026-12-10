@@ -1,5 +1,9 @@
 import { strings } from '../strings';
-import { questionViews, visibleFields } from './optionalQuestions';
+import {
+  questionViews,
+  visibleFields,
+  withBirthMonth,
+} from './optionalQuestions';
 
 const copy = strings.optionalQuestions;
 
@@ -37,6 +41,35 @@ describe('questionViews', () => {
     expect(view?.label).toBe(copy.territoryDays.label(2024));
     expect(view?.hint).toBe(copy.territoryDays.hint);
     expect(view?.maxLength).toBe(3);
+  });
+
+  it('draws the spouse and parent questions as yes or no', () => {
+    const views = questionViews(
+      ['spouse_or_partner', 'parent_of_a_child'],
+      { parent_of_a_child: '1' },
+      {},
+      2025,
+    );
+    expect(views.map((v) => [v.field, v.value, v.yesNo])).toEqual([
+      ['spouse_or_partner', '', true],
+      ['parent_of_a_child', '1', true],
+    ]);
+    expect(views[0]?.label).toBe(copy.spouse.label(2025));
+  });
+
+  it('draws the Québec child questions as yes or no', () => {
+    const views = questionViews(
+      ['eligible_dependant', 'designated_child'],
+      { designated_child: '0' },
+      {},
+      2025,
+    );
+    expect(views.map((v) => [v.field, v.value, v.yesNo])).toEqual([
+      ['eligible_dependant', '', true],
+      ['designated_child', '0', true],
+    ]);
+    expect(views[0]?.label).toBe(copy.eligibleDependant.label(2025));
+    expect(views[1]?.label).toBe(copy.designatedChild.label(2025));
   });
 
   const MANITOBA = [
@@ -119,5 +152,28 @@ describe('questionViews', () => {
       'birth_year',
     ]);
     expect(visibleFields(bc, { rent: true, own: false })).toEqual([...bc]);
+  });
+});
+
+describe('withBirthMonth', () => {
+  const asked = ['birth_year', 'birth_month'] as const;
+
+  it('keeps the month only when the year is the tax year minus a listed age', () => {
+    expect(
+      withBirthMonth(asked, { birth_year: '2007' }, 2025, [18, 70]),
+    ).toEqual(asked);
+    expect(
+      withBirthMonth(asked, { birth_year: ' 1955 ' }, 2025, [18, 70]),
+    ).toEqual(asked);
+    expect(
+      withBirthMonth(asked, { birth_year: '1980' }, 2025, [18, 70]),
+    ).toEqual(['birth_year']);
+    expect(withBirthMonth(asked, {}, 2025, [18, 70])).toEqual(['birth_year']);
+  });
+
+  it('drops the month for a year that matches only an age the place does not list', () => {
+    expect(withBirthMonth(asked, { birth_year: '1955' }, 2025, [18])).toEqual([
+      'birth_year',
+    ]);
   });
 });

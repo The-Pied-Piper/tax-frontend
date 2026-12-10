@@ -123,6 +123,12 @@ export interface JurisdictionAdapter {
   years?: readonly number[];
   /** The optional answers this jurisdiction asks; left out, only the shared ones (`SHARED_QUESTIONS`). */
   questions?: readonly AnswerField[];
+  /**
+   * The ages at which the birth month matters for pension plan payments, which
+   * start the month after you turn 18 and stop after the month you turn 70.
+   * Left out, both. Québec's plan has no stop at 70.
+   */
+  birthMonthAges?: readonly number[];
   /** Engine input names that differ from the shared ones (`ENGINE_NAMES`), by answer. */
   answerNames?: Partial<Record<AnswerField, readonly string[]>>;
   adapt(response: ComputeTakeHomeCalculationResponse): AdapterOutput;
@@ -134,9 +140,14 @@ export interface JurisdictionAdapter {
  */
 export type AnswerField =
   | 'birth_year'
+  | 'birth_month'
   | 'months_rent_paid'
   | 'days_lived_in_territory'
   | 'rent_paid'
   | 'school_taxes_paid'
   | 'homeowner_credit_advance'
-  | 'days_at_address';
+  | 'days_at_address'
+  | 'spouse_or_partner'
+  | 'parent_of_a_child'
+  | 'eligible_dependant'
+  | 'designated_child';

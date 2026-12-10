@@ -27,6 +27,8 @@ function fakeClient() {
   return { client, listJurisdictions, computeTakeHomeCalculation };
 }
 
+const SHARED = ['birth_year', 'spouse_or_partner', 'parent_of_a_child'];
+
 describe('useTakeHome with an initial state (a pre-built salary page)', () => {
   it('starts ready, pre-filled, with the result already shown', () => {
     const { client } = fakeClient();
@@ -271,6 +273,7 @@ describe('useTakeHome optional answers', () => {
             place('CA-BC'),
             place('CA-MB'),
             place('CA-NU'),
+            place('CA-QC'),
           ],
           next_page_token: '',
         }),
@@ -292,15 +295,62 @@ describe('useTakeHome optional answers', () => {
 
   it('asks each place its own questions', async () => {
     const { hook } = await load();
-    expect(fields(hook)).toEqual(['birth_year']);
+    expect(fields(hook)).toEqual(SHARED);
     act(() => {
       hook.result.current.setJurisdictionCode('CA-BC');
     });
-    expect(fields(hook)).toEqual(['birth_year', 'months_rent_paid']);
+    expect(fields(hook)).toEqual([...SHARED, 'months_rent_paid']);
     act(() => {
       hook.result.current.setJurisdictionCode('CA-NU');
     });
-    expect(fields(hook)).toEqual(['birth_year', 'days_lived_in_territory']);
+    expect(fields(hook)).toEqual([...SHARED, 'days_lived_in_territory']);
+  });
+
+  it('asks for the birth month only when the birth year is 18 or 70 years back, and sends it', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setAnswer('birth_year', '1980');
+    });
+    expect(fields(hook)).not.toContain('birth_month');
+    act(() => {
+      hook.result.current.setAnswer('birth_year', '1955');
+    });
+    expect(fields(hook)).toContain('birth_month');
+    act(() => {
+      hook.result.current.setAnswer('birth_month', '4');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    expect(computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers).toEqual([
+      { name: 'ca/birth_year', value: '1955' },
+      { name: 'ca/birth_month', value: '4' },
+    ]);
+  });
+
+  it('does not send a typed month once the birth year no longer matches', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setAnswer('birth_year', '2007');
+    });
+    act(() => {
+      hook.result.current.setAnswer('birth_month', '4');
+    });
+    act(() => {
+      hook.result.current.setAnswer('birth_year', '1980');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    expect(computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers).toEqual([
+      { name: 'ca/birth_year', value: '1980' },
+    ]);
   });
 
   it('asks Manitoba its home questions', async () => {
@@ -309,7 +359,7 @@ describe('useTakeHome optional answers', () => {
       hook.result.current.setJurisdictionCode('CA-MB');
     });
     expect(fields(hook)).toEqual([
-      'birth_year',
+      ...SHARED,
       'rent_paid',
       'months_rent_paid',
       'school_taxes_paid',
@@ -343,6 +393,27 @@ describe('useTakeHome optional answers', () => {
       { name: 'ca-mb/mb479_days_at_address_line_24', value: '200' },
     ]);
     expect(body).not.toHaveProperty('school_taxes_paid');
+  });
+
+  it('asks Québec its two child questions and sends 1 for yes and 0 for no', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setJurisdictionCode('CA-QC');
+    });
+    act(() => {
+      hook.result.current.setAnswer('eligible_dependant', '1');
+      hook.result.current.setAnswer('designated_child', '0');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    expect(computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers).toEqual([
+      { name: 'ca-qc/cwb_eligible_dependant_line_38100', value: '1' },
+      { name: 'ca-qc/schedule_p_designated_child_line_50', value: '0' },
+    ]);
   });
 
   it("names Manitoba's months of rent as its own line, not British Columbia's", async () => {
@@ -550,12 +621,18 @@ describe('useTakeHome optional answers', () => {
     act(() => {
       hook.result.current.setJurisdictionCode('CA-ON');
     });
-    expect(hook.result.current.questions.map((q) => q.value)).toEqual(['1950']);
+    expect(hook.result.current.questions.map((q) => q.value)).toEqual([
+      '1950',
+      '',
+      '',
+    ]);
     act(() => {
       hook.result.current.setJurisdictionCode('CA-BC');
     });
     expect(hook.result.current.questions.map((q) => q.value)).toEqual([
       '1950',
+      '',
+      '',
       '',
     ]);
     act(() => {
@@ -632,8 +709,6 @@ describe('useTakeHome optional answers', () => {
     const { result } = renderHook(() =>
       useTakeHome(client, undefined, initial),
     );
-    expect(result.current.questions.map((q) => q.field)).toEqual([
-      'birth_year',
-    ]);
+    expect(result.current.questions.map((q) => q.field)).toEqual(SHARED);
   });
 });

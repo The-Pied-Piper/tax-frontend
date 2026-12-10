@@ -1,7 +1,11 @@
 import type { ComputeTakeHomeCalculationResponse } from '../api';
 import { adaptBenefits } from './benefits';
 import { fallbackResult } from './fallback';
-import { ENGINE_NAMES, SHARED_QUESTIONS } from './questions';
+import {
+  DEFAULT_BIRTH_MONTH_AGES,
+  ENGINE_NAMES,
+  SHARED_QUESTIONS,
+} from './questions';
 import type { AdaptedResult, AnswerField, JurisdictionAdapter } from './types';
 
 /** Adapters keyed by `jurisdiction_code`, and by year where labels change. */
@@ -22,6 +26,7 @@ export class AdapterRegistry {
       jurisdictionCode: input.jurisdictionCode,
       years: input.years && [...input.years],
       questions: input.questions && [...input.questions],
+      birthMonthAges: input.birthMonthAges && [...input.birthMonthAges],
       answerNames: input.answerNames && { ...input.answerNames },
       adapt: (response) => input.adapt(response),
     };
@@ -51,6 +56,14 @@ export class AdapterRegistry {
   /** The optional answers to ask for this jurisdiction and year: its adapter's own list, else the shared ones. */
   questions(jurisdictionCode: string, year: number): readonly AnswerField[] {
     return this.find(jurisdictionCode, year)?.questions ?? SHARED_QUESTIONS;
+  }
+
+  /** The ages at which this jurisdiction and year ask for the birth month. */
+  birthMonthAges(jurisdictionCode: string, year: number): readonly number[] {
+    return (
+      this.find(jurisdictionCode, year)?.birthMonthAges ??
+      DEFAULT_BIRTH_MONTH_AGES
+    );
   }
 
   /** The engine input names an answer sets for this jurisdiction and year, as the service's `answers` list takes them. */
