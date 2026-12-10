@@ -1,5 +1,6 @@
 import { strings } from '../strings';
 import {
+  type HomeTicks,
   questionViews,
   visibleFields,
   withBirthMonth,
@@ -127,8 +128,8 @@ describe('questionViews', () => {
     expect(questionViews([], {}, {}, 2025)).toEqual([]);
   });
 
-  it('keeps birth year always and a home group only while it is ticked', () => {
-    const none = { rent: false, own: false };
+  it('keeps birth year always and a home group only while it is answered Yes', () => {
+    const none: HomeTicks = { rent: null, own: null };
     expect(visibleFields(MANITOBA, none)).toEqual(['birth_year']);
     expect(visibleFields(MANITOBA, { ...none, rent: true })).toEqual([
       'birth_year',
@@ -148,7 +149,7 @@ describe('questionViews', () => {
 
   it("shows British Columbia's months only once rent is ticked", () => {
     const bc = ['birth_year', 'months_rent_paid'] as const;
-    expect(visibleFields(bc, { rent: false, own: false })).toEqual([
+    expect(visibleFields(bc, { rent: null, own: null })).toEqual([
       'birth_year',
     ]);
     expect(visibleFields(bc, { rent: true, own: false })).toEqual([...bc]);

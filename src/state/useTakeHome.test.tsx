@@ -445,7 +445,7 @@ describe('useTakeHome optional answers', () => {
     act(() => {
       hook.result.current.setJurisdictionCode('CA-MB');
     });
-    expect(hook.result.current.home).toEqual({ rent: false, own: false });
+    expect(hook.result.current.home).toEqual({ rent: null, own: null });
     act(() => {
       hook.result.current.setAnswer('rent_paid', '9000');
       hook.result.current.setAnswer('days_at_address', 'abc');

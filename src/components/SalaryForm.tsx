@@ -41,7 +41,7 @@ type Props = {
   onAnswerChange?: (field: AnswerField, text: string) => void;
   /** Which home groups are ticked, for a place that asks home questions. */
   home?: HomeTicks;
-  onHomeChange?: (group: HomeGroup, ticked: boolean) => void;
+  onHomeChange?: (group: HomeGroup, ticked: boolean | null) => void;
   /** The tax year the home questions ask about. */
   year?: number;
   onJurisdictionChange: (code: string) => void;

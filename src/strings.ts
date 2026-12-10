@@ -489,14 +489,11 @@ export const strings = {
       hint: 'Leave blank if you did not rent. You need at least 6 months of rent paid to someone you are not related to.',
       invalid: 'Enter a whole number of months from 0 to 12.',
     },
-    // The home questions: tick what applies and the matching boxes show. Manitoba asks rent and own, British Columbia only rent.
+    // The home questions: each is Yes / No and Yes shows its boxes. Manitoba asks rent and own, British Columbia only rent.
     home: {
-      rentOrOwnLegend: (taxYear: number) =>
-        `Did you rent or own your home in ${String(taxYear)}?`,
-      rentLegend: (taxYear: number) =>
+      rent: (taxYear: number) =>
         `Did you rent your home in ${String(taxYear)}?`,
-      rent: 'Rent',
-      own: 'Own',
+      own: (taxYear: number) => `Did you own your home in ${String(taxYear)}?`,
       yes: 'Yes',
       no: 'No',
       clear: 'Clear answer',
