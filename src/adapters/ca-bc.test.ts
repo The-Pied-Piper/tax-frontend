@@ -7,7 +7,7 @@ import { adapters } from './index';
 import { caBcAdapter } from './ca-bc';
 
 // A saved response from the running service for $70,000 in 2025.
-const r2025 = fixture2025 as ComputeTakeHomeCalculationResponse;
+const r2025 = fixture2025 as unknown as ComputeTakeHomeCalculationResponse;
 
 function figures(response: ComputeTakeHomeCalculationResponse) {
   const result = caBcAdapter.adapt(response);
@@ -17,6 +17,16 @@ function figures(response: ComputeTakeHomeCalculationResponse) {
 describe('British Columbia adapter', () => {
   it('is registered for CA-BC in 2025', () => {
     expect(adapters.find('CA-BC', 2025)?.jurisdictionCode).toBe('CA-BC');
+  });
+
+  it('asks birth year and months of rent paid', () => {
+    expect(adapters.questions('CA-BC', 2025)).toEqual([
+      'birth_year',
+      'birth_month',
+      'spouse_or_partner',
+      'parent_of_a_child',
+      'months_rent_paid',
+    ]);
   });
 
   it('shows the engine figures for $70,000 in 2025', () => {

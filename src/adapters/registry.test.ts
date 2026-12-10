@@ -5,16 +5,16 @@ import { strings } from '../strings';
 import { cad, months, percent } from '../test/units';
 import { advancedGroups } from './fallback';
 import { AdapterRegistry } from './registry';
-import type { AdaptedResult, JurisdictionAdapter } from './types';
+import type { AdapterOutput, JurisdictionAdapter } from './types';
 
-const response = fixture as ComputeTakeHomeCalculationResponse;
+const response = fixture as unknown as ComputeTakeHomeCalculationResponse;
 
 function fake(
   jurisdictionCode: string,
   tag: string,
   years?: readonly number[],
 ): JurisdictionAdapter {
-  const result: AdaptedResult = {
+  const result: AdapterOutput = {
     rows: [
       { id: tag, name: tag, help: `${tag} help`, amount: '1.00', unit: null },
     ],
@@ -26,6 +26,59 @@ function fake(
 }
 
 describe('AdapterRegistry', () => {
+  it('asks the own questions of the adapter, else only the shared one', () => {
+    const registry = new AdapterRegistry();
+    registry.register({
+      ...fake('XX', 'a', [2026]),
+      questions: ['birth_year', 'months_rent_paid'],
+    });
+    registry.register(fake('XX', 'b', [2025]));
+    expect(registry.questions('XX', 2026)).toEqual([
+      'birth_year',
+      'months_rent_paid',
+    ]);
+    expect(registry.questions('XX', 2025)).toEqual([
+      'birth_year',
+      'birth_month',
+      'spouse_or_partner',
+      'parent_of_a_child',
+    ]);
+    expect(registry.questions('YY', 2025)).toEqual([
+      'birth_year',
+      'birth_month',
+      'spouse_or_partner',
+      'parent_of_a_child',
+    ]);
+  });
+
+  it('asks for the birth month at 18 and 70 unless the adapter lists its own ages', () => {
+    const registry = new AdapterRegistry();
+    registry.register({ ...fake('XX', 'a', [2026]), birthMonthAges: [18] });
+    expect(registry.birthMonthAges('XX', 2026)).toEqual([18]);
+    expect(registry.birthMonthAges('YY', 2026)).toEqual([18, 70]);
+  });
+
+  it("names the engine inputs an answer sets: the adapter's own, else the shared ones", () => {
+    const registry = new AdapterRegistry();
+    registry.register({
+      ...fake('XX', 'a', [2026]),
+      answerNames: { months_rent_paid: ['xx/months'] },
+    });
+    registry.register(fake('XX', 'b', [2025]));
+    expect(registry.answerNames('XX', 2026, 'months_rent_paid')).toEqual([
+      'xx/months',
+    ]);
+    expect(registry.answerNames('XX', 2026, 'birth_year')).toEqual([
+      'ca/birth_year',
+    ]);
+    expect(registry.answerNames('XX', 2025, 'months_rent_paid')).toEqual([
+      'ca-bc/bc479_renters_months_line_37',
+    ]);
+    expect(registry.answerNames('YY', 2025, 'days_lived_in_territory')).toEqual(
+      ['ca/t2222_line_1_days', 'ca/t2222_line_2_days'],
+    );
+  });
+
   it('finds the adapter by jurisdiction code', () => {
     const registry = new AdapterRegistry();
     const adapter = fake('XX', 'a');
@@ -138,6 +191,8 @@ describe('advancedGroups', () => {
       marginal_income_tax_rate: { amount: '0.2965', unit: percent },
       take_home: '1.00',
       unit: cad,
+      return_benefits: [],
+      other_benefits: [],
       provisional: false,
       trace: [
         {
@@ -211,6 +266,8 @@ describe('advancedGroups', () => {
         marginal_income_tax_rate: { amount: '0.2965', unit: percent },
         take_home: '1.00',
         unit: cad,
+        return_benefits: [],
+        other_benefits: [],
         provisional: false,
       }),
     ).toEqual([]);

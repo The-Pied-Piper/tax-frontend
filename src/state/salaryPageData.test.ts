@@ -6,7 +6,8 @@ import { cad } from '../test/units';
 import { ontarioTargets } from '../test/pageLinks';
 import { parseSalaryPageData, SALARY_PAGE_DATA_ID } from './salaryPageData';
 
-const response = computeFixture as ComputeTakeHomeCalculationResponse;
+const response =
+  computeFixture as unknown as ComputeTakeHomeCalculationResponse;
 
 const valid = {
   jurisdictions: jurisdictions.jurisdictions,
@@ -27,6 +28,15 @@ describe('parseSalaryPageData', () => {
 
   it('returns the data of a good block', () => {
     expect(parse(valid)).toEqual(valid);
+  });
+
+  it('is null when the answer has no benefit lists, or a part is not readable', () => {
+    const { return_benefits: dropped, ...without } = response;
+    expect(dropped).toBeDefined();
+    expect(parse({ ...valid, response: without })).toBeNull();
+    expect(
+      parse({ ...valid, response: { ...response, other_benefits: [{}] } }),
+    ).toBeNull();
   });
 
   it('is null when there is no block or it is empty', () => {

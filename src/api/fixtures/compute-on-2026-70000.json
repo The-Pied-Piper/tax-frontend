@@ -32,6 +32,48 @@
       "as_percentage": true
     }
   },
+  "return_benefits": [
+    {
+      "title": "Employment insurance (EI) overpayment",
+      "reference": "45000",
+      "amount": "0.00",
+      "unit": {
+        "name": "ca/cad",
+        "placement": "before",
+        "singular": "CA$",
+        "plural": "CA$",
+        "spaced": false,
+        "as_percentage": false
+      }
+    },
+    {
+      "title": "Canada workers benefit (CWB)",
+      "reference": "45300",
+      "amount": "0.00",
+      "unit": {
+        "name": "ca/cad",
+        "placement": "before",
+        "singular": "CA$",
+        "plural": "CA$",
+        "spaced": false,
+        "as_percentage": false
+      }
+    },
+    {
+      "title": "Provincial or territorial credits",
+      "reference": "47900",
+      "amount": "0.00",
+      "unit": {
+        "name": "ca/cad",
+        "placement": "before",
+        "singular": "CA$",
+        "plural": "CA$",
+        "spaced": false,
+        "as_percentage": false
+      }
+    }
+  ],
+  "other_benefits": [],
   "provisional": true,
   "trace": [
     {

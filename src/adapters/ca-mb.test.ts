@@ -8,8 +8,8 @@ import { adapters } from './index';
 import { caMbAdapter } from './ca-mb';
 
 // Saved responses from the running service for $70,000 in 2025 and 2026.
-const r2025 = fixture2025 as ComputeTakeHomeCalculationResponse;
-const r2026 = fixture2026 as ComputeTakeHomeCalculationResponse;
+const r2025 = fixture2025 as unknown as ComputeTakeHomeCalculationResponse;
+const r2026 = fixture2026 as unknown as ComputeTakeHomeCalculationResponse;
 
 function figures(response: ComputeTakeHomeCalculationResponse) {
   const result = caMbAdapter.adapt(response);
@@ -20,6 +20,34 @@ describe('Manitoba adapter', () => {
   it('is registered for CA-MB in 2025 and 2026', () => {
     expect(adapters.find('CA-MB', 2025)?.jurisdictionCode).toBe('CA-MB');
     expect(adapters.find('CA-MB', 2026)?.jurisdictionCode).toBe('CA-MB');
+  });
+
+  it('asks birth year, then rent, months of rent, school taxes, the advance and days at the address', () => {
+    for (const year of [2025, 2026]) {
+      expect(adapters.questions('CA-MB', year)).toEqual([
+        'birth_year',
+        'birth_month',
+        'spouse_or_partner',
+        'parent_of_a_child',
+        'rent_paid',
+        'months_rent_paid',
+        'school_taxes_paid',
+        'homeowner_credit_advance',
+        'days_at_address',
+      ]);
+    }
+  });
+
+  it('sets its own months-of-rent engine input, and the shared ones for the rest', () => {
+    expect(adapters.answerNames('CA-MB', 2025, 'months_rent_paid')).toEqual([
+      'ca-mb/mb479_months_rented_line_37',
+    ]);
+    expect(adapters.answerNames('CA-MB', 2025, 'birth_year')).toEqual([
+      'ca/birth_year',
+    ]);
+    expect(adapters.answerNames('CA-BC', 2025, 'months_rent_paid')).toEqual([
+      'ca-bc/bc479_renters_months_line_37',
+    ]);
   });
 
   it('shows the engine figures for $70,000 in 2025', () => {

@@ -8,8 +8,8 @@ import { adapters } from './index';
 import { caSkAdapter } from './ca-sk';
 
 // Saved responses from the running service for $70,000 in 2025 and 2026.
-const r2025 = fixture2025 as ComputeTakeHomeCalculationResponse;
-const r2026 = fixture2026 as ComputeTakeHomeCalculationResponse;
+const r2025 = fixture2025 as unknown as ComputeTakeHomeCalculationResponse;
+const r2026 = fixture2026 as unknown as ComputeTakeHomeCalculationResponse;
 
 function figures(response: ComputeTakeHomeCalculationResponse) {
   const result = caSkAdapter.adapt(response);

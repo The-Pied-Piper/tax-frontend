@@ -9,11 +9,14 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-// The saved fixtures predate the `income_tax` field of the response (tax-service #83), which the
-// spec now requires; the shape tests add it so they test the rest of the answer.
+// The saved fixtures predate the `income_tax` field of the response (tax-service #83) and the
+// benefit lists (tax-service #81), which the spec now requires; the shape tests add them so they
+// test the rest of the answer.
 const saved = {
-  ...(compute70000 as ComputeTakeHomeCalculationResponse),
+  ...(compute70000 as unknown as ComputeTakeHomeCalculationResponse),
   income_tax: '11133.93',
+  return_benefits: [],
+  other_benefits: [],
 };
 
 describe('the OpenAPI check', () => {
@@ -166,7 +169,9 @@ describe.runIf(process.env.ENGINE_FIGURES_FILE)(
       ['CA-AB', computeAlberta],
     ])('gives %s the same figures as the service at $70,000', (code, saved) => {
       const answer = readEngineFigures(file).answers[code]?.['70000'];
-      const expected = engineOf(saved as ComputeTakeHomeCalculationResponse);
+      const expected = engineOf(
+        saved as unknown as ComputeTakeHomeCalculationResponse,
+      );
       expect(answer?.total_deductions).toBe(expected.total_deductions);
       expect(answer?.take_home).toBe(expected.take_home);
       // The income tax part alone (tax-service's `income_tax`): in cents, and part of the total.

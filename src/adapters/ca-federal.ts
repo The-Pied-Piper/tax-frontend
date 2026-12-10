@@ -9,7 +9,7 @@ import {
   readUnit,
   responseUnit,
 } from './fallback';
-import type { AdaptedResult, DisplayRow } from './types';
+import type { AdapterOutput, DisplayRow } from './types';
 
 /** A trace line named by its form and label. */
 export type Wanted = { form: string; label: string };
@@ -81,7 +81,7 @@ export function row(
 export function adaptCanadian(
   response: ComputeTakeHomeCalculationResponse,
   province: ProvincialLine,
-): AdaptedResult {
+): AdapterOutput {
   const cppBase = find(response, LABELS.cppBase);
   const cppEnhancedFirst = find(response, LABELS.cppEnhancedFirst);
   const cpp2 = find(response, LABELS.cpp2);

@@ -10,10 +10,12 @@ import { cad, months } from '../test/units';
 import { adapters } from './index';
 import { caOnAdapter } from './ca-on';
 
-const r2025 = fixture2025 as ComputeTakeHomeCalculationResponse;
-const r2025High = fixture2025High as ComputeTakeHomeCalculationResponse;
-const r2026 = fixture2026 as ComputeTakeHomeCalculationResponse;
-const r2026Small = fixture2026Small as ComputeTakeHomeCalculationResponse;
+const r2025 = fixture2025 as unknown as ComputeTakeHomeCalculationResponse;
+const r2025High =
+  fixture2025High as unknown as ComputeTakeHomeCalculationResponse;
+const r2026 = fixture2026 as unknown as ComputeTakeHomeCalculationResponse;
+const r2026Small =
+  fixture2026Small as unknown as ComputeTakeHomeCalculationResponse;
 
 function figures(response: ComputeTakeHomeCalculationResponse) {
   const result = caOnAdapter.adapt(response);

@@ -5,6 +5,7 @@ import {
   useRef,
   type SubmitEvent,
 } from 'react';
+import type { AnswerField } from '../adapters';
 import {
   caretFor,
   separatorsFor,
@@ -12,9 +13,15 @@ import {
   toDisplaySalary,
   toPlainSalary,
 } from '../money/salaryInput';
+import type {
+  HomeGroup,
+  HomeTicks,
+  QuestionView,
+} from '../state/optionalQuestions';
 import type { SalaryCheck } from '../state/salary';
 import type { FormValues, JurisdictionsState } from '../state/useTakeHome';
 import { languageCode, strings } from '../strings';
+import { OptionalQuestions } from './OptionalQuestions';
 import styles from './SalaryForm.module.css';
 
 type Props = {
@@ -27,6 +34,16 @@ type Props = {
   /** Sweep a light band across the button while loading (the pre-built salary pages). */
   showProgress?: boolean;
   canSubmit: boolean;
+  /** The optional boxes under the salary; none on a pre-built salary page. */
+  questions?: readonly QuestionView[];
+  /** Goes up each time an answer's problem stopped a press of Calculate. */
+  questionsBlocked?: number;
+  onAnswerChange?: (field: AnswerField, text: string) => void;
+  /** Which home groups are ticked, for a place that asks home questions. */
+  home?: HomeTicks;
+  onHomeChange?: (group: HomeGroup, ticked: boolean) => void;
+  /** The tax year the home questions ask about. */
+  year?: number;
   onJurisdictionChange: (code: string) => void;
   onYearChange: (year: number) => void;
   onSalaryChange: (salary: string) => void;
@@ -47,6 +64,12 @@ export function SalaryForm({
   loading,
   showProgress = false,
   canSubmit,
+  questions = [],
+  questionsBlocked,
+  onAnswerChange,
+  home,
+  onHomeChange,
+  year,
   onJurisdictionChange,
   onYearChange,
   onSalaryChange,
@@ -205,6 +228,18 @@ export function SalaryForm({
           </p>
         )}
       </div>
+      {onAnswerChange && (
+        <div className={styles.fieldWide}>
+          <OptionalQuestions
+            questions={questions}
+            blocked={questionsBlocked}
+            onChange={onAnswerChange}
+            home={home}
+            onHomeChange={onHomeChange}
+            year={year}
+          />
+        </div>
+      )}
       <button
         type="submit"
         className={loading && showProgress ? styles.working : styles.primary}

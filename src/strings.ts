@@ -447,6 +447,8 @@ export const strings = {
   // Optional questions under the form. Every answer may be left blank.
   optionalQuestions: {
     toggle: 'Make it more accurate (optional)',
+    // Opens a long explanation under a question.
+    moreHelp: 'More about this question',
     intro: 'You can leave any question blank.',
     birthYear: {
       label: 'Year you were born',
@@ -455,21 +457,116 @@ export const strings = {
       outOfRange: (taxYear: number) =>
         `Enter a year from 1900 to ${String(taxYear)}.`,
     },
+    birthMonth: {
+      label: 'Month you were born',
+      hint: 'Enter 1 for January up to 12 for December. Pension plan payments start the month after you turn 18 and stop after the month you turn 70, so the month you were born changes how many months of payments count this year. Leave blank to count the whole year.',
+      invalid: 'Enter the month you were born as a number from 1 to 12.',
+    },
+    // Yes or no questions; an answer is sent as 1 or 0, unanswered is not sent.
+    yesNoInvalid: 'Choose Yes or No.',
+    spouse: {
+      label: (taxYear: number) =>
+        `Did you have a spouse or common-law partner on December 31, ${String(taxYear)}?`,
+      hint: 'Only matters if you were under 19 at the end of the year.',
+    },
+    parent: {
+      label: 'Are you a parent?',
+      hint: 'Only matters if you were under 19 at the end of the year.',
+    },
+    // Québec: yes or no questions on the children who count for two payments made on top of take-home.
+    eligibleDependant: {
+      label: (taxYear: number) =>
+        `Did you have a child under 19 who lived with you on December 31, ${String(taxYear)}?`,
+      hint: 'A child of yours, or of your spouse or common-law partner, who was under 19 and lived with you on December 31. The child must not be entitled to the Canada workers benefit themselves. We assume you had no spouse or common-law partner. Used for the Canada workers benefit, which is paid on top of your take-home.',
+    },
+    designatedChild: {
+      label: (taxYear: number) =>
+        `Did you have a child who counted as your dependent child in ${String(taxYear)}?`,
+      hint: 'A child of yours, or of your spouse or common-law partner, on December 31 who got the Family Allowance for December. Also a child who was a full-time student and counts as your dependant, or who was under 18, lived with you, had no child of their own at home and was not an emancipated minor. We assume you had no spouse or common-law partner. Used for Québec’s work premium, which is paid on top of your take-home.',
+    },
     rentMonths: {
       label: (taxYear: number) => `Months you paid rent in ${String(taxYear)}`,
       hint: 'Leave blank if you did not rent. You need at least 6 months of rent paid to someone you are not related to.',
       invalid: 'Enter a whole number of months from 0 to 12.',
     },
+    // The home questions: tick what applies and the matching boxes show. Manitoba asks rent and own, British Columbia only rent.
+    home: {
+      rentOrOwnLegend: (taxYear: number) =>
+        `Did you rent or own your home in ${String(taxYear)}?`,
+      rentLegend: (taxYear: number) =>
+        `Did you rent your home in ${String(taxYear)}?`,
+      rent: 'Rent',
+      own: 'Own',
+      yes: 'Yes',
+      no: 'No',
+      clear: 'Clear answer',
+    },
+    rentMonthsManitoba: {
+      hint: 'Leave blank if you did not rent. Count a month only if you qualified and lived there for more than half of it. Do not count a month if you shared the home with its owner or also claimed it as an owner. If you rented more than one home, add the months together. Only one person can claim a home for a month. Without the months, no rent credit is counted.',
+    },
+    rentPaid: {
+      label: (taxYear: number) => `Rent you paid in ${String(taxYear)}`,
+      hint: 'The total rent you paid for your home in Manitoba, in dollars. If you rented more than one home, add them up. In a personal care home, enter half of the daily fees you did not claim as a medical expense. Leave blank if you did not rent. Give the months too, or no rent credit is counted.',
+    },
+    schoolTaxes: {
+      label: (taxYear: number) =>
+        `School taxes for your home in ${String(taxYear)}`,
+      hint: 'The school taxes on your property tax statement, in dollars, minus the advance shown there, if any, or minus the credit added to your tax account for a late designation of your principal residence. Enter that advance in the next question. If part of the property is farm or business, use only the part for your home. If you owned two homes in the year, include only the taxes for the time you lived in each. If you own a mobile home, other amounts may apply. Leave blank if you did not own your principal residence. If you have a spouse or common-law partner, only one of you can claim for the same home. Give the days too, or no homeowner credit is counted.',
+    },
+    taxAdvance: {
+      label: 'Homeowners credit advance on your property tax statement',
+      hint: 'The advance shown on your statement, in dollars, or the credit added to your tax account for a late designation of your principal residence. If you owned the home for only part of the year, enter only the part for the time you owned it. If you got advances on more than one home, add those parts together. Leave blank if you did not get one.',
+    },
+    daysAtAddress: {
+      label: (taxYear: number) =>
+        `Days in ${String(taxYear)} that you qualified for the homeowners credit`,
+      hint: 'The number of days in the year you qualified for this home. If you owned more than one home, add up the days for each. Without the days, no homeowner credit is counted.',
+      invalid: (maxDays: number) =>
+        `Enter a whole number of days from 1 to ${String(maxDays)}.`,
+    },
+    amountInvalid:
+      'Enter the amount in dollars as a plain number with up to two decimals, like 1200 or 1200.50.',
+    amountNegative: 'Enter an amount of zero or more.',
     territoryDays: {
       label: (taxYear: number) =>
         `Days you lived in the territory in ${String(taxYear)}`,
       hint: 'Leave blank for the whole year. Whatever you enter, we assume you lived there in a home of your own, rented is fine, and that no one else in your household claims the northern residents deduction for it.',
       invalid: (maxDays: number) =>
-        `Enter a whole number of days from 0 to ${String(maxDays)}.`,
+        `Enter a whole number of days from 1 to ${String(maxDays)}.`,
     },
     basedOn: {
       lead: 'Based on:',
+      rentPaid: (amount: string) => `rent paid ${amount}`,
+      schoolTaxes: (amount: string) => `school taxes ${amount}`,
+      creditAdvance: (amount: string) => `credit advance ${amount}`,
+      daysAtAddress: (days: number) =>
+        days === 1
+          ? 'lived in your home 1 day'
+          : `lived in your home ${String(days)} days`,
       born: (year: string) => `born ${year}`,
+      monthNames: [
+        'January',
+        'February',
+        'March',
+        'April',
+        'May',
+        'June',
+        'July',
+        'August',
+        'September',
+        'October',
+        'November',
+        'December',
+      ],
+      bornMonth: (month: number) =>
+        `born in ${strings.optionalQuestions.basedOn.monthNames[month - 1] ?? ''}`,
+      spouse: (yes: boolean) =>
+        yes ? 'with a spouse or partner' : 'no spouse or partner',
+      eligibleDependant: (yes: boolean) =>
+        yes ? 'a child under 19 lived with you' : 'no child under 19 at home',
+      designatedChild: (yes: boolean) =>
+        yes ? 'a dependent child' : 'no dependent child',
+      parent: (yes: boolean) => (yes ? 'a parent' : 'not a parent'),
       rentMonths: (months: number) =>
         months === 1
           ? 'rent paid for 1 month'
@@ -493,6 +590,53 @@ export const strings = {
       },
       rentCreditNote:
         'A rent credit does not change your take-home. It comes off the tax you owe when you file, and any extra is refunded to you.',
+    },
+  },
+  // The credits and benefits card under the take-home card. Amounts are yearly
+  // and are not counted in take-home.
+  benefitsCard: {
+    heading: 'Credits and benefits you can claim',
+    yearlyNote:
+      'Yearly amounts. They are not counted in your take-home, and the pay-period switch does not change them.',
+    returnSection: 'Claimed on your return',
+    otherSection: 'Paid to you separately, not with your refund',
+    total: 'Total',
+    zeroDisclosure: 'No amount for you in these',
+    allZero:
+      'Checked for credits and benefits you can claim: $0 at this salary',
+    rows: {
+      eiOverpayment: {
+        name: 'EI you paid in too much',
+        claimed: 'Worked out for you when you file',
+      },
+      quebecEiOverpayment: {
+        name: 'EI you paid in too much, minus your Québec parental insurance premium',
+        claimed: 'Worked out for you when you file your federal return',
+      },
+      canadaWorkersBenefit: {
+        name: 'Canada workers benefit',
+        claimed: 'Claimed with Schedule 6',
+      },
+      provincialCredits: {
+        name: 'Provincial or territorial credits',
+        claimed:
+          'Claimed on your province or territory credit form, filed with your return',
+      },
+      quebecMedicalSupplement: {
+        name: 'Québec medical expense supplement',
+        claimed:
+          'Claimed with a worksheet, only if you claimed medical expenses',
+      },
+      quebecWorkPremium: {
+        name: 'Québec work premium',
+        claimed:
+          'Claimed on your Québec return. Schedule P makes sure you get the full amount',
+      },
+      quebecSolidarity: {
+        name: 'Québec solidarity tax credit',
+        claimed:
+          'Claimed with Schedule D, and you must be registered for direct deposit. Revenu Québec pays it monthly, four times a year or once a year.',
+      },
     },
   },
   answer: {

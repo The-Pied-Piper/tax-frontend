@@ -7,7 +7,7 @@ import { buildPageHtml, dataBlock, withoutAddress } from './pageHtml';
 import { pageMeta } from './pageMeta';
 import { pageUrl } from './address';
 
-const compute = computeFixture as ComputeTakeHomeCalculationResponse;
+const compute = computeFixture as unknown as ComputeTakeHomeCalculationResponse;
 const template = readFileSync('index.html', 'utf8');
 
 const data: SalaryPageData = {

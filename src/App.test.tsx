@@ -7,6 +7,7 @@ import { AdapterRegistry, advancedGroups, COMING_SOON } from './adapters';
 import { responseUnit } from './adapters/fallback';
 import {
   ApiError,
+  createApiClient,
   NetworkError,
   RequestTimeoutError,
   type ApiClient,
@@ -14,6 +15,7 @@ import {
 } from './api';
 import compute2026 from './api/fixtures/compute-on-2026-70000.json';
 import compute2025 from './api/fixtures/compute-on-2025-70000.json';
+import computeOn20000 from './api/fixtures/compute-on-2026-20000.json';
 import computeAb2025 from './api/fixtures/compute-ab-2025-70000.json';
 import computeAb2026 from './api/fixtures/compute-ab-2026-70000.json';
 import computeBc2025 from './api/fixtures/compute-bc-2025-70000.json';
@@ -1047,7 +1049,7 @@ describe.each(['light', 'dark'] as const)(
     it('has the same footer links in the pre-rendered salary page', () => {
       const data: SalaryPageData = {
         jurisdictions: jurisdictions.jurisdictions,
-        response: compute2026 as SalaryPageData['response'],
+        response: compute2026 as unknown as SalaryPageData['response'],
         jurisdictionCode: 'CA-ON',
         year: 2026,
         salary: '70000',
@@ -1086,3 +1088,320 @@ describe.each(['light', 'dark'] as const)(
     });
   },
 );
+
+const optionalCopy = strings.optionalQuestions;
+const ontario = jurisdictions.jurisdictions[0];
+if (!ontario) throw new Error('fixture has no jurisdiction');
+const optionalPlaces = [
+  ontario,
+  { ...ontario, code: 'CA-BC', name: 'British Columbia' },
+  { ...ontario, code: 'CA-NU', name: 'Nunavut' },
+];
+
+// A real client over a fake network that records the body of each calculation.
+function setupOptional() {
+  const sent: ComputeTakeHomeCalculationRequest[] = [];
+  const client = createApiClient({
+    baseUrl: 'http://test/tax/v1',
+    fetch: (input, init) => {
+      const url =
+        typeof input === 'string'
+          ? input
+          : input instanceof URL
+            ? input.href
+            : input.url;
+      if (url.endsWith('/jurisdictions')) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              jurisdictions: optionalPlaces,
+              next_page_token: '',
+            }),
+          ),
+        );
+      }
+      const body = JSON.parse(
+        typeof init?.body === 'string' ? init.body : '',
+      ) as ComputeTakeHomeCalculationRequest;
+      sent.push(body);
+      return Promise.resolve(
+        new Response(
+          JSON.stringify(
+            body.jurisdiction_code === 'CA-BC' ? computeBc2025 : compute2025,
+          ),
+        ),
+      );
+    },
+  });
+  return { sent, client };
+}
+
+async function readyOptional(
+  client: ReturnType<typeof setupOptional>['client'],
+) {
+  const user = userEvent.setup();
+  render(<App client={client} />);
+  await waitFor(() => {
+    expect(
+      screen.getByRole('combobox', { name: strings.form.place }),
+    ).toBeEnabled();
+  });
+  await user.type(
+    screen.getByRole('textbox', { name: strings.form.salary }),
+    '70000',
+  );
+  return user;
+}
+
+const calculateOptional = () =>
+  screen.getByRole('button', { name: strings.form.calculate });
+
+describe('the optional questions on the calculator page', () => {
+  it('is closed and asks only birth year in Ontario; the request is salary only', async () => {
+    const { client, sent } = setupOptional();
+    const user = await readyOptional(client);
+    const toggle = screen.getByText(optionalCopy.toggle);
+    expect(toggle.closest('details')).not.toHaveAttribute('open');
+    await user.click(calculateOptional());
+    await screen.findByRole('heading', { name: strings.answer.heading });
+    expect(sent).toHaveLength(1);
+    expect(Object.keys(sent[0] ?? {}).sort()).toEqual([
+      'include_trace',
+      'jurisdiction_code',
+      'language_code',
+      'salary',
+      'year',
+    ]);
+    expect(
+      screen.queryByText(optionalCopy.basedOn.lead, { exact: false }),
+    ).toBeNull();
+    await user.click(toggle);
+    expect(
+      screen.getByRole('textbox', { name: optionalCopy.birthYear.label }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('textbox', {
+        name: optionalCopy.rentMonths.label(2025),
+      }),
+    ).toBeNull();
+  });
+
+  it('shows rent months in British Columbia only and days in Nunavut only', async () => {
+    const { client } = setupOptional();
+    const user = await readyOptional(client);
+    const place = screen.getByRole('combobox', { name: strings.form.place });
+    await user.click(screen.getByText(optionalCopy.toggle));
+    await user.selectOptions(place, 'CA-BC');
+    expect(
+      screen.queryByRole('textbox', {
+        name: optionalCopy.rentMonths.label(2025),
+      }),
+    ).toBeNull();
+    await user.click(
+      screen.getByRole('checkbox', { name: optionalCopy.home.yes }),
+    );
+    expect(
+      screen.getByRole('textbox', {
+        name: optionalCopy.rentMonths.label(2025),
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('textbox', {
+        name: optionalCopy.territoryDays.label(2025),
+      }),
+    ).toBeNull();
+    await user.selectOptions(place, 'CA-NU');
+    expect(
+      screen.getByRole('textbox', {
+        name: optionalCopy.territoryDays.label(2025),
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('textbox', {
+        name: optionalCopy.rentMonths.label(2025),
+      }),
+    ).toBeNull();
+  });
+
+  it('sends the filled answers, names them on the answer and goes back to salary only', async () => {
+    const { client, sent } = setupOptional();
+    const user = await readyOptional(client);
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: strings.form.place }),
+      'CA-BC',
+    );
+    await user.click(screen.getByText(optionalCopy.toggle));
+    await user.type(
+      screen.getByRole('textbox', { name: optionalCopy.birthYear.label }),
+      '1950',
+    );
+    expect(
+      screen.getByRole('group', { name: optionalCopy.home.rentLegend(2025) }),
+    ).toBeInTheDocument();
+    await user.click(
+      screen.getByRole('checkbox', { name: optionalCopy.home.yes }),
+    );
+    await user.type(
+      screen.getByRole('textbox', {
+        name: optionalCopy.rentMonths.label(2025),
+      }),
+      '12',
+    );
+    await user.click(calculateOptional());
+    await screen.findByText('Based on: born 1950 · rent paid for 12 months ·', {
+      exact: false,
+    });
+    expect(sent[0]).toMatchObject({
+      jurisdiction_code: 'CA-BC',
+      answers: [
+        { name: 'ca/birth_year', value: '1950' },
+        { name: 'ca-bc/bc479_renters_months_line_37', value: '12' },
+      ],
+    });
+    expect(window.location.search).toBe('');
+    expect(window.location.hash).toBe('');
+
+    await user.click(
+      screen.getByRole('button', { name: optionalCopy.basedOn.back }),
+    );
+    await waitFor(() => {
+      expect(sent).toHaveLength(2);
+    });
+    expect(sent[1]).not.toHaveProperty('answers');
+    await waitFor(() => {
+      expect(
+        screen.queryByText(optionalCopy.basedOn.lead, { exact: false }),
+      ).toBeNull();
+    });
+    expect(
+      screen.getByRole('textbox', { name: optionalCopy.birthYear.label }),
+    ).toHaveValue('');
+  });
+
+  it('refuses a bad answer before sending, naming it beside its box', async () => {
+    const { client, sent } = setupOptional();
+    const user = await readyOptional(client);
+    await user.click(screen.getByText(optionalCopy.toggle));
+    await user.type(
+      screen.getByRole('textbox', { name: optionalCopy.birthYear.label }),
+      '2030',
+    );
+    await user.click(calculateOptional());
+    expect(sent).toHaveLength(0);
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      optionalCopy.birthYear.outOfRange(2025),
+    );
+    // Closed by hand, a second press opens the section again with the reason.
+    const toggle = screen.getByText(optionalCopy.toggle);
+    await user.click(toggle);
+    expect(toggle.closest('details')).not.toHaveAttribute('open');
+    await user.click(calculateOptional());
+    expect(toggle.closest('details')).toHaveAttribute('open');
+  });
+});
+
+describe('the optional questions on a pre-built salary page', () => {
+  it('offers the same section and recalculates with the answer', async () => {
+    const { client, sent } = setupOptional();
+    const data: SalaryPageData = {
+      jurisdictions: optionalPlaces,
+      response: compute2026 as unknown as SalaryPageData['response'],
+      jurisdictionCode: 'CA-ON',
+      year: 2026,
+      salary: '70000',
+    };
+    const user = userEvent.setup();
+    render(<App client={client} initial={data} />);
+    const toggle = screen.getByText(optionalCopy.toggle);
+    expect(toggle.closest('details')).not.toHaveAttribute('open');
+    await user.click(toggle);
+    await user.type(
+      screen.getByRole('textbox', { name: optionalCopy.birthYear.label }),
+      '1950',
+    );
+    await user.click(calculateOptional());
+    await waitFor(() => {
+      expect(sent).toHaveLength(1);
+    });
+    expect(sent[0]?.answers).toEqual([
+      { name: 'ca/birth_year', value: '1950' },
+    ]);
+    await screen.findByText(optionalCopy.basedOn.lead, { exact: false });
+    await user.click(
+      screen.getByRole('button', { name: optionalCopy.basedOn.back }),
+    );
+    await waitFor(() => {
+      expect(sent).toHaveLength(2);
+    });
+    expect(sent[1]?.answers).toBeUndefined();
+    await waitFor(() => {
+      expect(
+        screen.queryByText(optionalCopy.basedOn.lead, { exact: false }),
+      ).toBeNull();
+    });
+  });
+});
+
+describe('the credits and benefits card', () => {
+  const copy = strings.benefitsCard;
+  const salaryPage = (answer: unknown): SalaryPageData => ({
+    jurisdictions: jurisdictions.jurisdictions,
+    response: answer as SalaryPageData['response'],
+    jurisdictionCode: 'CA-ON',
+    year: 2026,
+    salary: '20000',
+  });
+
+  const cardOf = () =>
+    screen
+      .getByRole('heading', { name: copy.heading })
+      .closest('section') as HTMLElement;
+
+  it('sits under the take-home card, which keeps its own figures', () => {
+    render(<App initial={salaryPage(computeOn20000)} />);
+    const answer = screen
+      .getByRole('heading', { name: strings.answer.heading })
+      .closest('section');
+    const card = screen
+      .getByRole('heading', { name: copy.heading })
+      .closest('section');
+    expect(answer).not.toBeNull();
+    expect(card).not.toBeNull();
+    expect(answer).not.toContainElement(card);
+    expect(
+      (answer as Node).compareDocumentPosition(card as Node) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(within(card as HTMLElement).getByText('$1,665.00')).toBeVisible();
+    expect(
+      within(answer as HTMLElement).getAllByText('$18,588.76'),
+    ).not.toHaveLength(0);
+  });
+
+  it('does not change when the pay period changes', async () => {
+    const user = userEvent.setup();
+    render(<App initial={salaryPage(computeOn20000)} />);
+    await user.click(
+      screen.getByRole('radio', { name: strings.payPeriod.monthly }),
+    );
+    const card = cardOf();
+    expect(within(card).getByText('$1,665.00')).toBeVisible();
+    expect(within(card).queryByText('$138.75')).toBeNull();
+  });
+
+  it('is drawn after a calculation on the calculator page', async () => {
+    const user = userEvent.setup();
+    render(<App client={fixtureClient(undefined, computeOn20000)} />);
+    await user.type(
+      await screen.findByRole('textbox', { name: strings.form.salary }),
+      '20000',
+    );
+    await user.click(
+      screen.getByRole('button', { name: strings.form.calculate }),
+    );
+    expect(
+      await screen.findByRole('heading', { name: copy.heading }),
+    ).toBeVisible();
+    expect(within(cardOf()).getByText('$1,665.00')).toBeVisible();
+  });
+});

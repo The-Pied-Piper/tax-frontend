@@ -15,8 +15,8 @@ const rawCad = {
 };
 
 // Saved responses from the running service for $70,000 in 2025.
-const rNl = nlResponse as ComputeTakeHomeCalculationResponse;
-const rSk = skResponse as ComputeTakeHomeCalculationResponse;
+const rNl = nlResponse as unknown as ComputeTakeHomeCalculationResponse;
+const rSk = skResponse as unknown as ComputeTakeHomeCalculationResponse;
 
 describe('the dollar sign', () => {
   it('readUnit shows the API CA$ unit as $, keeping everything else', () => {

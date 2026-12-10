@@ -28,14 +28,19 @@ import { generateSalaryPages, type EngineAnswer } from './generate';
 import { salaryLinks } from './links';
 import { provinces, salaries } from './provinces';
 
-const compute30000 = fixture30000 as ComputeTakeHomeCalculationResponse;
-const compute70000 = fixture70000 as ComputeTakeHomeCalculationResponse;
-const compute150000 = fixture150000 as ComputeTakeHomeCalculationResponse;
+const compute30000 =
+  fixture30000 as unknown as ComputeTakeHomeCalculationResponse;
+const compute70000 =
+  fixture70000 as unknown as ComputeTakeHomeCalculationResponse;
+const compute150000 =
+  fixture150000 as unknown as ComputeTakeHomeCalculationResponse;
 /** Alberta's 2026 answer for $70,000 (provisional). */
-const alberta70000 = computeAlberta as ComputeTakeHomeCalculationResponse;
-const alberta30000 = computeAlberta30000 as ComputeTakeHomeCalculationResponse;
+const alberta70000 =
+  computeAlberta as unknown as ComputeTakeHomeCalculationResponse;
+const alberta30000 =
+  computeAlberta30000 as unknown as ComputeTakeHomeCalculationResponse;
 const alberta150000 =
-  computeAlberta150000 as ComputeTakeHomeCalculationResponse;
+  computeAlberta150000 as unknown as ComputeTakeHomeCalculationResponse;
 const template = readFileSync('index.html', 'utf8');
 
 const made: string[] = [];

@@ -1,6 +1,12 @@
 import type { ComputeTakeHomeCalculationResponse } from '../api';
+import { adaptBenefits } from './benefits';
 import { fallbackResult } from './fallback';
-import type { AdaptedResult, JurisdictionAdapter } from './types';
+import {
+  DEFAULT_BIRTH_MONTH_AGES,
+  ENGINE_NAMES,
+  SHARED_QUESTIONS,
+} from './questions';
+import type { AdaptedResult, AnswerField, JurisdictionAdapter } from './types';
 
 /** Adapters keyed by `jurisdiction_code`, and by year where labels change. */
 export class AdapterRegistry {
@@ -19,6 +25,9 @@ export class AdapterRegistry {
     const adapter: JurisdictionAdapter = {
       jurisdictionCode: input.jurisdictionCode,
       years: input.years && [...input.years],
+      questions: input.questions && [...input.questions],
+      birthMonthAges: input.birthMonthAges && [...input.birthMonthAges],
+      answerNames: input.answerNames && { ...input.answerNames },
       adapt: (response) => input.adapt(response),
     };
     const existing = this.adapters.get(adapter.jurisdictionCode) ?? [];
@@ -44,6 +53,31 @@ export class AdapterRegistry {
     );
   }
 
+  /** The optional answers to ask for this jurisdiction and year: its adapter's own list, else the shared ones. */
+  questions(jurisdictionCode: string, year: number): readonly AnswerField[] {
+    return this.find(jurisdictionCode, year)?.questions ?? SHARED_QUESTIONS;
+  }
+
+  /** The ages at which this jurisdiction and year ask for the birth month. */
+  birthMonthAges(jurisdictionCode: string, year: number): readonly number[] {
+    return (
+      this.find(jurisdictionCode, year)?.birthMonthAges ??
+      DEFAULT_BIRTH_MONTH_AGES
+    );
+  }
+
+  /** The engine input names an answer sets for this jurisdiction and year, as the service's `answers` list takes them. */
+  answerNames(
+    jurisdictionCode: string,
+    year: number,
+    field: AnswerField,
+  ): readonly string[] {
+    return (
+      this.find(jurisdictionCode, year)?.answerNames?.[field] ??
+      ENGINE_NAMES[field]
+    );
+  }
+
   /** Adapts a response; falls back to the plain advanced view when no adapter matches. */
   adapt(
     jurisdictionCode: string,
@@ -51,7 +85,8 @@ export class AdapterRegistry {
     response: ComputeTakeHomeCalculationResponse,
   ): AdaptedResult {
     const adapter = this.find(jurisdictionCode, year);
-    return adapter ? adapter.adapt(response) : fallbackResult(response);
+    const output = adapter ? adapter.adapt(response) : fallbackResult(response);
+    return { ...output, benefits: adaptBenefits(response) };
   }
 }
 

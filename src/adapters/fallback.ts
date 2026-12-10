@@ -1,7 +1,7 @@
 import type { ComputeTakeHomeCalculationResponse } from '../api';
 import { strings } from '../strings';
 import { pageOfForm } from './formPages';
-import type { AdaptedResult, AdvancedGroup, Unit } from './types';
+import type { AdapterOutput, AdvancedGroup, Unit } from './types';
 
 /**
  * The API names the Canadian dollar "CA$"; visitors read and search "$". This
@@ -101,7 +101,7 @@ export function advancedGroups(
  */
 export function fallbackResult(
   response: ComputeTakeHomeCalculationResponse,
-): AdaptedResult {
+): AdapterOutput {
   return {
     unit: responseUnit(response),
     rows: [],

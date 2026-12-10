@@ -68,8 +68,33 @@ export interface Wording {
   };
 }
 
-/** What the page shows for one calculation. */
-export interface AdaptedResult {
+/** One credit or benefit of the card under the take-home card. */
+export interface BenefitRow {
+  /** Stable key within one card: the engine's title. */
+  id: string;
+  /** The name the card shows. */
+  name: string;
+  /** How the part is claimed, in words; null for a part this site has no words for. */
+  claimed: string | null;
+  /** Yearly amount, as the API sent it. */
+  amount: Amount;
+  unit: Unit;
+}
+
+/** The credits and benefits card: parts above $0 in the lists, parts at $0 in one closed disclosure. */
+export interface BenefitsView {
+  /** Parts of the return's own list above $0, in the engine's order. */
+  returnRows: BenefitRow[];
+  /** The exact sum of `returnRows`, when there is more than one; null otherwise. */
+  returnTotal: { amount: Amount; unit: Unit } | null;
+  /** Parts paid outside the return, above $0. */
+  otherRows: BenefitRow[];
+  /** Every part of either list at $0.00. */
+  zeroRows: BenefitRow[];
+}
+
+/** What an adapter returns for one calculation. */
+export interface AdapterOutput {
   /** The response's top-level unit, for salary, deductions and take-home. */
   unit: Unit;
   /** Simple breakdown rows, in display order. */
@@ -82,6 +107,11 @@ export interface AdaptedResult {
   wording?: Wording;
 }
 
+/** What the page shows for one calculation: the adapter's output and the credits and benefits card. */
+export interface AdaptedResult extends AdapterOutput {
+  benefits: BenefitsView;
+}
+
 /** Turns one jurisdiction's API response into display rows. */
 export interface JurisdictionAdapter {
   /** The `jurisdiction_code` this adapter handles. */
@@ -91,5 +121,33 @@ export interface JurisdictionAdapter {
    * year; set it when labels change between years.
    */
   years?: readonly number[];
-  adapt(response: ComputeTakeHomeCalculationResponse): AdaptedResult;
+  /** The optional answers this jurisdiction asks; left out, only the shared ones (`SHARED_QUESTIONS`). */
+  questions?: readonly AnswerField[];
+  /**
+   * The ages at which the birth month matters for pension plan payments, which
+   * start the month after you turn 18 and stop after the month you turn 70.
+   * Left out, both. Québec's plan has no stop at 70.
+   */
+  birthMonthAges?: readonly number[];
+  /** Engine input names that differ from the shared ones (`ENGINE_NAMES`), by answer. */
+  answerNames?: Partial<Record<AnswerField, readonly string[]>>;
+  adapt(response: ComputeTakeHomeCalculationResponse): AdapterOutput;
 }
+
+/**
+ * An optional answer a jurisdiction takes beside the salary, named as the
+ * service names it. A jurisdiction lists the ones it asks in `questions`.
+ */
+export type AnswerField =
+  | 'birth_year'
+  | 'birth_month'
+  | 'months_rent_paid'
+  | 'days_lived_in_territory'
+  | 'rent_paid'
+  | 'school_taxes_paid'
+  | 'homeowner_credit_advance'
+  | 'days_at_address'
+  | 'spouse_or_partner'
+  | 'parent_of_a_child'
+  | 'eligible_dependant'
+  | 'designated_child';

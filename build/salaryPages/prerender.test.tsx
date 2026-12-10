@@ -19,9 +19,12 @@ import { bareLinks, ontarioTargets } from '../../src/test/pageLinks';
 import { strings } from '../../src/strings';
 import type { SalaryPageData } from '../../src/state/useTakeHome';
 
-const compute30000 = fixture30000 as ComputeTakeHomeCalculationResponse;
-const compute70000 = fixture70000 as ComputeTakeHomeCalculationResponse;
-const compute150000 = fixture150000 as ComputeTakeHomeCalculationResponse;
+const compute30000 =
+  fixture30000 as unknown as ComputeTakeHomeCalculationResponse;
+const compute70000 =
+  fixture70000 as unknown as ComputeTakeHomeCalculationResponse;
+const compute150000 =
+  fixture150000 as unknown as ComputeTakeHomeCalculationResponse;
 
 function dataFor(
   response: SalaryPageData['response'],
@@ -50,6 +53,12 @@ describe('renderSalaryApp (the static body of a salary page)', () => {
     expect(html).toContain('$53,786.25');
     expect(html).toContain('$16,213.75');
     expect(html).toContain('$70,000.00');
+  });
+
+  it('has the optional questions section, closed, in the HTML', () => {
+    show(dataFor(compute70000, '70000'));
+    const toggle = screen.getByText(strings.optionalQuestions.toggle);
+    expect(toggle.closest('details')).not.toHaveAttribute('open');
   });
 
   it('shows no CA$ in the text a visitor reads', () => {

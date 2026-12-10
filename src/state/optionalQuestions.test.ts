@@ -1,0 +1,179 @@
+import { strings } from '../strings';
+import {
+  questionViews,
+  visibleFields,
+  withBirthMonth,
+} from './optionalQuestions';
+
+const copy = strings.optionalQuestions;
+
+describe('questionViews', () => {
+  it('draws one box per asked question, in order, with its words', () => {
+    const views = questionViews(
+      ['birth_year', 'months_rent_paid'],
+      { birth_year: '1958' },
+      { months_rent_paid: 'bad' },
+      2025,
+    );
+    expect(views).toEqual([
+      {
+        field: 'birth_year',
+        label: copy.birthYear.label,
+        hint: copy.birthYear.hint,
+        value: '1958',
+        maxLength: 4,
+        problem: null,
+      },
+      {
+        field: 'months_rent_paid',
+        label: copy.rentMonths.label(2025),
+        hint: copy.rentMonths.hint,
+        value: '',
+        maxLength: 2,
+        group: 'rent',
+        problem: 'bad',
+      },
+    ]);
+  });
+
+  it('words the territory box with the year and its longest answer', () => {
+    const [view] = questionViews(['days_lived_in_territory'], {}, {}, 2024);
+    expect(view?.label).toBe(copy.territoryDays.label(2024));
+    expect(view?.hint).toBe(copy.territoryDays.hint);
+    expect(view?.maxLength).toBe(3);
+  });
+
+  it('draws the spouse and parent questions as yes or no', () => {
+    const views = questionViews(
+      ['spouse_or_partner', 'parent_of_a_child'],
+      { parent_of_a_child: '1' },
+      {},
+      2025,
+    );
+    expect(views.map((v) => [v.field, v.value, v.yesNo])).toEqual([
+      ['spouse_or_partner', '', true],
+      ['parent_of_a_child', '1', true],
+    ]);
+    expect(views[0]?.label).toBe(copy.spouse.label(2025));
+  });
+
+  it('draws the Québec child questions as yes or no', () => {
+    const views = questionViews(
+      ['eligible_dependant', 'designated_child'],
+      { designated_child: '0' },
+      {},
+      2025,
+    );
+    expect(views.map((v) => [v.field, v.value, v.yesNo])).toEqual([
+      ['eligible_dependant', '', true],
+      ['designated_child', '0', true],
+    ]);
+    expect(views[0]?.label).toBe(copy.eligibleDependant.label(2025));
+    expect(views[1]?.label).toBe(copy.designatedChild.label(2025));
+  });
+
+  const MANITOBA = [
+    'birth_year',
+    'rent_paid',
+    'months_rent_paid',
+    'school_taxes_paid',
+    'homeowner_credit_advance',
+    'days_at_address',
+  ] as const;
+
+  it("groups Manitoba's home questions as Rent and Own, birth year ungrouped", () => {
+    const views = questionViews(MANITOBA, {}, {}, 2025);
+    expect(views.map((v) => [v.field, v.group])).toEqual([
+      ['birth_year', undefined],
+      ['rent_paid', 'rent'],
+      ['months_rent_paid', 'rent'],
+      ['school_taxes_paid', 'own'],
+      ['homeowner_credit_advance', 'own'],
+      ['days_at_address', 'own'],
+    ]);
+  });
+
+  it('takes decimals for dollar boxes only, and words Manitoba months without the British Columbia rule', () => {
+    const views = questionViews(MANITOBA, {}, {}, 2025);
+    expect(views.map((v) => [v.field, v.decimal === true])).toEqual([
+      ['birth_year', false],
+      ['rent_paid', true],
+      ['months_rent_paid', false],
+      ['school_taxes_paid', true],
+      ['homeowner_credit_advance', true],
+      ['days_at_address', false],
+    ]);
+    expect(views.find((v) => v.field === 'months_rent_paid')?.hint).toBe(
+      copy.rentMonthsManitoba.hint,
+    );
+    expect(views.find((v) => v.field === 'rent_paid')?.maxLength).toBe(17);
+    expect(views.find((v) => v.field === 'days_at_address')?.label).toBe(
+      copy.daysAtAddress.label(2025),
+    );
+  });
+
+  it('gives the single British Columbia rent box the rent group and its own hint', () => {
+    const [, rent] = questionViews(
+      ['birth_year', 'months_rent_paid'],
+      {},
+      {},
+      2025,
+    );
+    expect(rent?.group).toBe('rent');
+    expect(rent?.hint).toBe(copy.rentMonths.hint);
+  });
+
+  it('draws nothing when nothing is asked', () => {
+    expect(questionViews([], {}, {}, 2025)).toEqual([]);
+  });
+
+  it('keeps birth year always and a home group only while it is ticked', () => {
+    const none = { rent: false, own: false };
+    expect(visibleFields(MANITOBA, none)).toEqual(['birth_year']);
+    expect(visibleFields(MANITOBA, { ...none, rent: true })).toEqual([
+      'birth_year',
+      'rent_paid',
+      'months_rent_paid',
+    ]);
+    expect(visibleFields(MANITOBA, { ...none, own: true })).toEqual([
+      'birth_year',
+      'school_taxes_paid',
+      'homeowner_credit_advance',
+      'days_at_address',
+    ]);
+    expect(visibleFields(MANITOBA, { rent: true, own: true })).toEqual([
+      ...MANITOBA,
+    ]);
+  });
+
+  it("shows British Columbia's months only once rent is ticked", () => {
+    const bc = ['birth_year', 'months_rent_paid'] as const;
+    expect(visibleFields(bc, { rent: false, own: false })).toEqual([
+      'birth_year',
+    ]);
+    expect(visibleFields(bc, { rent: true, own: false })).toEqual([...bc]);
+  });
+});
+
+describe('withBirthMonth', () => {
+  const asked = ['birth_year', 'birth_month'] as const;
+
+  it('keeps the month only when the year is the tax year minus a listed age', () => {
+    expect(
+      withBirthMonth(asked, { birth_year: '2007' }, 2025, [18, 70]),
+    ).toEqual(asked);
+    expect(
+      withBirthMonth(asked, { birth_year: ' 1955 ' }, 2025, [18, 70]),
+    ).toEqual(asked);
+    expect(
+      withBirthMonth(asked, { birth_year: '1980' }, 2025, [18, 70]),
+    ).toEqual(['birth_year']);
+    expect(withBirthMonth(asked, {}, 2025, [18, 70])).toEqual(['birth_year']);
+  });
+
+  it('drops the month for a year that matches only an age the place does not list', () => {
+    expect(withBirthMonth(asked, { birth_year: '1955' }, 2025, [18])).toEqual([
+      'birth_year',
+    ]);
+  });
+});

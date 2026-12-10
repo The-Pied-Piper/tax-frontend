@@ -3,6 +3,7 @@ import {
   adapters,
   COMING_SOON,
   type AdaptedResult,
+  type AnswerField,
   type Unit,
   type AdapterRegistry,
 } from '../adapters';
@@ -21,6 +22,21 @@ import { salaryPageText } from './salaryPageText';
 import { describeFailure } from './failure';
 import { placeOptions, type PlaceOption } from './places';
 import { checkSalary, type SalaryCheck } from './salary';
+import {
+  readAnswers,
+  requestAnswers,
+  type AnswerProblems,
+  type AnswerTexts,
+  type UsedAnswers,
+} from './answers';
+import {
+  NO_HOME_TICKS,
+  questionViews,
+  visibleFields,
+  withBirthMonth,
+  type HomeGroup,
+  type HomeTicks,
+} from './optionalQuestions';
 
 type Jurisdictions = ListJurisdictionsResponse['jurisdictions'];
 
@@ -57,6 +73,8 @@ export type SuccessState = {
   };
   response: ComputeTakeHomeCalculationResponse;
   adapted: AdaptedResult;
+  /** The optional answers the request carried; none for a salary-only request. */
+  used: UsedAnswers;
 };
 
 export type FormValues = {
@@ -154,6 +172,7 @@ function seedFrom(
         },
         response: data.response,
         adapted,
+        used: {},
       },
       built: {
         heading: salaryPageText(
@@ -180,6 +199,30 @@ function seedFrom(
 
 const defaultClient = createApiClient();
 
+/** The questions a place asks for a year, the birth month only once the birth year typed makes it matter. */
+function questionsFor(
+  registry: AdapterRegistry,
+  code: string,
+  year: number,
+  texts: AnswerTexts,
+): readonly AnswerField[] {
+  return withBirthMonth(
+    registry.questions(code, year),
+    texts,
+    year,
+    registry.birthMonthAges(code, year),
+  );
+}
+
+function keepFields(texts: AnswerTexts, keep: readonly AnswerField[]) {
+  const kept: AnswerTexts = {};
+  for (const field of keep) {
+    const text = texts[field];
+    if (text !== undefined) kept[field] = text;
+  }
+  return kept;
+}
+
 export function useTakeHome(
   client: ApiClient = defaultClient,
   registry: AdapterRegistry = adapters,
@@ -196,6 +239,13 @@ export function useTakeHome(
     seed?.values ?? { jurisdictionCode: '', year: null, salary: '' },
   );
   const [salaryCheck, setSalaryCheck] = useState<SalaryCheck>('ok');
+  // The optional answers, as typed. Kept in memory only: never in the address, never stored.
+  const [answers, setAnswers] = useState<AnswerTexts>({});
+  // The rent and own ticks only pick which home boxes are read and sent; they are never sent themselves.
+  const [home, setHome] = useState<HomeTicks>(NO_HOME_TICKS);
+  const [answerProblems, setAnswerProblems] = useState<AnswerProblems>({});
+  // Counts the presses of Calculate an answer's problem stopped, so the form can open its section each time.
+  const [blockedByAnswers, setBlockedByAnswers] = useState(0);
   const [payPeriod, setPayPeriod] = useState<PayPeriod>('annually');
   const [request, setRequest] = useState<RequestState>(
     seed?.request ?? { status: 'idle' },
@@ -242,14 +292,39 @@ export function useTakeHome(
       ? jurisdictionsState.jurisdictions
       : [];
 
+  // The birth month is asked only once the birth year typed is one where it matters.
+  const asked: readonly AnswerField[] =
+    values.year === null
+      ? []
+      : questionsFor(registry, values.jurisdictionCode, values.year, answers);
+
   function setJurisdictionCode(code: string) {
     const years = jurisdictions.find((j) => j.code === code)?.years ?? [];
     const year = pickDefaultYear(years, now().getFullYear());
     setValues((v) => ({ ...v, jurisdictionCode: code, year }));
+    // Answers the new place does not ask are dropped; shared ones stay.
+    const keep = year === null ? [] : registry.questions(code, year);
+    setAnswers((a) => keepFields(a, keep));
+    setAnswerProblems({});
+    setHome(NO_HOME_TICKS);
   }
 
   function setYear(year: number) {
     setValues((v) => ({ ...v, year }));
+    setAnswers((a) =>
+      keepFields(a, registry.questions(values.jurisdictionCode, year)),
+    );
+    setAnswerProblems({});
+  }
+
+  function tickHome(group: HomeGroup, ticked: boolean) {
+    setHome((h) => ({ ...h, [group]: ticked }));
+    setAnswerProblems({});
+  }
+
+  function setAnswer(field: AnswerField, text: string) {
+    setAnswers((a) => ({ ...a, [field]: text }));
+    setAnswerProblems((p) => ({ ...p, [field]: undefined }));
   }
 
   function setSalary(salary: string) {
@@ -259,21 +334,43 @@ export function useTakeHome(
     setRequest((r) => (r.status === 'error' ? { status: 'idle' } : r));
   }
 
-  function submit() {
-    const check = checkSalary(values.salary);
+  function run(texts: AnswerTexts, replace = false, target?: FormValues) {
+    const form = target ?? values;
+    const check = checkSalary(form.salary);
     setSalaryCheck(check);
+    const askedHere =
+      form.year === null
+        ? []
+        : visibleFields(
+            questionsFor(registry, form.jurisdictionCode, form.year, texts),
+            home,
+          );
+    const read =
+      form.year === null
+        ? { used: {}, problems: {} }
+        : readAnswers(askedHere, texts, form.year);
+    setAnswerProblems(read.problems);
+    if (Object.keys(read.problems).length > 0)
+      setBlockedByAnswers((n) => n + 1);
     if (
       check !== 'ok' ||
-      values.year === null ||
+      form.year === null ||
+      Object.keys(read.problems).length > 0 ||
       request.status === 'loading'
     ) {
       return;
     }
-    const jurisdictionCode = values.jurisdictionCode;
-    const year = values.year;
+    // Going back to salary only drops the answers only once the request is on its way.
+    if (replace) setAnswers(texts);
+    if (target) setValues(target);
+    const jurisdictionCode = form.jurisdictionCode;
+    const year = form.year;
     const jurisdictionName =
       jurisdictions.find((j) => j.code === jurisdictionCode)?.name ??
       jurisdictionCode;
+    const answers = requestAnswers(askedHere, read.used, (field) =>
+      registry.answerNames(jurisdictionCode, year, field),
+    );
     latest.current += 1;
     const mine = latest.current;
     setRequest((r) => ({
@@ -284,9 +381,10 @@ export function useTakeHome(
       .computeTakeHomeCalculation({
         jurisdiction_code: jurisdictionCode,
         year,
-        salary: values.salary.trim(),
+        salary: form.salary.trim(),
         language_code: languageCode,
         include_trace: true,
+        ...(answers.length > 0 ? { answers } : {}),
       })
       .then(
         (response) => {
@@ -297,6 +395,7 @@ export function useTakeHome(
               asked: { jurisdictionName, year, jurisdictionCode },
               response,
               adapted: registry.adapt(jurisdictionCode, year, response),
+              used: read.used,
             });
           } catch (error: unknown) {
             // An adapter that cannot read a trace must not leave the page loading.
@@ -307,6 +406,25 @@ export function useTakeHome(
           if (latest.current === mine) setRequest({ status: 'error', error });
         },
       );
+  }
+
+  function submit() {
+    run(answers);
+  }
+
+  /**
+   * Drops every optional answer and asks again, for the place, year and salary
+   * the answer on screen is for (the form is put back to them).
+   */
+  function backToSalaryOnly() {
+    if (request.status !== 'success') return;
+    const { asked: card, response } = request;
+    setHome(NO_HOME_TICKS);
+    run({}, true, {
+      jurisdictionCode: card.jurisdictionCode,
+      year: card.year,
+      salary: response.salary,
+    });
   }
 
   const failure =
@@ -320,6 +438,17 @@ export function useTakeHome(
     salaryCheck,
     request,
     built: seed?.built ?? null,
+    questions: questionViews(
+      asked,
+      answers,
+      answerProblems,
+      values.year ?? now().getFullYear(),
+    ),
+    blockedByAnswers,
+    home,
+    tickHome,
+    setAnswer,
+    backToSalaryOnly,
     payPeriod,
     setPayPeriod,
     setJurisdictionCode,

@@ -2,6 +2,7 @@ import type { AdapterRegistry } from './adapters';
 import type { ApiClient } from './api';
 import { AdvancedView } from './components/AdvancedView';
 import { AnswerCard } from './components/AnswerCard';
+import { BenefitsCard } from './components/BenefitsCard';
 import { Breadcrumb } from './components/Breadcrumb';
 import { Breakdown } from './components/Breakdown';
 import { ErrorNotice } from './components/ErrorNotice';
@@ -12,6 +13,7 @@ import { SalaryLinks } from './components/SalaryLinks';
 import { SiteFooter } from './components/SiteFooter';
 import { StarLink } from './components/StarLink';
 import { ThemeToggle } from './components/ThemeToggle';
+import { basedOnParts } from './state/answers';
 import { salaryPageText } from './state/salaryPageText';
 import { useTakeHome, type SalaryPageData } from './state/useTakeHome';
 import { strings } from './strings';
@@ -68,6 +70,8 @@ export function App({ client, registry, initial, clock }: Props) {
         wording={shown.adapted.wording}
         payPeriod={page.payPeriod}
         onPayPeriodChange={page.setPayPeriod}
+        basedOn={basedOnParts(shown.used)}
+        onBackToSalaryOnly={page.backToSalaryOnly}
       >
         <Breakdown
           rows={shown.adapted.rows}
@@ -76,6 +80,7 @@ export function App({ client, registry, initial, clock }: Props) {
         />
         <AdvancedView groups={shown.adapted.advanced} />
       </AnswerCard>
+      <BenefitsCard view={shown.adapted.benefits} />
       {text && (
         <section className="page-summary-section">
           <h2>{strings.summaryHeading}</h2>
@@ -95,6 +100,12 @@ export function App({ client, registry, initial, clock }: Props) {
       canSubmit={page.canSubmit}
       loading={page.request.status === 'loading'}
       showProgress={answerFirst}
+      questions={page.questions}
+      questionsBlocked={page.blockedByAnswers}
+      onAnswerChange={page.setAnswer}
+      home={page.home}
+      onHomeChange={page.tickHome}
+      year={page.values.year ?? undefined}
       onJurisdictionChange={page.setJurisdictionCode}
       onYearChange={page.setYear}
       onSalaryChange={page.setSalary}

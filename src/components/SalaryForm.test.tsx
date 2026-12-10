@@ -147,3 +147,50 @@ describe('SalaryForm button while an answer loads', () => {
     );
   });
 });
+
+describe('SalaryForm optional questions', () => {
+  const question = {
+    field: 'birth_year' as const,
+    label: 'Year you were born',
+    hint: 'hint',
+    value: '',
+    maxLength: 4,
+    problem: null,
+  };
+
+  function withQuestions(extra: object) {
+    return render(
+      <SalaryForm
+        jurisdictionsState={ready}
+        values={{ jurisdictionCode: 'CA-ON', year: 2025, salary: '70000' }}
+        salaryCheck="ok"
+        salaryProblem={null}
+        loading={false}
+        canSubmit
+        onJurisdictionChange={() => undefined}
+        onYearChange={() => undefined}
+        onSalaryChange={() => undefined}
+        onSubmit={() => undefined}
+        {...extra}
+      />,
+    );
+  }
+
+  it('draws the optional section between the salary and the button when asked', () => {
+    withQuestions({ questions: [question], onAnswerChange: () => undefined });
+    const toggle = screen.getByText(strings.optionalQuestions.toggle);
+    const salary = screen.getByRole('textbox', { name: strings.form.salary });
+    const button = screen.getByRole('button', { name: strings.form.calculate });
+    expect(
+      salary.compareDocumentPosition(toggle) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      toggle.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it('draws no optional section without a handler', () => {
+    withQuestions({ questions: [question] });
+    expect(screen.queryByText(strings.optionalQuestions.toggle)).toBeNull();
+  });
+});

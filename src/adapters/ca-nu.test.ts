@@ -1,0 +1,19 @@
+import { describe, expect, it } from 'vitest';
+import { adapters } from './index';
+
+describe('Nunavut adapter', () => {
+  it('is registered for CA-NU in every year', () => {
+    expect(adapters.find('CA-NU', 2025)?.jurisdictionCode).toBe('CA-NU');
+    expect(adapters.find('CA-NU', 2026)?.jurisdictionCode).toBe('CA-NU');
+  });
+
+  it('asks birth year and days lived there', () => {
+    expect(adapters.questions('CA-NU', 2025)).toEqual([
+      'birth_year',
+      'birth_month',
+      'spouse_or_partner',
+      'parent_of_a_child',
+      'days_lived_in_territory',
+    ]);
+  });
+});

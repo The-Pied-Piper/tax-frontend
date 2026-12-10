@@ -137,6 +137,14 @@ describe('the optional question copy', () => {
     expect(copy.birthYear.outOfRange(2025)).toBe(
       'Enter a year from 1900 to 2025.',
     );
+    expect(copy.birthMonth.label).toBe('Month you were born');
+    expect(copy.birthMonth.hint).toBe(
+      'Enter 1 for January up to 12 for December. Pension plan payments start the month after you turn 18 and stop after the month you turn 70, so the month you were born changes how many months of payments count this year. Leave blank to count the whole year.',
+    );
+    expect(copy.birthMonth.invalid).toBe(
+      'Enter the month you were born as a number from 1 to 12.',
+    );
+    expect(copy.basedOn.bornMonth(4)).toBe('born in April');
     expect(copy.rentMonths.label(2025)).toBe('Months you paid rent in 2025');
     expect(copy.rentMonths.hint).toBe(
       'Leave blank if you did not rent. You need at least 6 months of rent paid to someone you are not related to.',
@@ -151,7 +159,7 @@ describe('the optional question copy', () => {
       'Leave blank for the whole year. Whatever you enter, we assume you lived there in a home of your own, rented is fine, and that no one else in your household claims the northern residents deduction for it.',
     );
     expect(copy.territoryDays.invalid(365)).toBe(
-      'Enter a whole number of days from 0 to 365.',
+      'Enter a whole number of days from 1 to 365.',
     );
     expect(copy.basedOn.lead).toBe('Based on:');
     expect(copy.basedOn.born('1958')).toBe('born 1958');
@@ -185,7 +193,154 @@ describe('the optional question copy', () => {
       copy.basedOn.born('1958'),
       copy.basedOn.rentMonths(12),
       copy.basedOn.territoryDays(200),
+      copy.rentPaid.label(2025),
+      copy.schoolTaxes.label(2025),
+      copy.daysAtAddress.label(2025),
+      copy.daysAtAddress.invalid(365),
+      copy.basedOn.rentPaid('$9,000'),
+      copy.basedOn.schoolTaxes('$1,500'),
+      copy.basedOn.creditAdvance('$100'),
+      copy.basedOn.daysAtAddress(200),
+      copy.basedOn.eligibleDependant(true),
+      copy.basedOn.eligibleDependant(false),
+      copy.basedOn.designatedChild(true),
+      copy.basedOn.designatedChild(false),
+      copy.eligibleDependant.label(2025),
+      copy.eligibleDependant.hint,
+      copy.designatedChild.label(2025),
+      copy.designatedChild.hint,
+      copy.spouse.label(2025),
+      copy.basedOn.spouse(true),
+      copy.basedOn.parent(false),
     ];
+    for (const text of texts) {
+      for (const [name, rule] of copyRules) {
+        expect(text, name).not.toMatch(rule);
+      }
+      expect(longestSentence(text), text).toBeLessThanOrEqual(40);
+    }
+  });
+});
+
+describe('the Manitoba home question copy', () => {
+  const copy = strings.optionalQuestions;
+
+  it('is the approved wording, word for word', () => {
+    expect([copy.home.rent, copy.home.own, copy.home.yes]).toEqual([
+      'Rent',
+      'Own',
+      'Yes',
+    ]);
+    expect(copy.home.rentOrOwnLegend(2026)).toBe(
+      'Did you rent or own your home in 2026?',
+    );
+    expect(copy.home.rentLegend(2027)).toBe('Did you rent your home in 2027?');
+    expect(copy.rentMonthsManitoba.hint).toBe(
+      'Leave blank if you did not rent. Count a month only if you qualified and lived there for more than half of it. Do not count a month if you shared the home with its owner or also claimed it as an owner. If you rented more than one home, add the months together. Only one person can claim a home for a month. Without the months, no rent credit is counted.',
+    );
+    expect(copy.rentPaid.label(2025)).toBe('Rent you paid in 2025');
+    expect(copy.rentPaid.hint).toBe(
+      'The total rent you paid for your home in Manitoba, in dollars. If you rented more than one home, add them up. In a personal care home, enter half of the daily fees you did not claim as a medical expense. Leave blank if you did not rent. Give the months too, or no rent credit is counted.',
+    );
+    expect(copy.schoolTaxes.label(2025)).toBe(
+      'School taxes for your home in 2025',
+    );
+    expect(copy.schoolTaxes.hint).toBe(
+      'The school taxes on your property tax statement, in dollars, minus the advance shown there, if any, or minus the credit added to your tax account for a late designation of your principal residence. Enter that advance in the next question. If part of the property is farm or business, use only the part for your home. If you owned two homes in the year, include only the taxes for the time you lived in each. If you own a mobile home, other amounts may apply. Leave blank if you did not own your principal residence. If you have a spouse or common-law partner, only one of you can claim for the same home. Give the days too, or no homeowner credit is counted.',
+    );
+    expect(copy.taxAdvance.label).toBe(
+      'Homeowners credit advance on your property tax statement',
+    );
+    expect(copy.taxAdvance.hint).toBe(
+      'The advance shown on your statement, in dollars, or the credit added to your tax account for a late designation of your principal residence. If you owned the home for only part of the year, enter only the part for the time you owned it. If you got advances on more than one home, add those parts together. Leave blank if you did not get one.',
+    );
+    expect(copy.daysAtAddress.label(2025)).toBe(
+      'Days in 2025 that you qualified for the homeowners credit',
+    );
+    expect(copy.daysAtAddress.hint).toBe(
+      'The number of days in the year you qualified for this home. If you owned more than one home, add up the days for each. Without the days, no homeowner credit is counted.',
+    );
+    expect(copy.daysAtAddress.invalid(365)).toBe(
+      'Enter a whole number of days from 1 to 365.',
+    );
+    expect(copy.amountInvalid).toBe(
+      'Enter the amount in dollars as a plain number with up to two decimals, like 1200 or 1200.50.',
+    );
+    expect(copy.amountNegative).toBe('Enter an amount of zero or more.');
+  });
+
+  it('breaks no copy rule and keeps every sentence to 40 words or fewer', () => {
+    const texts = [
+      ...everyString(copy),
+      copy.rentPaid.label(2025),
+      copy.schoolTaxes.label(2025),
+      copy.daysAtAddress.label(2025),
+      copy.daysAtAddress.invalid(365),
+    ];
+    for (const text of texts) {
+      for (const [name, rule] of copyRules) {
+        expect(text, name).not.toMatch(rule);
+      }
+      expect(longestSentence(text), text).toBeLessThanOrEqual(40);
+    }
+  });
+});
+
+describe('the credits and benefits card copy', () => {
+  const copy = strings.benefitsCard;
+
+  it('is the approved wording, word for word', () => {
+    expect(copy.heading).toBe('Credits and benefits you can claim');
+    expect(copy.yearlyNote).toBe(
+      'Yearly amounts. They are not counted in your take-home, and the pay-period switch does not change them.',
+    );
+    expect(copy.returnSection).toBe('Claimed on your return');
+    expect(copy.otherSection).toBe(
+      'Paid to you separately, not with your refund',
+    );
+    expect(copy.total).toBe('Total');
+    expect(copy.zeroDisclosure).toBe('No amount for you in these');
+    expect(copy.allZero).toBe(
+      'Checked for credits and benefits you can claim: $0 at this salary',
+    );
+    expect(copy.rows).toEqual({
+      eiOverpayment: {
+        name: 'EI you paid in too much',
+        claimed: 'Worked out for you when you file',
+      },
+      quebecEiOverpayment: {
+        name: 'EI you paid in too much, minus your Québec parental insurance premium',
+        claimed: 'Worked out for you when you file your federal return',
+      },
+      canadaWorkersBenefit: {
+        name: 'Canada workers benefit',
+        claimed: 'Claimed with Schedule 6',
+      },
+      provincialCredits: {
+        name: 'Provincial or territorial credits',
+        claimed:
+          'Claimed on your province or territory credit form, filed with your return',
+      },
+      quebecMedicalSupplement: {
+        name: 'Québec medical expense supplement',
+        claimed:
+          'Claimed with a worksheet, only if you claimed medical expenses',
+      },
+      quebecWorkPremium: {
+        name: 'Québec work premium',
+        claimed:
+          'Claimed on your Québec return. Schedule P makes sure you get the full amount',
+      },
+      quebecSolidarity: {
+        name: 'Québec solidarity tax credit',
+        claimed:
+          'Claimed with Schedule D, and you must be registered for direct deposit. Revenu Québec pays it monthly, four times a year or once a year.',
+      },
+    });
+  });
+
+  it('breaks no copy rule and keeps every sentence to 40 words or fewer', () => {
+    const texts = everyString(copy);
     for (const text of texts) {
       for (const [name, rule] of copyRules) {
         expect(text, name).not.toMatch(rule);
