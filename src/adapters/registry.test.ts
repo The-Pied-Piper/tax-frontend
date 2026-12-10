@@ -40,10 +40,14 @@ describe('AdapterRegistry', () => {
     expect(registry.questions('XX', 2025)).toEqual([
       'birth_year',
       'birth_month',
+      'spouse_or_partner',
+      'parent_of_a_child',
     ]);
     expect(registry.questions('YY', 2025)).toEqual([
       'birth_year',
       'birth_month',
+      'spouse_or_partner',
+      'parent_of_a_child',
     ]);
   });
 

@@ -43,6 +43,20 @@ describe('questionViews', () => {
     expect(view?.maxLength).toBe(3);
   });
 
+  it('draws the spouse and parent questions as yes or no', () => {
+    const views = questionViews(
+      ['spouse_or_partner', 'parent_of_a_child'],
+      { parent_of_a_child: '1' },
+      {},
+      2025,
+    );
+    expect(views.map((v) => [v.field, v.value, v.yesNo])).toEqual([
+      ['spouse_or_partner', '', true],
+      ['parent_of_a_child', '1', true],
+    ]);
+    expect(views[0]?.label).toBe(copy.spouse.label(2025));
+  });
+
   const MANITOBA = [
     'birth_year',
     'rent_paid',

@@ -27,6 +27,8 @@ describe('Manitoba adapter', () => {
       expect(adapters.questions('CA-MB', year)).toEqual([
         'birth_year',
         'birth_month',
+        'spouse_or_partner',
+        'parent_of_a_child',
         'rent_paid',
         'months_rent_paid',
         'school_taxes_paid',

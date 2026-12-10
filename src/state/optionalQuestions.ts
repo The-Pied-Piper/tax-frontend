@@ -62,6 +62,8 @@ export type QuestionView = {
   value: string;
   /** The longest text the box takes. */
   maxLength: number;
+  /** A yes or no question: drawn as two choices, answered `1` or `0`. */
+  yesNo?: boolean;
   /** Dollar boxes take decimals; the others whole numbers. */
   decimal?: boolean;
   /** The home group the box belongs to: shown only while that group is ticked. */
@@ -101,6 +103,22 @@ export function questionViews(
           label: copy.birthMonth.label,
           hint: copy.birthMonth.hint,
           maxLength: 2,
+        };
+      case 'spouse_or_partner':
+        return {
+          ...common,
+          label: copy.spouse.label(taxYear),
+          hint: copy.spouse.hint,
+          maxLength: 1,
+          yesNo: true,
+        };
+      case 'parent_of_a_child':
+        return {
+          ...common,
+          label: copy.parent.label,
+          hint: copy.parent.hint,
+          maxLength: 1,
+          yesNo: true,
         };
       case 'months_rent_paid':
         return {

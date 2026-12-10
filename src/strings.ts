@@ -462,6 +462,17 @@ export const strings = {
       hint: 'Enter 1 for January up to 12 for December. Pension plan payments start the month after you turn 18 and stop after the month you turn 70, so the month you were born changes how many months of payments count this year. Leave blank to count the whole year.',
       invalid: 'Enter the month you were born as a number from 1 to 12.',
     },
+    // Yes or no questions; an answer is sent as 1 or 0, unanswered is not sent.
+    yesNoInvalid: 'Choose Yes or No.',
+    spouse: {
+      label: (taxYear: number) =>
+        `Did you have a spouse or common-law partner on December 31, ${String(taxYear)}?`,
+      hint: 'Only matters if you were under 19 at the end of the year.',
+    },
+    parent: {
+      label: 'Are you a parent?',
+      hint: 'Only matters if you were under 19 at the end of the year.',
+    },
     rentMonths: {
       label: (taxYear: number) => `Months you paid rent in ${String(taxYear)}`,
       hint: 'Leave blank if you did not rent. You need at least 6 months of rent paid to someone you are not related to.',
@@ -476,6 +487,8 @@ export const strings = {
       rent: 'Rent',
       own: 'Own',
       yes: 'Yes',
+      no: 'No',
+      clear: 'Clear answer',
     },
     rentMonthsManitoba: {
       hint: 'Leave blank if you did not rent. Count a month only if you qualified and lived there for more than half of it. Do not count a month if you shared the home with its owner or also claimed it as an owner. If you rented more than one home, add the months together. Only one person can claim a home for a month. Without the months, no rent credit is counted.',
@@ -536,6 +549,9 @@ export const strings = {
       ],
       bornMonth: (month: number) =>
         `born in ${strings.optionalQuestions.basedOn.monthNames[month - 1] ?? ''}`,
+      spouse: (yes: boolean) =>
+        yes ? 'with a spouse or partner' : 'no spouse or partner',
+      parent: (yes: boolean) => (yes ? 'a parent' : 'not a parent'),
       rentMonths: (months: number) =>
         months === 1
           ? 'rent paid for 1 month'

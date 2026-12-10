@@ -116,4 +116,6 @@ export type AnswerField =
   | 'rent_paid'
   | 'school_taxes_paid'
   | 'homeowner_credit_advance'
-  | 'days_at_address';
+  | 'days_at_address'
+  | 'spouse_or_partner'
+  | 'parent_of_a_child';
