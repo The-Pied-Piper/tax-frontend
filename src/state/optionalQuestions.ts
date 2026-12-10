@@ -5,11 +5,11 @@ import { daysInYear, type AnswerProblems, type AnswerTexts } from './answers';
 /** The groups of the home questions: the rent ones and the owner ones. */
 export type HomeGroup = 'rent' | 'own';
 
-/** Which home groups are ticked ("rent", "own", both or neither). Never sent. */
-export type HomeTicks = Record<HomeGroup, boolean>;
+/** The answer to each home question: yes, no, or blank (null). Never sent. */
+export type HomeTicks = Record<HomeGroup, boolean | null>;
 
-/** Nothing ticked: no home question shows. */
-export const NO_HOME_TICKS: HomeTicks = { rent: false, own: false };
+/** Nothing answered: no home question shows. */
+export const NO_HOME_TICKS: HomeTicks = { rent: null, own: null };
 
 const GROUPS: Partial<Record<AnswerField, HomeGroup>> = {
   rent_paid: 'rent',
@@ -31,7 +31,7 @@ export function visibleFields(
 ): AnswerField[] {
   return asked.filter((f) => {
     const group = GROUPS[f];
-    return group === undefined || home[group];
+    return group === undefined || home[group] === true;
   });
 }
 

@@ -1198,7 +1198,9 @@ describe('the optional questions on the calculator page', () => {
       }),
     ).toBeNull();
     await user.click(
-      screen.getByRole('checkbox', { name: optionalCopy.home.yes }),
+      within(
+        screen.getByRole('group', { name: optionalCopy.home.rent(2025) }),
+      ).getByRole('radio', { name: optionalCopy.home.yes }),
     );
     expect(
       screen.getByRole('textbox', {
@@ -1236,10 +1238,12 @@ describe('the optional questions on the calculator page', () => {
       '1950',
     );
     expect(
-      screen.getByRole('group', { name: optionalCopy.home.rentLegend(2025) }),
+      screen.getByRole('group', { name: optionalCopy.home.rent(2025) }),
     ).toBeInTheDocument();
     await user.click(
-      screen.getByRole('checkbox', { name: optionalCopy.home.yes }),
+      within(
+        screen.getByRole('group', { name: optionalCopy.home.rent(2025) }),
+      ).getByRole('radio', { name: optionalCopy.home.yes }),
     );
     await user.type(
       screen.getByRole('textbox', {

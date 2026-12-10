@@ -317,7 +317,7 @@ export function useTakeHome(
     setAnswerProblems({});
   }
 
-  function tickHome(group: HomeGroup, ticked: boolean) {
+  function tickHome(group: HomeGroup, ticked: boolean | null) {
     setHome((h) => ({ ...h, [group]: ticked }));
     setAnswerProblems({});
   }

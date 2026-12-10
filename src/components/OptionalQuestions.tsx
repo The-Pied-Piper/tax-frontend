@@ -1,4 +1,4 @@
-import { useId, useState, type ReactNode } from 'react';
+import { Fragment, useId, useState, type ReactNode } from 'react';
 import type { AnswerField } from '../adapters';
 import {
   NO_HOME_TICKS,
@@ -14,9 +14,9 @@ type Props = {
   /** Goes up each time a press of Calculate was stopped by an answer; the section opens on each. */
   blocked?: number;
   onChange: (field: AnswerField, text: string) => void;
-  /** Which home groups are ticked; none when not given. */
+  /** The answer to each home question (yes, no or blank); blank when not given. */
   home?: HomeTicks;
-  onHomeChange?: (group: HomeGroup, ticked: boolean) => void;
+  onHomeChange?: (group: HomeGroup, ticked: boolean | null) => void;
   /** The tax year the home questions ask about; without it they are not drawn. */
   year?: number;
 };
@@ -55,9 +55,8 @@ const HOME_GROUPS: readonly HomeGroup[] = ['rent', 'own'];
 
 // Display only: the boxes, their words and problems come ready from the page
 // hook. Closed by default, so the form is the one it always was. When a place
-// asks home questions, one plain question with tick boxes picks which of them
-// show: Rent and Own where both are asked (tick both if both apply), or a
-// single Yes where only rent is asked.
+// asks home questions, each group (rent, and own where it is asked) is its own
+// Yes / No question, and Yes shows that group's boxes.
 export function OptionalQuestions({
   questions,
   blocked = 0,
@@ -92,49 +91,84 @@ export function OptionalQuestions({
     );
   }
 
-  function yesNoField(q: QuestionView) {
-    const name = `${id}-${q.field}`;
-    const hintId = `${name}-hint`;
-    const errorId = `${name}-error`;
+  // One Yes / No choice with a way to clear it; blank means not answered.
+  function yesNoChoice({
+    key,
+    name,
+    legend,
+    value,
+    describedBy,
+    onPick,
+    extra,
+  }: {
+    key: string;
+    name: string;
+    legend: string;
+    value: string;
+    describedBy?: string;
+    onPick: (value: string) => void;
+    extra?: ReactNode;
+  }) {
     const choices = [
       { value: '1', words: copy.home.yes },
       { value: '0', words: copy.home.no },
     ];
     return (
-      <fieldset className={styles.yesNo} key={q.field}>
-        <legend className={styles.yesNoLegend}>{q.label}</legend>
+      <fieldset className={styles.yesNo} key={key}>
+        <legend className={styles.yesNoLegend}>{legend}</legend>
         <div className={styles.choices}>
-          {choices.map(({ value, words }) => (
-            <label key={value} className={styles.choice}>
+          {choices.map(({ value: choice, words }) => (
+            <label key={choice} className={styles.choice}>
               <input
                 type="radio"
                 name={name}
-                value={value}
-                checked={q.value === value}
-                aria-describedby={q.problem ? `${hintId} ${errorId}` : hintId}
+                value={choice}
+                checked={value === choice}
+                aria-describedby={describedBy}
                 onChange={() => {
-                  onChange(q.field, value);
+                  onPick(choice);
                 }}
               />
               {words}
             </label>
           ))}
-          {q.value !== '' && (
+          {value !== '' && (
             <button
               type="button"
               className={styles.clear}
               onClick={() => {
-                onChange(q.field, '');
+                onPick('');
               }}
             >
               {copy.home.clear}
             </button>
           )}
         </div>
-        {help(hintId, q.hint)}
-        {problem(q, errorId)}
+        {extra}
       </fieldset>
     );
+  }
+
+  function yesNoField(q: QuestionView) {
+    const name = `${id}-${q.field}`;
+    const hintId = `${name}-hint`;
+    const errorId = `${name}-error`;
+    return yesNoChoice({
+      key: q.field,
+      name,
+      legend: q.label,
+      value: q.value,
+      describedBy: q.problem ? `${hintId} ${errorId}` : hintId,
+      onPick: (value) => {
+        onChange(q.field, value);
+      },
+      extra: (
+        <>
+          {help(hintId, q.hint)}
+          {problem(q, errorId)}
+        </>
+      ),
+    });
   }
 
   function field(q: QuestionView) {
@@ -167,44 +201,36 @@ export function OptionalQuestions({
   }
 
   const plain = questions.filter((q) => q.group === undefined);
-  const shown = questions.filter((q) => q.group !== undefined && home[q.group]);
   const groups = HOME_GROUPS.filter((g) =>
     questions.some((q) => q.group === g),
   );
-  const both = groups.length > 1;
   const homeCopy = copy.home;
-  const legend =
-    year === undefined || groups.length === 0
-      ? null
-      : both
-        ? homeCopy.rentOrOwnLegend(year)
-        : homeCopy.rentLegend(year);
+  // Each home group asks its own Yes / No question; Yes shows its boxes.
+  function homeGroup(group: HomeGroup) {
+    if (year === undefined) return null;
+    const ticked = home[group];
+    return (
+      <Fragment key={group}>
+        {yesNoChoice({
+          key: group,
+          name: `${id}-home-${group}`,
+          legend: homeCopy[group](year),
+          value: ticked === null ? '' : ticked ? '1' : '0',
+          onPick: (value) => {
+            onHomeChange?.(group, value === '' ? null : value === '1');
+          },
+        })}
+        {ticked === true &&
+          questions.filter((q) => q.group === group).map(field)}
+      </Fragment>
+    );
+  }
   return (
     <Disclosure summary={copy.toggle} blocked={blocked}>
       <div className={styles.questions}>
         <p className={styles.intro}>{copy.intro}</p>
         {plain.map(field)}
-        {legend !== null && (
-          <fieldset className={styles.home}>
-            <legend className={styles.homeLegend}>{legend}</legend>
-            <div className={styles.choices}>
-              {groups.map((group) => (
-                <label key={group} className={styles.choice}>
-                  <input
-                    type="checkbox"
-                    name={`${id}-home-${group}`}
-                    checked={home[group]}
-                    onChange={(e) => {
-                      onHomeChange?.(group, e.target.checked);
-                    }}
-                  />
-                  {both ? homeCopy[group] : homeCopy.yes}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        )}
-        {legend !== null && shown.map(field)}
+        {groups.map(homeGroup)}
       </div>
     </Disclosure>
   );
