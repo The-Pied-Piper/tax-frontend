@@ -176,6 +176,23 @@ describe('OptionalQuestions, home questions', () => {
     ]);
   });
 
+  it('clears a home answer back to blank', async () => {
+    const ticked: [string, boolean | null][] = [];
+    render(
+      <OptionalQuestions
+        questions={all}
+        year={2025}
+        home={{ rent: null, own: true }}
+        onChange={() => undefined}
+        onHomeChange={(g, t) => ticked.push([g, t])}
+      />,
+    );
+    const user = await open();
+    const own = screen.getByRole('group', { name: home.own(2025) });
+    await user.click(within(own).getByRole('button', { name: 'Clear answer' }));
+    expect(ticked).toEqual([['own', null]]);
+  });
+
   it('asks British Columbia only "Did you rent your home in <year>?" as Yes / No, and Yes shows the months', async () => {
     const { rerender } = render(
       <OptionalQuestions

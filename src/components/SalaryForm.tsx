@@ -39,7 +39,7 @@ type Props = {
   /** Goes up each time an answer's problem stopped a press of Calculate. */
   questionsBlocked?: number;
   onAnswerChange?: (field: AnswerField, text: string) => void;
-  /** Which home groups are ticked, for a place that asks home questions. */
+  /** The answer to each home question (yes, no or blank), for a place that asks home questions. */
   home?: HomeTicks;
   onHomeChange?: (group: HomeGroup, ticked: boolean | null) => void;
   /** The tax year the home questions ask about. */
