@@ -193,6 +193,9 @@ describe('the optional question copy', () => {
       copy.basedOn.schoolTaxes('$1,500'),
       copy.basedOn.creditAdvance('$100'),
       copy.basedOn.daysAtAddress(200),
+      copy.spouse.label(2025),
+      copy.basedOn.spouse(true),
+      copy.basedOn.parent(false),
     ];
     for (const text of texts) {
       for (const [name, rule] of copyRules) {

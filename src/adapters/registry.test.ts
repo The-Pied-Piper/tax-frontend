@@ -37,8 +37,16 @@ describe('AdapterRegistry', () => {
       'birth_year',
       'months_rent_paid',
     ]);
-    expect(registry.questions('XX', 2025)).toEqual(['birth_year']);
-    expect(registry.questions('YY', 2025)).toEqual(['birth_year']);
+    expect(registry.questions('XX', 2025)).toEqual([
+      'birth_year',
+      'spouse_or_partner',
+      'parent_of_a_child',
+    ]);
+    expect(registry.questions('YY', 2025)).toEqual([
+      'birth_year',
+      'spouse_or_partner',
+      'parent_of_a_child',
+    ]);
   });
 
   it("names the engine inputs an answer sets: the adapter's own, else the shared ones", () => {
