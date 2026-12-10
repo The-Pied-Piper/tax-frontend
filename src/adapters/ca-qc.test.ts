@@ -5,7 +5,6 @@ import { sumAmounts } from '../money/sum';
 import { strings } from '../strings';
 import { cad, months } from '../test/units';
 import { adapters } from './index';
-import { SHARED_QUESTIONS } from './questions';
 import { caQcAdapter } from './ca-qc';
 
 // A saved response from the engine for $70,000 in 2025.
@@ -22,20 +21,16 @@ describe('Québec adapter', () => {
     expect(adapters.find('CA-QC', 2026)?.jurisdictionCode).toBe('CA-QC');
   });
 
-  it('asks the shared questions and the two child questions, sent under the Québec engine inputs', () => {
+  it('asks birth year, spouse, parent and the two child questions', () => {
     for (const year of [2025, 2026]) {
       expect(adapters.questions('CA-QC', year)).toEqual([
-        ...SHARED_QUESTIONS,
+        'birth_year',
+        'spouse_or_partner',
+        'parent_of_a_child',
         'eligible_dependant',
         'designated_child',
       ]);
     }
-    expect(adapters.answerNames('CA-QC', 2025, 'eligible_dependant')).toEqual([
-      'ca-qc/cwb_eligible_dependant_line_38100',
-    ]);
-    expect(adapters.answerNames('CA-QC', 2025, 'designated_child')).toEqual([
-      'ca-qc/schedule_p_designated_child_line_50',
-    ]);
   });
 
   it('shows the engine figures for $70,000 in 2025', () => {

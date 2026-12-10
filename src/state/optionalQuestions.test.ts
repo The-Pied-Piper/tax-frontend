@@ -53,6 +53,21 @@ describe('questionViews', () => {
     expect(views[0]?.label).toBe(copy.spouse.label(2025));
   });
 
+  it('draws the Québec child questions as yes or no', () => {
+    const views = questionViews(
+      ['eligible_dependant', 'designated_child'],
+      { designated_child: '0' },
+      {},
+      2025,
+    );
+    expect(views.map((v) => [v.field, v.value, v.yesNo])).toEqual([
+      ['eligible_dependant', '', true],
+      ['designated_child', '0', true],
+    ]);
+    expect(views[0]?.label).toBe(copy.eligibleDependant.label(2025));
+    expect(views[1]?.label).toBe(copy.designatedChild.label(2025));
+  });
+
   const MANITOBA = [
     'birth_year',
     'rent_paid',
