@@ -467,7 +467,7 @@ export const strings = {
     spouse: {
       label: (taxYear: number) =>
         `Did you have a spouse or common-law partner on December 31, ${String(taxYear)}?`,
-      hint: 'Answer Yes if you were married or common-law on December 31 and were not separated because the relationship broke down. It sets your partner-related credits and, if you were under 19, your age-based credits. If you answer Yes, you can also give your partner’s income below.',
+      hint: 'Answer Yes if you were married or common-law on December 31 and were not separated for 90 days or more, including December 31, because the relationship broke down. It sets your partner-related credits and, if you were under 19, your age-based credits. If you answer Yes, you can also give your partner’s income below.',
     },
     parent: {
       label: 'Are you a parent?',
@@ -497,7 +497,7 @@ export const strings = {
     singleParentChild: {
       label: (taxYear: number) =>
         `Did a child under 18 live with you and depend on you in ${String(taxYear)}?`,
-      hint: 'For parents with no partner, or a partner you were not living with, supporting, or being supported by. You supported the child and lived with them in a home you pay for (a visit does not count). You cannot claim if you had to pay child support for them, or if someone else claims them. Only one person in a household can claim, even with several children, and not together with a partner amount. We assume the child had no income of their own.',
+      hint: 'For parents with no partner, or a partner you were not living with, supporting, or being supported by. You supported the child and lived with them in a home you pay for (a visit does not count). You usually cannot claim if you had to pay child support for them, or if someone else claims them. Only one person in a household can claim, even with several children, and not together with a partner amount. We assume the child had no income of their own.',
     },
     // Québec: yes or no questions on the children who count for two payments made on top of take-home.
     eligibleDependant: {
