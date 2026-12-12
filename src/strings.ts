@@ -467,11 +467,37 @@ export const strings = {
     spouse: {
       label: (taxYear: number) =>
         `Did you have a spouse or common-law partner on December 31, ${String(taxYear)}?`,
-      hint: 'Only matters if you were under 19 at the end of the year.',
+      hint: 'Answer Yes if you were married or common-law on December 31 and were not separated for 90 days or more, including December 31, because the relationship broke down. It sets your partner-related credits and, if you were under 19, your age-based credits. If you answer Yes, you can also give your partner’s income below.',
     },
     parent: {
       label: 'Are you a parent?',
       hint: 'Only matters if you were under 19 at the end of the year.',
+    },
+    // Family questions. The two partner incomes show only after Yes to the partner question above.
+    partnerNetIncome: {
+      label: (taxYear: number) =>
+        `Your partner’s income for ${String(taxYear)}, after deductions`,
+      hint: 'Their income for the whole year, in dollars, after deductions such as retirement savings. It is the net income on their tax return. If they did not file, give what it would have been. A loss can start with a minus sign. Enter 0 if they had no income. The partner amount applies only if you supported them, and only one of you can claim it. Leave blank if you do not know, and no partner amount is counted.',
+      invalid:
+        'Enter your partner’s income in dollars as a plain number with up to two decimals, like 15000 or 15000.50. A loss can start with a minus sign.',
+    },
+    partnerWorkingIncome: {
+      label: (taxYear: number) =>
+        `Your partner’s working income for ${String(taxYear)}`,
+      hint: 'In dollars: wages and other employment income, taxable scholarships and bursaries, and profit from self-employment (not losses). Leave out investment, pension and benefit income. Income earned on a reserve that is tax-exempt can be included, but only if you include yours. Used for the Canada workers benefit, which is paid on top of your take-home. Leave blank to count it as 0.',
+      invalid:
+        'Enter your partner’s working income as an amount of zero or more.',
+    },
+    children: {
+      label: (taxYear: number) =>
+        `How many children under 18 did you have in ${String(taxYear)}?`,
+      hint: 'Children of yours, or of your spouse or common-law partner, who were under 18 at the end of the year. Leave blank for none.',
+      invalid: 'Enter a whole number of children, like 0, 1 or 2.',
+    },
+    singleParentChild: {
+      label: (taxYear: number) =>
+        `Did a child under 18 live with you and depend on you in ${String(taxYear)}?`,
+      hint: 'For parents with no partner, or a partner you were not living with, supporting, or being supported by. You supported the child and lived with them in a home you pay for (a visit does not count). You usually cannot claim if you had to pay child support for them, or if someone else claims them. Only one person in a household can claim, even with several children, and not together with a partner amount. We assume the child had no income of their own.',
     },
     // Québec: yes or no questions on the children who count for two payments made on top of take-home.
     eligibleDependant: {
@@ -564,6 +590,13 @@ export const strings = {
       designatedChild: (yes: boolean) =>
         yes ? 'a dependent child' : 'no dependent child',
       parent: (yes: boolean) => (yes ? 'a parent' : 'not a parent'),
+      partnerNetIncome: (amount: string) => `partner’s income ${amount}`,
+      partnerWorkingIncome: (amount: string) =>
+        `partner’s working income ${amount}`,
+      children: (count: number) =>
+        count === 1 ? '1 child under 18' : `${String(count)} children under 18`,
+      singleParentChild: (yes: boolean) =>
+        yes ? 'a dependent child lived with you' : 'no dependent child at home',
       rentMonths: (months: number) =>
         months === 1
           ? 'rent paid for 1 month'
