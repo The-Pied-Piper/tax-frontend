@@ -34,6 +34,7 @@ import {
   questionViews,
   visibleFields,
   withBirthMonth,
+  withFamily,
   type HomeGroup,
   type HomeTicks,
 } from './optionalQuestions';
@@ -199,18 +200,21 @@ function seedFrom(
 
 const defaultClient = createApiClient();
 
-/** The questions a place asks for a year, the birth month only once the birth year typed makes it matter. */
+/** The questions a place asks for a year, the birth month only once the birth year typed makes it matter, and the family ones only as the partner answer allows. */
 function questionsFor(
   registry: AdapterRegistry,
   code: string,
   year: number,
   texts: AnswerTexts,
 ): readonly AnswerField[] {
-  return withBirthMonth(
-    registry.questions(code, year),
+  return withFamily(
+    withBirthMonth(
+      registry.questions(code, year),
+      texts,
+      year,
+      registry.birthMonthAges(code, year),
+    ),
     texts,
-    year,
-    registry.birthMonthAges(code, year),
   );
 }
 

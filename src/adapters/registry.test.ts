@@ -41,13 +41,19 @@ describe('AdapterRegistry', () => {
       'birth_year',
       'birth_month',
       'spouse_or_partner',
+      'partner_net_income',
+      'partner_working_income',
       'parent_of_a_child',
+      'single_parent_child',
     ]);
     expect(registry.questions('YY', 2025)).toEqual([
       'birth_year',
       'birth_month',
       'spouse_or_partner',
+      'partner_net_income',
+      'partner_working_income',
       'parent_of_a_child',
+      'single_parent_child',
     ]);
   });
 

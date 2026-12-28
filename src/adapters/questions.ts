@@ -13,6 +13,11 @@ export const HOMEOWNER_CREDIT_ADVANCE =
 export const DAYS_AT_ADDRESS = 'days_at_address' satisfies AnswerField;
 export const SPOUSE_OR_PARTNER = 'spouse_or_partner' satisfies AnswerField;
 export const PARENT_OF_A_CHILD = 'parent_of_a_child' satisfies AnswerField;
+export const PARTNER_NET_INCOME = 'partner_net_income' satisfies AnswerField;
+export const PARTNER_WORKING_INCOME =
+  'partner_working_income' satisfies AnswerField;
+export const CHILDREN = 'children' satisfies AnswerField;
+export const SINGLE_PARENT_CHILD = 'single_parent_child' satisfies AnswerField;
 export const ELIGIBLE_DEPENDANT = 'eligible_dependant' satisfies AnswerField;
 export const DESIGNATED_CHILD = 'designated_child' satisfies AnswerField;
 
@@ -21,7 +26,10 @@ export const SHARED_QUESTIONS: readonly AnswerField[] = [
   BIRTH_YEAR,
   BIRTH_MONTH,
   SPOUSE_OR_PARTNER,
+  PARTNER_NET_INCOME,
+  PARTNER_WORKING_INCOME,
   PARENT_OF_A_CHILD,
+  SINGLE_PARENT_CHILD,
 ];
 
 /** The ages at which the birth month matters unless an adapter says otherwise. */
@@ -44,6 +52,11 @@ export const ENGINE_NAMES: Record<AnswerField, readonly string[]> = {
   days_at_address: ['ca-mb/mb479_days_at_address_line_24'],
   spouse_or_partner: ['ca/spouse_or_common_law_partner_on_december_31'],
   parent_of_a_child: ['ca/parent_of_a_child'],
+  partner_net_income: ['ca/spouse_net_income_line_4'],
+  partner_working_income: ['ca/cwb_spouse_working_income'],
+  // The children count is each province's own line: a jurisdiction that asks it lists it in `answerNames`.
+  children: [],
+  single_parent_child: ['ca/eligible_dependant_net_income_line_4'],
   eligible_dependant: ['ca-qc/cwb_eligible_dependant_line_38100'],
   designated_child: ['ca-qc/schedule_p_designated_child_line_50'],
 };

@@ -27,7 +27,14 @@ function fakeClient() {
   return { client, listJurisdictions, computeTakeHomeCalculation };
 }
 
-const SHARED = ['birth_year', 'spouse_or_partner', 'parent_of_a_child'];
+// What every place asks while no partner is answered; Ontario, the default place, also asks the children.
+const SHARED_ALL = [
+  'birth_year',
+  'spouse_or_partner',
+  'parent_of_a_child',
+  'single_parent_child',
+];
+const SHARED = [...SHARED_ALL, 'children'];
 
 describe('useTakeHome with an initial state (a pre-built salary page)', () => {
   it('starts ready, pre-filled, with the result already shown', () => {
@@ -299,11 +306,11 @@ describe('useTakeHome optional answers', () => {
     act(() => {
       hook.result.current.setJurisdictionCode('CA-BC');
     });
-    expect(fields(hook)).toEqual([...SHARED, 'months_rent_paid']);
+    expect(fields(hook)).toEqual([...SHARED_ALL, 'months_rent_paid']);
     act(() => {
       hook.result.current.setJurisdictionCode('CA-NU');
     });
-    expect(fields(hook)).toEqual([...SHARED, 'days_lived_in_territory']);
+    expect(fields(hook)).toEqual([...SHARED_ALL, 'days_lived_in_territory']);
   });
 
   it('asks for the birth month only when the birth year is 18 or 70 years back, and sends it', async () => {
@@ -359,7 +366,8 @@ describe('useTakeHome optional answers', () => {
       hook.result.current.setJurisdictionCode('CA-MB');
     });
     expect(fields(hook)).toEqual([
-      ...SHARED,
+      ...SHARED_ALL,
+      'children',
       'rent_paid',
       'months_rent_paid',
       'school_taxes_paid',
@@ -393,6 +401,33 @@ describe('useTakeHome optional answers', () => {
       { name: 'ca-mb/mb479_days_at_address_line_24', value: '200' },
     ]);
     expect(body).not.toHaveProperty('school_taxes_paid');
+  });
+
+  it('shows the partner incomes only after Yes to the partner question, and sends a blank net income as 0', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    expect(fields(hook)).not.toContain('partner_net_income');
+    expect(fields(hook)).toContain('single_parent_child');
+    act(() => {
+      hook.result.current.setAnswer('spouse_or_partner', '1');
+    });
+    expect(fields(hook)).toContain('partner_net_income');
+    expect(fields(hook)).not.toContain('single_parent_child');
+    act(() => {
+      hook.result.current.setAnswer('partner_working_income', '30000');
+      hook.result.current.setAnswer('children', '2');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    expect(computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers).toEqual([
+      { name: 'ca/spouse_or_common_law_partner_on_december_31', value: '1' },
+      { name: 'ca/spouse_net_income_line_4', value: '0' },
+      { name: 'ca/cwb_spouse_working_income', value: '30000' },
+      { name: 'ca-on/on428_dependent_children_number_line_75', value: '2' },
+    ]);
   });
 
   it('asks Québec its two child questions and sends 1 for yes and 0 for no', async () => {
@@ -625,12 +660,15 @@ describe('useTakeHome optional answers', () => {
       '1950',
       '',
       '',
+      '',
+      '',
     ]);
     act(() => {
       hook.result.current.setJurisdictionCode('CA-BC');
     });
     expect(hook.result.current.questions.map((q) => q.value)).toEqual([
       '1950',
+      '',
       '',
       '',
       '',

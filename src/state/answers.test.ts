@@ -20,6 +20,9 @@ const ALL = [
   'eligible_dependant',
   'designated_child',
   'parent_of_a_child',
+  'partner_working_income',
+  'children',
+  'single_parent_child',
 ] as const;
 
 describe('daysInYear', () => {
@@ -306,6 +309,96 @@ describe('requestAnswers', () => {
   it('keeps a zero answer: 0 months is still sent', () => {
     expect(requestAnswers(ALL, { months_rent_paid: 0 }, namesOf)).toEqual([
       { name: 'n/months_rent_paid', value: '0' },
+    ]);
+  });
+});
+
+describe('family answers', () => {
+  const asked = [
+    'partner_net_income',
+    'partner_working_income',
+    'children',
+    'single_parent_child',
+  ] as const;
+
+  it('reads a partner loss with a minus sign, dollars as text, and whole children', () => {
+    expect(
+      readAnswers(
+        asked,
+        {
+          partner_net_income: '-1200.50',
+          partner_working_income: '30000',
+          children: '2',
+          single_parent_child: '1',
+        },
+        2025,
+      ),
+    ).toEqual({
+      used: {
+        partner_net_income: '-1200.50',
+        partner_working_income: '30000',
+        children: 2,
+        single_parent_child: 1,
+      },
+      problems: {},
+    });
+  });
+
+  it('names a bad partner income or children count in its own words', () => {
+    expect(
+      readAnswers(
+        asked,
+        {
+          partner_net_income: '1,000',
+          partner_working_income: '-5',
+          children: 'two',
+        },
+        2025,
+      ).problems,
+    ).toEqual({
+      partner_net_income: copy.partnerNetIncome.invalid,
+      partner_working_income: copy.partnerWorkingIncome.invalid,
+      children: copy.children.invalid,
+    });
+  });
+
+  it('sends a yes to the single parent question as the child income 0 and a no as nothing', () => {
+    const namesOf = (f: string) => [`n/${f}`];
+    expect(
+      requestAnswers(
+        ['single_parent_child'],
+        { single_parent_child: 1 },
+        namesOf,
+      ),
+    ).toEqual([{ name: 'n/single_parent_child', value: '0' }]);
+    expect(
+      requestAnswers(
+        ['single_parent_child'],
+        { single_parent_child: 0 },
+        namesOf,
+      ),
+    ).toEqual([]);
+  });
+
+  it('sends a blank partner income, once asked, as 0', () => {
+    expect(
+      requestAnswers(['partner_net_income'], {}, (f) => [`n/${f}`]),
+    ).toEqual([{ name: 'n/partner_net_income', value: '0' }]);
+  });
+
+  it('words the family answers in the based on line', () => {
+    expect(
+      basedOnParts({
+        partner_net_income: '15000',
+        partner_working_income: '12000.50',
+        children: 2,
+        single_parent_child: 1,
+      }),
+    ).toEqual([
+      'partner’s income $15,000',
+      'partner’s working income $12,000.50',
+      '2 children under 18',
+      'a dependent child lived with you',
     ]);
   });
 });

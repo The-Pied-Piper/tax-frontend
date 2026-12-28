@@ -24,7 +24,10 @@ describe('British Columbia adapter', () => {
       'birth_year',
       'birth_month',
       'spouse_or_partner',
+      'partner_net_income',
+      'partner_working_income',
       'parent_of_a_child',
+      'single_parent_child',
       'months_rent_paid',
     ]);
   });

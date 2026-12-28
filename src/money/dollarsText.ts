@@ -10,3 +10,12 @@ export function dollarsText(text: string): string | null {
   const whole = (match[1] ?? '').replace(/^0+(?=[0-9])/, '');
   return whole.length > MOST_WHOLE_DIGITS ? null : `${whole}${match[2] ?? ''}`;
 }
+
+/** Like `dollarsText`, but a loss may start with a minus sign. "-0" is read as "0". */
+export function signedDollarsText(text: string): string | null {
+  const trimmed = text.trim();
+  if (!trimmed.startsWith('-')) return dollarsText(trimmed);
+  const value = dollarsText(trimmed.slice(1));
+  if (value === null) return null;
+  return /^0(\.0+)?$/.test(value) ? value : `-${value}`;
+}
