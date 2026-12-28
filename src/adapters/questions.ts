@@ -13,6 +13,7 @@ export const HOMEOWNER_CREDIT_ADVANCE =
 export const DAYS_AT_ADDRESS = 'days_at_address' satisfies AnswerField;
 export const SPOUSE_OR_PARTNER = 'spouse_or_partner' satisfies AnswerField;
 export const PARENT_OF_A_CHILD = 'parent_of_a_child' satisfies AnswerField;
+export const PARTNER_LIVED_WITH = 'partner_lived_with' satisfies AnswerField;
 export const PARTNER_NET_INCOME = 'partner_net_income' satisfies AnswerField;
 export const PARTNER_WORKING_INCOME =
   'partner_working_income' satisfies AnswerField;
@@ -31,6 +32,7 @@ export const SHARED_QUESTIONS: readonly AnswerField[] = [
   BIRTH_YEAR,
   BIRTH_MONTH,
   SPOUSE_OR_PARTNER,
+  PARTNER_LIVED_WITH,
   PARTNER_NET_INCOME,
   PARTNER_WORKING_INCOME,
   PARENT_OF_A_CHILD,
@@ -39,6 +41,7 @@ export const SHARED_QUESTIONS: readonly AnswerField[] = [
 
 /** Asked, and so sent, only after Yes to the partner question. */
 export const ASKED_WITH_PARTNER: readonly AnswerField[] = [
+  PARTNER_LIVED_WITH,
   PARTNER_NET_INCOME,
   PARTNER_WORKING_INCOME,
   PARTNER_QUEBEC_INCOME,
@@ -88,6 +91,7 @@ export const ENGINE_NAMES: Record<AnswerField, readonly string[]> = {
   days_at_address: ['ca-mb/mb479_days_at_address_line_24'],
   spouse_or_partner: ['ca/spouse_or_common_law_partner_on_december_31'],
   parent_of_a_child: ['ca/parent_of_a_child'],
+  partner_lived_with: ['ca/partner_lived_with_supported_or_supported_by'],
   partner_net_income: ['ca/spouse_net_income_line_4'],
   partner_working_income: ['ca/cwb_spouse_working_income'],
   // Québec's own line: its adapter lists it in `answerNames`.

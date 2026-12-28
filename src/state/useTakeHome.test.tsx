@@ -406,11 +406,13 @@ describe('useTakeHome optional answers', () => {
   it('shows the partner incomes only after Yes to the partner question, and sends a blank net income as 0', async () => {
     const { hook, computeTakeHomeCalculation } = await load();
     expect(fields(hook)).not.toContain('partner_net_income');
+    expect(fields(hook)).not.toContain('partner_lived_with');
     expect(fields(hook)).toContain('single_parent_child');
     act(() => {
       hook.result.current.setAnswer('spouse_or_partner', '1');
     });
     expect(fields(hook)).toContain('partner_net_income');
+    expect(fields(hook)).toContain('partner_lived_with');
     expect(fields(hook)).not.toContain('single_parent_child');
     act(() => {
       hook.result.current.setAnswer('partner_working_income', '30000');

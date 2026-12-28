@@ -28,6 +28,7 @@ const GROUPS: Partial<Record<AnswerField, HomeGroup>> = {
 /** The questions about the person's family: drawn together under one heading. */
 const FAMILY: readonly AnswerField[] = [
   'spouse_or_partner',
+  'partner_lived_with',
   'partner_net_income',
   'partner_working_income',
   'partner_quebec_income',
@@ -149,6 +150,14 @@ export function questionViews(
           ...common,
           label: copy.spouse.label(taxYear),
           hint: copy.spouse.hint,
+          maxLength: 1,
+          yesNo: true,
+        };
+      case 'partner_lived_with':
+        return {
+          ...common,
+          label: copy.partnerLivedWith.label(taxYear),
+          hint: copy.partnerLivedWith.hint,
           maxLength: 1,
           yesNo: true,
         };

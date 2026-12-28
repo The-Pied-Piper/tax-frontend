@@ -446,6 +446,20 @@ describe('family answers', () => {
     ).toEqual([{ name: 'n/partner_net_income', value: '0' }]);
   });
 
+  it('sends the lived with answer as 1 or 0 to the federal input, and words it', () => {
+    const names = ['ca/partner_lived_with_supported_or_supported_by'];
+    expect(
+      requestAnswers(
+        ['partner_lived_with'],
+        { partner_lived_with: 0 },
+        () => names,
+      ),
+    ).toEqual([{ name: names[0], value: '0' }]);
+    expect(basedOnParts({ partner_lived_with: 1 })).toEqual([
+      'living with, supporting or supported by your partner',
+    ]);
+  });
+
   it('words the family answers in the based on line', () => {
     expect(
       basedOnParts({
