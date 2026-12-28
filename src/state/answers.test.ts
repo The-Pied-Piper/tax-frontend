@@ -315,35 +315,6 @@ describe('requestAnswers', () => {
   });
 });
 
-describe('solidarity children answers', () => {
-  it('reads whole counts, names a bad one, and says them in the based on line', () => {
-    const asked = [
-      'solidarity_children',
-      'solidarity_shared_custody_children',
-    ] as const;
-    const read = readAnswers(
-      asked,
-      { solidarity_children: '2', solidarity_shared_custody_children: '1' },
-      2025,
-    );
-    expect(read.used).toEqual({
-      solidarity_children: 2,
-      solidarity_shared_custody_children: 1,
-    });
-    expect(basedOnParts(read.used)).toEqual([
-      '2 children under 18, not in shared custody',
-      '1 child in shared custody',
-    ]);
-    expect(
-      readAnswers(asked, { solidarity_shared_custody_children: 'one' }, 2025)
-        .problems,
-    ).toEqual({
-      solidarity_shared_custody_children:
-        strings.optionalQuestions.solidaritySharedCustody.invalid,
-    });
-  });
-});
-
 describe('family answers', () => {
   const asked = [
     'partner_net_income',
@@ -351,6 +322,48 @@ describe('family answers', () => {
     'children',
     'single_parent_child',
   ] as const;
+
+  const solidarity = [
+    'solidarity_children',
+    'solidarity_shared_custody_children',
+  ] as const;
+
+  it('reads the Québec solidarity children counts as whole numbers', () => {
+    expect(
+      readAnswers(
+        solidarity,
+        { solidarity_children: '2', solidarity_shared_custody_children: '1' },
+        2025,
+      ).used,
+    ).toEqual({
+      solidarity_children: 2,
+      solidarity_shared_custody_children: 1,
+    });
+  });
+
+  it('names a bad solidarity children count in its own words', () => {
+    expect(
+      readAnswers(
+        solidarity,
+        { solidarity_shared_custody_children: 'one' },
+        2025,
+      ).problems,
+    ).toEqual({
+      solidarity_shared_custody_children: copy.solidaritySharedCustody.invalid,
+    });
+  });
+
+  it('says the solidarity children counts in the based on line', () => {
+    expect(
+      basedOnParts({
+        solidarity_children: 2,
+        solidarity_shared_custody_children: 1,
+      }),
+    ).toEqual([
+      '2 children under 18, not in shared custody',
+      '1 child in shared custody',
+    ]);
+  });
 
   it('reads a partner loss with a minus sign, dollars as text, and whole children', () => {
     expect(
