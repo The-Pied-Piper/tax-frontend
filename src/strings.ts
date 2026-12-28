@@ -504,7 +504,7 @@ export const strings = {
     solidaritySharedCustody: {
       label: (taxYear: number) =>
         `How many children under 18 on December 31, ${String(taxYear)}, are in shared custody?`,
-      hint: 'Count each child under 18 for whom you or your spouse or common-law partner received the Family Allowance under Retraite Québec’s shared custody rules. Do not count them in the question above. Used for the solidarity tax credit, which is paid on top of your take-home. Leave blank for none.',
+      hint: 'Count each child under 18 for whom you or your spouse or common-law partner received the Family Allowance and who are in shared custody. Do not count them in the question above. Used for the solidarity tax credit, which is paid on top of your take-home. Leave blank for none.',
       invalid: 'Enter a whole number of children, like 0, 1 or 2.',
     },
     singleParentChild: {
@@ -612,8 +612,8 @@ export const strings = {
           : `${String(count)} dependent children`,
       solidarityChildren: (count: number) =>
         count === 1
-          ? '1 child under 18 at home'
-          : `${String(count)} children under 18 at home`,
+          ? '1 child under 18, not in shared custody'
+          : `${String(count)} children under 18, not in shared custody`,
       solidaritySharedCustodyChildren: (count: number) =>
         count === 1
           ? '1 child in shared custody'

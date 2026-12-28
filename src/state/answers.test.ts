@@ -331,7 +331,7 @@ describe('solidarity children answers', () => {
       solidarity_shared_custody_children: 1,
     });
     expect(basedOnParts(read.used)).toEqual([
-      '2 children under 18 at home',
+      '2 children under 18, not in shared custody',
       '1 child in shared custody',
     ]);
     expect(
