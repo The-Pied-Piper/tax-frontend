@@ -491,8 +491,8 @@ export const strings = {
     // Québec only: asked right after the partner's income, and needed before the answer can be worked out.
     partnerQuebecIncome: {
       label: (taxYear: number) =>
-        `Your partner’s income for ${String(taxYear)} on their Québec return`,
-      hint: 'The amount on your partner’s Québec tax return for the whole year. If they did not file, work out what it would have been; it is usually close to their income above, and it is never below 0. Enter 0 if they had no income. Needed to work out your Québec credits that depend on your family income.',
+        `Your partner’s net income for ${String(taxYear)} on their Québec return`,
+      hint: 'Their net income for the whole year on their Québec tax return, after deductions. If they did not file, work out what it would have been; it is usually close to their income above, and it is never below 0. Enter 0 if they had no income. Needed to work out your Québec credits that depend on your family income.',
       invalid:
         'Enter your partner’s Québec income as an amount of zero or more, like 15000 or 15000.50.',
     },
