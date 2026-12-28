@@ -13,6 +13,12 @@ import { AdapterRegistry } from './registry';
 
 export * from './types';
 export { advancedGroups, fallbackResult } from './fallback';
+export {
+  ASKED_WITH_PARTNER,
+  ASKED_WITHOUT_PARTNER,
+  SENT_FOR_YES,
+  SENT_WHEN_BLANK,
+} from './questions';
 export { COMING_SOON } from './coming-soon';
 export { AdapterRegistry } from './registry';
 

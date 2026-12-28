@@ -1,4 +1,9 @@
-import type { AnswerField } from '../adapters';
+import {
+  ASKED_WITH_PARTNER,
+  ASKED_WITHOUT_PARTNER,
+  type AnswerField,
+} from '../adapters';
+import { DOLLARS_TEXT_LENGTH } from '../money/dollarsText';
 import { wholeNumber } from '../money/wholeNumber';
 import { strings } from '../strings';
 import { daysInYear, type AnswerProblems, type AnswerTexts } from './answers';
@@ -63,15 +68,11 @@ export function withFamily(
 ): AnswerField[] {
   const hasPartner = wholeNumber(texts.spouse_or_partner ?? '') === 1;
   return asked.filter((f) => {
-    if (f === 'partner_net_income' || f === 'partner_working_income')
-      return hasPartner;
-    if (f === 'single_parent_child') return !hasPartner;
+    if (ASKED_WITH_PARTNER.includes(f)) return hasPartner;
+    if (ASKED_WITHOUT_PARTNER.includes(f)) return !hasPartner;
     return true;
   });
 }
-
-/** The widest dollar text: 14 digits, a point and two decimals. */
-const DOLLARS_LENGTH = 17;
 
 /** One optional box, with its words, as the form draws it. */
 export type QuestionView = {
@@ -146,7 +147,7 @@ export function questionViews(
           ...common,
           label: copy.partnerNetIncome.label(taxYear),
           hint: copy.partnerNetIncome.hint,
-          maxLength: DOLLARS_LENGTH + 1,
+          maxLength: DOLLARS_TEXT_LENGTH + 1,
           decimal: true,
           signed: true,
         };
@@ -155,7 +156,7 @@ export function questionViews(
           ...common,
           label: copy.partnerWorkingIncome.label(taxYear),
           hint: copy.partnerWorkingIncome.hint,
-          maxLength: DOLLARS_LENGTH,
+          maxLength: DOLLARS_TEXT_LENGTH,
           decimal: true,
         };
       case 'children':
@@ -215,7 +216,7 @@ export function questionViews(
           ...common,
           label: copy.rentPaid.label(taxYear),
           hint: copy.rentPaid.hint,
-          maxLength: DOLLARS_LENGTH,
+          maxLength: DOLLARS_TEXT_LENGTH,
           decimal: true,
         };
       case 'school_taxes_paid':
@@ -223,7 +224,7 @@ export function questionViews(
           ...common,
           label: copy.schoolTaxes.label(taxYear),
           hint: copy.schoolTaxes.hint,
-          maxLength: DOLLARS_LENGTH,
+          maxLength: DOLLARS_TEXT_LENGTH,
           decimal: true,
         };
       case 'homeowner_credit_advance':
@@ -231,7 +232,7 @@ export function questionViews(
           ...common,
           label: copy.taxAdvance.label,
           hint: copy.taxAdvance.hint,
-          maxLength: DOLLARS_LENGTH,
+          maxLength: DOLLARS_TEXT_LENGTH,
           decimal: true,
         };
     }

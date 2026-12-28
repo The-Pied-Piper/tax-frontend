@@ -397,7 +397,7 @@ describe('family answers', () => {
     ).toEqual([
       'partner’s income $15,000',
       'partner’s working income $12,000.50',
-      '2 children under 18',
+      '2 dependent children',
       'a dependent child lived with you',
     ]);
   });

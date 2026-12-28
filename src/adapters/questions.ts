@@ -32,6 +32,31 @@ export const SHARED_QUESTIONS: readonly AnswerField[] = [
   SINGLE_PARENT_CHILD,
 ];
 
+/** Asked, and so sent, only after Yes to the partner question. */
+export const ASKED_WITH_PARTNER: readonly AnswerField[] = [
+  PARTNER_NET_INCOME,
+  PARTNER_WORKING_INCOME,
+];
+
+/** Asked unless the answer to the partner question is Yes: a partner amount and a dependant amount are never both claimed. */
+export const ASKED_WITHOUT_PARTNER: readonly AnswerField[] = [
+  SINGLE_PARENT_CHILD,
+];
+
+/**
+ * What a Yes sends in place of 1: a yes to the single parent question is the
+ * dependant's net income, 0 (the copy tells the person we assume the child had
+ * none). A No sends nothing.
+ */
+export const SENT_FOR_YES: Partial<Record<AnswerField, string>> = {
+  single_parent_child: '0',
+};
+
+/** What an asked answer left blank sends: a partner with no income has net income 0, which the engine needs once a partner is claimed. */
+export const SENT_WHEN_BLANK: Partial<Record<AnswerField, string>> = {
+  partner_net_income: '0',
+};
+
 /** The ages at which the birth month matters unless an adapter says otherwise. */
 export const DEFAULT_BIRTH_MONTH_AGES: readonly number[] = [18, 70];
 

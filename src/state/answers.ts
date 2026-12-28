@@ -1,7 +1,11 @@
-import type { AnswerField } from '../adapters';
+import { SENT_FOR_YES, SENT_WHEN_BLANK, type AnswerField } from '../adapters';
 import type { Answer } from '../api';
 import { groupThousands, withUnit } from '../money/format';
-import { dollarsText, signedDollarsText } from '../money/dollarsText';
+import {
+  dollarsText,
+  isNegativeDollars,
+  signedDollarsText,
+} from '../money/dollarsText';
 import { wholeNumber } from '../money/wholeNumber';
 import { strings } from '../strings';
 
@@ -44,9 +48,7 @@ const FOUR_DIGITS = /^[0-9]{4}$/;
 function readDollars(text: string): { value: string } | { problem: string } {
   const value = dollarsText(text);
   if (value !== null) return { value };
-  const negative =
-    text.trim().startsWith('-') &&
-    dollarsText(text.trim().replace(/^-/, '')) !== null;
+  const negative = isNegativeDollars(text);
   return {
     problem: negative
       ? strings.optionalQuestions.amountNegative
@@ -194,17 +196,15 @@ export function basedOnParts(used: UsedAnswers): string[] {
 }
 
 /**
- * The text sent for an answer. A yes to the single parent question is sent as
- * the child's net income, 0, and a no sends nothing. A partner's income left
- * blank after a yes to the partner question is sent as 0, the form's line for a
- * partner with no income. Everything else is the answer as typed.
+ * The text sent for an answer: what the adapters' tables say for a yes, or for
+ * a blank that is asked (`SENT_FOR_YES`, `SENT_WHEN_BLANK`), else the answer as typed.
  */
 function sentValue(field: AnswerField, used: UsedAnswers): string | undefined {
   const value = used[field];
-  if (field === 'single_parent_child') return value === 1 ? '0' : undefined;
-  if (field === 'partner_net_income')
-    return value === undefined ? '0' : String(value);
-  return value === undefined ? undefined : String(value);
+  if (value === undefined) return SENT_WHEN_BLANK[field];
+  const forYes = SENT_FOR_YES[field];
+  if (forYes !== undefined) return value === 1 ? forYes : undefined;
+  return String(value);
 }
 
 /**

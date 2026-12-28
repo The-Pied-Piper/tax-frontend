@@ -1,4 +1,8 @@
-import { dollarsText, signedDollarsText } from './dollarsText';
+import {
+  dollarsText,
+  isNegativeDollars,
+  signedDollarsText,
+} from './dollarsText';
 
 describe('dollarsText', () => {
   it('keeps a plain amount as text and drops leading zeros and spaces', () => {
@@ -41,6 +45,16 @@ describe('signedDollarsText', () => {
   it('refuses a bare minus, a space after it and anything not a plain amount', () => {
     for (const text of ['-', '- 5', '--5', '+5', '-.5', '1e3', '']) {
       expect(signedDollarsText(text), text).toBeNull();
+    }
+  });
+});
+
+describe('isNegativeDollars', () => {
+  it('is true only for a plain amount with a minus sign in front', () => {
+    expect(isNegativeDollars('-5')).toBe(true);
+    expect(isNegativeDollars(' -5.50 ')).toBe(true);
+    for (const text of ['5', '-', '-abc', '--5', '']) {
+      expect(isNegativeDollars(text), text).toBe(false);
     }
   });
 });
