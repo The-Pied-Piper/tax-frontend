@@ -305,8 +305,16 @@ async function buildPerSalary() {
   return { dir, ...result };
 }
 
-const ownTakeHome = (dir: string, salary: string) =>
-  dataOf(dir, `ca-on/${salary}/index.html`).response.take_home;
+// Each page's data block holds the whole saved answer, so a page is read once per folder.
+const takeHomes = new Map<string, string>();
+const ownTakeHome = (dir: string, salary: string) => {
+  const key = `${dir}/${salary}`;
+  const known = takeHomes.get(key);
+  if (known !== undefined) return known;
+  const own = dataOf(dir, `ca-on/${salary}/index.html`).response.take_home;
+  takeHomes.set(key, own);
+  return own;
+};
 
 describe('generateSalaryPages link take-home figures (#184)', () => {
   it('gives the previous, next and other links of a middle page the take_home of the page each points to', async () => {
@@ -339,7 +347,7 @@ describe('generateSalaryPages link take-home figures (#184)', () => {
         expect(link.takeHome).not.toBe(ownTakeHome(dir, salary));
       }
     }
-  }, 20_000); // each page reads the saved answers' full traces, which are large since engine 0.11.1
+  });
 
   it('keeps hrefs exactly as before: /ca-on/<salary>/ for a page that is written', async () => {
     const { dir, written } = await buildPerSalary();
