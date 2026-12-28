@@ -249,6 +249,20 @@ describe('OptionalQuestions, home questions', () => {
       screen.getByLabelText('Rent you paid', { selector: 'input' }),
     ).toHaveAttribute('inputmode', 'decimal');
   });
+
+  it('shows the text keypad on a box that takes a minus sign', () => {
+    render(
+      <OptionalQuestions
+        questions={[{ ...rentBox, signed: true }]}
+        year={2025}
+        home={{ ...none, rent: true }}
+        onChange={() => undefined}
+      />,
+    );
+    expect(
+      screen.getByLabelText('Rent you paid', { selector: 'input' }),
+    ).toHaveAttribute('inputmode', 'text');
+  });
 });
 
 describe('OptionalQuestions, yes or no', () => {

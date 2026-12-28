@@ -15,7 +15,9 @@ export function dollarsText(text: string): string | null {
 export function signedDollarsText(text: string): string | null {
   const trimmed = text.trim();
   if (!trimmed.startsWith('-')) return dollarsText(trimmed);
-  const value = dollarsText(trimmed.slice(1));
+  const rest = trimmed.slice(1);
+  if (rest !== rest.trim()) return null;
+  const value = dollarsText(rest);
   if (value === null) return null;
   return /^0(\.0+)?$/.test(value) ? value : `-${value}`;
 }

@@ -1,4 +1,4 @@
-import { dollarsText } from './dollarsText';
+import { dollarsText, signedDollarsText } from './dollarsText';
 
 describe('dollarsText', () => {
   it('keeps a plain amount as text and drops leading zeros and spaces', () => {
@@ -27,6 +27,20 @@ describe('dollarsText', () => {
       '100000000000000',
     ]) {
       expect(dollarsText(text), text).toBeNull();
+    }
+  });
+});
+
+describe('signedDollarsText', () => {
+  it('keeps a loss with its minus sign and reads minus zero as zero', () => {
+    expect(signedDollarsText(' -1200.50 ')).toBe('-1200.50');
+    expect(signedDollarsText('-0')).toBe('0');
+    expect(signedDollarsText('15000')).toBe('15000');
+  });
+
+  it('refuses a bare minus, a space after it and anything not a plain amount', () => {
+    for (const text of ['-', '- 5', '--5', '+5', '-.5', '1e3', '']) {
+      expect(signedDollarsText(text), text).toBeNull();
     }
   });
 });

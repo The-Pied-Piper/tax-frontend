@@ -1,4 +1,5 @@
 import type { AnswerField } from '../adapters';
+import { wholeNumber } from '../money/wholeNumber';
 import { strings } from '../strings';
 import { daysInYear, type AnswerProblems, type AnswerTexts } from './answers';
 
@@ -60,7 +61,7 @@ export function withFamily(
   asked: readonly AnswerField[],
   texts: AnswerTexts,
 ): AnswerField[] {
-  const hasPartner = (texts.spouse_or_partner ?? '').trim() === '1';
+  const hasPartner = wholeNumber(texts.spouse_or_partner ?? '') === 1;
   return asked.filter((f) => {
     if (f === 'partner_net_income' || f === 'partner_working_income')
       return hasPartner;
