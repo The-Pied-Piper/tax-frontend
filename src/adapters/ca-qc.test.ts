@@ -28,10 +28,10 @@ describe('Québec adapter', () => {
         'birth_month',
         'spouse_or_partner',
         'partner_net_income',
-        'partner_quebec_income',
         'partner_working_income',
         'parent_of_a_child',
         'single_parent_child',
+        'partner_quebec_income',
         'eligible_dependant',
         'designated_child',
       ]);

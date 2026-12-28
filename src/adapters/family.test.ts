@@ -21,9 +21,8 @@ describe('family questions by place', () => {
     }
   });
 
-  it('asks Québec alone for the partner’s Québec income, right after the partner’s income', () => {
-    const asked = adapters.questions('CA-QC', 2025);
-    expect(asked[asked.indexOf('partner_net_income') + 1]).toBe(
+  it('asks Québec alone for the partner’s Québec income', () => {
+    expect(adapters.questions('CA-QC', 2025)).toContain(
       'partner_quebec_income',
     );
     expect(

@@ -87,7 +87,8 @@ export const ENGINE_NAMES: Record<AnswerField, readonly string[]> = {
   parent_of_a_child: ['ca/parent_of_a_child'],
   partner_net_income: ['ca/spouse_net_income_line_4'],
   partner_working_income: ['ca/cwb_spouse_working_income'],
-  partner_quebec_income: ['ca-qc/spouse_net_income_line_275'],
+  // Québec's own line: its adapter lists it in `answerNames`.
+  partner_quebec_income: [],
   // The children count is each province's own line: a jurisdiction that asks it lists it in `answerNames`.
   children: [],
   single_parent_child: ['ca/eligible_dependant_net_income_line_4'],
