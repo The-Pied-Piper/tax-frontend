@@ -19,6 +19,7 @@ const WORDS: Readonly<
   'Provincial or territorial credits': rows.provincialCredits,
   'Tax credits respecting the work premium': rows.quebecWorkPremium,
   'Solidarity Tax Credit': rows.quebecSolidarity,
+  'Refundable medical expense supplement': rows.medicalExpenseSupplement,
 };
 
 function rowOf(part: Benefit): BenefitRow {
