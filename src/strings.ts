@@ -489,6 +489,12 @@ export const strings = {
       invalid:
         'Enter your partner’s working income as an amount of zero or more.',
     },
+    // Asked only after Yes to the partner question above. Yes is sent as 1; unanswered counts as Yes.
+    partnerLivedWith: {
+      label: (taxYear: number) =>
+        `In ${String(taxYear)}, were you living with your partner, supporting them, or being supported by them?`,
+      hint: 'Answer No if you were not living with your spouse or common-law partner, supporting them, or being supported by them. For example, you may have lived apart because the relationship broke down, or for work or health reasons. It decides whether you can claim the amount for an eligible dependant, which needs this to be No. Leave blank to count it as Yes.',
+    },
     // Québec only: asked right after the partner's income, and needed before the answer can be worked out.
     partnerQuebecIncome: {
       label: (taxYear: number) =>
@@ -614,6 +620,10 @@ export const strings = {
       designatedChild: (yes: boolean) =>
         yes ? 'a dependent child' : 'no dependent child',
       parent: (yes: boolean) => (yes ? 'a parent' : 'not a parent'),
+      partnerLivedWith: (yes: boolean) =>
+        yes
+          ? 'living with, supporting or supported by your partner'
+          : 'not living with, supporting or supported by your partner',
       partnerNetIncome: (amount: string) => `partner’s income ${amount}`,
       partnerWorkingIncome: (amount: string) =>
         `partner’s working income ${amount}`,
