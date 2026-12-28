@@ -6,6 +6,7 @@
  */
 export const FORM_PAGE_OF: Readonly<Record<string, string>> = {
   'ca-on/on428': 'on428',
+  'ca-on/on428_tax': 'on428',
   'ca-on/on428_a': 'on428-a',
   'ca-ab/ab428': 'ab428',
   'ca-ab/ab428_credits': 'ab428',
