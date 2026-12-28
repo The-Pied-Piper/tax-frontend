@@ -38,8 +38,8 @@ const expected = [
   {
     salary: '30000',
     n: 30000,
-    takeHome: '$27,550.43',
-    takenOff: '$2,449.57',
+    takeHome: '$26,236.88',
+    takenOff: '$3,763.12',
   },
   {
     salary: '70000',

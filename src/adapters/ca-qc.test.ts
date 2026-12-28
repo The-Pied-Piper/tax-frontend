@@ -281,7 +281,7 @@ describe('Québec adapter, wording and help text', () => {
 
 describe('Québec adapter, advanced view wording', () => {
   const groups = caQcAdapter.adapt(r2025).advanced;
-  const schedule8 = groups.find((g) => g.form === 'ca/schedule_8');
+  const schedule8 = groups.find((g) => g.form === 'ca-qc/schedule_8');
 
   it('titles Schedule 8 for the Québec Pension Plan and links the Québec page', () => {
     expect(schedule8?.name).toBe(
@@ -314,7 +314,7 @@ describe('Québec adapter, advanced view wording', () => {
     };
     const fallback = caQcAdapter.adapt(noLabels);
     expect(fallback.rows).toEqual([]);
-    const s8 = fallback.advanced.find((g) => g.form === 'ca/schedule_8');
+    const s8 = fallback.advanced.find((g) => g.form === 'ca-qc/schedule_8');
     expect(s8?.name).toBe('Schedule 8: Québec Pension Plan Contributions');
     expect(s8?.page).toBe('schedule-8-qc');
   });

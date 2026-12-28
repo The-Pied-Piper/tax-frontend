@@ -73,7 +73,7 @@ export const t4: FormPageSpec = {
       example:
         'Take Ontario as the example. At this pay, the federal tax plus Ontario tax you owe for the year is {owed}.',
       figures: {
-        owed: result('$11,497.09', 'total_payable', 'ca-on/return'),
+        owed: result('$11,497.09', 'total_payable', 'ca/t1_tax_and_credits'),
       },
     },
   ],

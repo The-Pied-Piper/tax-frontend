@@ -49,9 +49,9 @@ const LABELS = {
 
 const GROUPS = strings.adapters.caQc.groups;
 
-/** The engine form key of Schedule 8, which Québec shares with the rest of Canada. */
-const SCHEDULE_8_FORM = 'ca/schedule_8';
-/** The page of the Québec Schedule 8 (QPP), not the Canada Pension Plan page the shared form key points at. */
+/** The engine form key of Québec's own Schedule 8. */
+const SCHEDULE_8_FORM = 'ca-qc/schedule_8';
+/** The page of the Québec Schedule 8 (QPP). */
 const SCHEDULE_8_QC_PAGE = 'schedule-8-qc';
 
 /**

@@ -21,6 +21,7 @@ const FIXED_IDS = [
   't4',
   't1',
   'schedule-8',
+  'schedule-8-qc',
   't2204',
   'schedule-6',
   'schedule-b',
@@ -71,6 +72,15 @@ describe('FORM_PAGE_OF', () => {
       'ca/t2204': 't2204',
       'ca/schedule_6': 'schedule-6',
       'ca-qc/tp1_schedule_f': 'schedule-f',
+      'ca-nb/nb428_tax': 'nb428',
+      'ca-mb/mb428_credits_part_2': 'mb428',
+      'ca-qc/tp1_credits_lines_350_to_361': 'tp1',
+      'ca/t1_employment_income': 't1',
+      'ca/t1_deductions_from_net_income': 't1',
+      'ca/t1_personal_amounts_copied_by_provinces': 't1',
+      'ca/t1_refund_or_balance_owing': 't1',
+      'ca-qc/schedule_6': 'schedule-6',
+      'ca-qc/schedule_8': 'schedule-8-qc',
     });
   });
 
@@ -82,10 +92,7 @@ describe('FORM_PAGE_OF', () => {
 
   // The T4 slip is read, not computed, so the service has no form of that
   // name and the advanced view has no heading for it to link from.
-  // The Quebec Schedule 8 page shares the engine form `ca/schedule_8` with the
-  // Canada Pension Plan page; telling the two apart by province is the
-  // calculator's job (#310), so no entry maps to it yet.
-  const NO_ENGINE_FORM = ['t4', 'schedule-8-qc'];
+  const NO_ENGINE_FORM = ['t4'];
 
   it('has an entry for every published page that has an engine form', () => {
     const targets = new Set(Object.values(FORM_PAGE_OF));

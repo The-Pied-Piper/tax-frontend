@@ -1,6 +1,7 @@
 import { figuresOf, type FormPageSpec } from '../formPage';
 
-const { result, printed } = figuresOf('ca-mb/mb428_credits');
+const { result } = figuresOf('ca-mb/mb428_credits');
+const part2 = figuresOf('ca-mb/mb428_credits_part_2');
 const main = figuresOf('ca-mb/mb428');
 const sheet = figuresOf('ca-mb/worksheet_mb428');
 
@@ -64,11 +65,11 @@ export const mb428: FormPageSpec = {
         'The basic amount, {cpp} for the main part of your pension plan payments and {ei} of EI payments add up to {total}. {rate} of that is {discount}.',
       figures: {
         basic: result('$15,780', 'mb428_basic_personal_amount_line_9'),
-        rate: printed('10.8%', '10.8% of line 51'),
+        rate: part2.printed('10.8%', '10.8% of line 51'),
         cpp: result('$3,291.75', 'mb428_cpp_contributions_line_19'),
         ei: result('$1,077.48', 'mb428_ei_premiums_line_21'),
-        total: result('$20,149.23', 'mb428_credits_total_line_51'),
-        discount: result('$2,176.12', 'mb428_credits_at_rate_line_53'),
+        total: part2.result('$20,149.23', 'mb428_credits_total_line_51'),
+        discount: part2.result('$2,176.12', 'mb428_credits_at_rate_line_53'),
       },
     },
     {

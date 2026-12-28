@@ -2,6 +2,10 @@ import { figuresOf, type FormPageSpec } from '../formPage';
 
 const income = figuresOf('ca/t1_taxable_income');
 const tax = figuresOf('ca/t1_tax_and_credits');
+const employment = figuresOf('ca/t1_employment_income');
+const deductions = figuresOf('ca/t1_deductions_from_net_income');
+const amounts = figuresOf('ca/t1_personal_amounts_copied_by_provinces');
+const balance = figuresOf('ca/t1_refund_or_balance_owing');
 
 /** The T1 return in plain words, in its two step groups. The figures are the 2025 form's, at a $70,000 salary. */
 export const t1: FormPageSpec = {
@@ -27,7 +31,7 @@ export const t1: FormPageSpec = {
       example:
         'Your pay plus other work income is {total}. Of that, {other} is other work income. Total income: {total}.',
       figures: {
-        other: income.result('$0', 'other_employment_income'),
+        other: employment.result('$0', 'other_employment_income'),
         total: income.result('$70,000', 'total_income'),
       },
     },
@@ -68,8 +72,8 @@ export const t1: FormPageSpec = {
       example:
         'The other amounts are {other}, so your taxable income is {taxable}.',
       figures: {
-        other: income.result('$0', 'deductions_from_net_income'),
-        taxable: income.result('$69,335', 'taxable_income'),
+        other: deductions.result('$0', 'deductions_from_net_income'),
+        taxable: deductions.result('$69,335', 'taxable_income'),
       },
     },
     {
@@ -107,10 +111,10 @@ export const t1: FormPageSpec = {
       example:
         'The amounts are {basic}, {cpp}, {ei} and {job}. They add up to {total}. {rate} of that is {discount}.',
       figures: {
-        basic: tax.result('$16,129', 'basic_personal_amount'),
+        basic: amounts.result('$16,129', 'basic_personal_amount'),
         cpp: tax.result('$3,291.75', 'cpp_base_contributions_line_86'),
         ei: tax.result('$1,077.48', 'ei_premiums_line_88'),
-        job: tax.result('$1,471', 'canada_employment_amount'),
+        job: amounts.result('$1,471', 'canada_employment_amount'),
         total: tax.result('$21,969.23', 'credit_amounts_line_98'),
         rate: tax.printed('14.5%', '14.5% of line 33500'),
         discount: tax.result('$3,185.54', 'credit_amounts_at_credit_rate'),
@@ -155,7 +159,7 @@ export const t1: FormPageSpec = {
         federal: tax.result('$7,585.64', 'federal_tax_after_credits'),
         ontario: tax.result('$3,911.45', 'provincial_tax_line_42800'),
         total: tax.result('$11,497.09', 'total_payable'),
-        refundable: tax.result('$0', 'total_credits'),
+        refundable: balance.result('$0', 'total_credits'),
       },
     },
   ],

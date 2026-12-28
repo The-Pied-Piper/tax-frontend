@@ -339,7 +339,7 @@ describe('generateSalaryPages link take-home figures (#184)', () => {
         expect(link.takeHome).not.toBe(ownTakeHome(dir, salary));
       }
     }
-  });
+  }, 20_000); // each page reads the saved answers' full traces, which are large since engine 0.11.1
 
   it('keeps hrefs exactly as before: /ca-on/<salary>/ for a page that is written', async () => {
     const { dir, written } = await buildPerSalary();

@@ -91,8 +91,8 @@ describe('the 25 written Ontario pages', () => {
       const text = pageOf(n).body.textContent;
       expect(text).toContain(`$${grouped}.${cents}`);
       expect(text).toContain('$16,213.75');
-      expect(text).toContain('15.91%');
-      expect(text).toContain('29.65%');
+      expect(text).toContain('23.16%');
+      expect(text).toContain('34.36%');
     }
   });
 

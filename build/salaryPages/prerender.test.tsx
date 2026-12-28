@@ -72,7 +72,7 @@ describe('renderSalaryApp (the static body of a salary page)', () => {
   });
 
   it.each([
-    [compute30000, '30000', '$27,550.43'],
+    [compute30000, '30000', '$26,236.88'],
     [compute150000, '150000', '$104,319.88'],
   ])(
     'has the real figure on the edge page for $%s',

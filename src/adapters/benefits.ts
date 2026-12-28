@@ -19,7 +19,6 @@ const WORDS: Readonly<
   'Net EI overpayment': rows.quebecEiOverpayment,
   'Canada workers benefit (CWB)': rows.canadaWorkersBenefit,
   'Provincial or territorial credits': rows.provincialCredits,
-  'Refundable medical expense supplement': rows.quebecMedicalSupplement,
   'Tax credits respecting the work premium': rows.quebecWorkPremium,
   'Solidarity Tax Credit': rows.quebecSolidarity,
 };

@@ -7,6 +7,7 @@ const wc201 = figuresOf('ca-qc/work_chart_201');
 const net = figuresOf('ca-qc/tp1_net_income');
 const wc401 = figuresOf('ca-qc/work_chart_401');
 const cred = figuresOf('ca-qc/tp1_credits');
+const credLines = figuresOf('ca-qc/tp1_credits_lines_350_to_361');
 const tax = figuresOf('ca-qc/tp1_tax');
 const tot = figuresOf('ca-qc/tp1_totals');
 
@@ -33,7 +34,7 @@ export const tp1: FormPageSpec = {
         'Your QPP contribution is {qpp}, which is {qppRate} of your pay between {qppStart} and {qppEnd}. Your QPIP premium is {qpip}, which is {qpipRate} of your pay.',
       figures: {
         qpp: inc.result('$4,256', 'tp1_qpp_contribution_line_98'),
-        qppRate: inc.result('6.4%', 'tp1_qpp_contribution_line_98'),
+        qppRate: u.result('6.4%', 'schedule_u_line_17_2'),
         qppStart: u.result(
           '$3,500',
           'schedule_u_personal_qpp_exemption_line_13',
@@ -143,7 +144,10 @@ export const tp1: FormPageSpec = {
       example:
         'Your total amount is {creditBase}. {creditRate} of that is {creditAmount}, so your credits come to {creditsTotal}.',
       figures: {
-        basic: cred.result('$18,571', 'tp1_basic_personal_amount_line_350'),
+        basic: credLines.result(
+          '$18,571',
+          'tp1_basic_personal_amount_line_350',
+        ),
         creditRate: cred.result('14%', 'tp1_line_377_1'),
         creditBase: cred.result('$18,571', 'tp1_line_377'),
         creditAmount: cred.result('$2,599.94', 'tp1_line_377_1'),

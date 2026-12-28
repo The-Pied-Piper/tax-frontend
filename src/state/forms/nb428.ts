@@ -1,6 +1,7 @@
 import { figuresOf, type FormPageSpec } from '../formPage';
 
-const { result, printed } = figuresOf('ca-nb/nb428');
+const { result } = figuresOf('ca-nb/nb428');
+const tax = figuresOf('ca-nb/nb428_tax');
 
 /** Form NB428 in plain words. The figures are the 2025 form's, at a $70,000 salary. */
 export const nb428: FormPageSpec = {
@@ -64,9 +65,9 @@ export const nb428: FormPageSpec = {
         basic: result('$13,396', 'basic_personal_amount'),
         cpp: result('$3,291.75', 'nb428_cpp_contributions_line_19'),
         ei: result('$1,077.48', 'nb428_ei_premiums_line_21'),
-        total: result('$17,765.23', 'nb428_credits_total_line_47'),
-        rate: printed('9.4%', '9.4% of line 47'),
-        discount: result('$1,669.93', 'nb428_credits_at_rate_line_49'),
+        total: tax.result('$17,765.23', 'nb428_credits_total_line_47'),
+        rate: tax.printed('9.4%', '9.4% of line 47'),
+        discount: tax.result('$1,669.93', 'nb428_credits_at_rate_line_49'),
       },
     },
     {
@@ -77,9 +78,12 @@ export const nb428: FormPageSpec = {
         'Now the form takes your credits away from your tax. The tax can go down to zero, but not below it. The form has more lines here, for tax on split income, a dividend tax credit, minimum tax and a foreign tax credit. We do not use them.',
       example: 'Your tax of {tax} less credits of {credits} leaves {after}.',
       figures: {
-        tax: result('$7,346.82', 'nb428_tax_before_credits_line_56'),
-        credits: result('$1,669.93', 'nb428_non_refundable_credits_line_53'),
-        after: result('$5,676.89', 'nb428_tax_line_67'),
+        tax: tax.result('$7,346.82', 'nb428_tax_before_credits_line_56'),
+        credits: tax.result(
+          '$1,669.93',
+          'nb428_non_refundable_credits_line_53',
+        ),
+        after: tax.result('$5,676.89', 'nb428_tax_line_67'),
       },
     },
     {
@@ -91,13 +95,16 @@ export const nb428: FormPageSpec = {
       example:
         'Your income is {over} over {threshold}. {rate} of that is {clawback}, which is more than {set}, and your income is over {limit}, so the reduction is {reduction}.',
       figures: {
-        limit: result('$48,653', 'low_income_reduction_single_income_limit'),
-        set: result('$802', 'nb428_low_income_reduction_line_80'),
-        threshold: result('$21,920', 'low_income_reduction_base_amount'),
-        over: result('$47,415', 'nb428_line_83'),
-        rate: printed('3%', '3% of line 83'),
-        clawback: result('$1,422.45', 'nb428_line_85'),
-        reduction: result('$0', 'nb428_line_86'),
+        limit: tax.result(
+          '$48,653',
+          'low_income_reduction_single_income_limit',
+        ),
+        set: tax.result('$802', 'nb428_low_income_reduction_line_80'),
+        threshold: tax.result('$21,920', 'low_income_reduction_base_amount'),
+        over: tax.result('$47,415', 'nb428_line_83'),
+        rate: tax.printed('3%', '3% of line 83'),
+        clawback: tax.result('$1,422.45', 'nb428_line_85'),
+        reduction: tax.result('$0', 'nb428_line_86'),
       },
     },
     {
@@ -109,9 +116,9 @@ export const nb428: FormPageSpec = {
       example:
         'Your tax after credits of {tax} less a reduction of {reduction} leaves your New Brunswick tax of {total}.',
       figures: {
-        tax: result('$5,676.89', 'nb428_tax_line_67'),
-        reduction: result('$0', 'nb428_line_86'),
-        total: result('$5,676.89', 'nb428_new_brunswick_tax_line_97'),
+        tax: tax.result('$5,676.89', 'nb428_tax_line_67'),
+        reduction: tax.result('$0', 'nb428_line_86'),
+        total: tax.result('$5,676.89', 'nb428_new_brunswick_tax_line_97'),
       },
     },
   ],
