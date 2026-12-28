@@ -504,6 +504,19 @@ export const strings = {
       hint: 'Children of yours, or of your spouse or common-law partner, who lived with you, were 18 or younger on December 31, and had no spouse of their own. The age rule differs a little by province. Count only children you can claim on your province or territory form. No one else can claim them. With a partner, only one of you can claim. In most provinces, a child you gave in the single parent question is not counted here, and a child you get the Children’s Special Allowance for is not counted either. Leave blank for none.',
       invalid: 'Enter a whole number of children, like 0, 1 or 2.',
     },
+    // Québec: two counts of children for the solidarity tax credit, which is paid on top of take-home.
+    solidarityChildren: {
+      label: (taxYear: number) =>
+        `How many children under 18 on December 31, ${String(taxYear)}, are not in shared custody?`,
+      hint: 'Count each child under 18 for whom you or your spouse or common-law partner received the Family Allowance, which Retraite Québec pays. Children in shared custody go in the next question. Used for the solidarity tax credit, which is paid on top of your take-home. Leave blank for none.',
+      invalid: 'Enter a whole number of children, like 0, 1 or 2.',
+    },
+    solidaritySharedCustody: {
+      label: (taxYear: number) =>
+        `How many children under 18 on December 31, ${String(taxYear)}, are in shared custody?`,
+      hint: 'Count each child under 18 for whom you or your spouse or common-law partner received the Family Allowance and who are in shared custody. Do not count them in the question above. Used for the solidarity tax credit, which is paid on top of your take-home. Leave blank for none.',
+      invalid: 'Enter a whole number of children, like 0, 1 or 2.',
+    },
     singleParentChild: {
       label: (taxYear: number) =>
         `Did a child under 18 live with you and depend on you in ${String(taxYear)}?`,
@@ -609,6 +622,14 @@ export const strings = {
         count === 1
           ? '1 dependent child'
           : `${String(count)} dependent children`,
+      solidarityChildren: (count: number) =>
+        count === 1
+          ? '1 child under 18, not in shared custody'
+          : `${String(count)} children under 18, not in shared custody`,
+      solidaritySharedCustodyChildren: (count: number) =>
+        count === 1
+          ? '1 child in shared custody'
+          : `${String(count)} children in shared custody`,
       singleParentChild: (yes: boolean) =>
         yes ? 'a dependent child lived with you' : 'no dependent child at home',
       rentMonths: (months: number) =>

@@ -22,6 +22,8 @@ const ALL = [
   'parent_of_a_child',
   'partner_working_income',
   'children',
+  'solidarity_children',
+  'solidarity_shared_custody_children',
   'single_parent_child',
 ] as const;
 
@@ -336,6 +338,48 @@ describe('family answers', () => {
     'children',
     'single_parent_child',
   ] as const;
+
+  const solidarity = [
+    'solidarity_children',
+    'solidarity_shared_custody_children',
+  ] as const;
+
+  it('reads the Québec solidarity children counts as whole numbers', () => {
+    expect(
+      readAnswers(
+        solidarity,
+        { solidarity_children: '2', solidarity_shared_custody_children: '1' },
+        2025,
+      ).used,
+    ).toEqual({
+      solidarity_children: 2,
+      solidarity_shared_custody_children: 1,
+    });
+  });
+
+  it('names a bad solidarity children count in its own words', () => {
+    expect(
+      readAnswers(
+        solidarity,
+        { solidarity_shared_custody_children: 'one' },
+        2025,
+      ).problems,
+    ).toEqual({
+      solidarity_shared_custody_children: copy.solidaritySharedCustody.invalid,
+    });
+  });
+
+  it('says the solidarity children counts in the based on line', () => {
+    expect(
+      basedOnParts({
+        solidarity_children: 2,
+        solidarity_shared_custody_children: 1,
+      }),
+    ).toEqual([
+      '2 children under 18, not in shared custody',
+      '1 child in shared custody',
+    ]);
+  });
 
   it('reads a partner loss with a minus sign, dollars as text, and whole children', () => {
     expect(

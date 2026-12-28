@@ -10,6 +10,8 @@ import {
   ELIGIBLE_DEPENDANT,
   PARTNER_QUEBEC_INCOME,
   SHARED_QUESTIONS,
+  SOLIDARITY_CHILDREN,
+  SOLIDARITY_SHARED_CUSTODY_CHILDREN,
 } from './questions';
 import { advancedGroups, fallbackResult, responseUnit } from './fallback';
 import type {
@@ -106,6 +108,8 @@ export const caQcAdapter: JurisdictionAdapter = {
     PARTNER_QUEBEC_INCOME,
     ELIGIBLE_DEPENDANT,
     DESIGNATED_CHILD,
+    SOLIDARITY_CHILDREN,
+    SOLIDARITY_SHARED_CUSTODY_CHILDREN,
   ],
   // The Québec Pension Plan has no stop at 70, so only turning 18 needs the month.
   birthMonthAges: [18],

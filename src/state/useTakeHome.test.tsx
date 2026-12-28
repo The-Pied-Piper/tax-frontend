@@ -486,6 +486,27 @@ describe('useTakeHome optional answers', () => {
     ]);
   });
 
+  it('sends Québec’s two solidarity children counts to their own engine lines', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setJurisdictionCode('CA-QC');
+    });
+    act(() => {
+      hook.result.current.setAnswer('solidarity_children', '2');
+      hook.result.current.setAnswer('solidarity_shared_custody_children', '1');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    expect(computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers).toEqual([
+      { name: 'ca-qc/solidarity_children', value: '2' },
+      { name: 'ca-qc/solidarity_shared_custody_children', value: '1' },
+    ]);
+  });
+
   it("names Manitoba's months of rent as its own line, not British Columbia's", async () => {
     const { hook, computeTakeHomeCalculation } = await load();
     act(() => {

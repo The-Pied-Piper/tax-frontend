@@ -175,6 +175,20 @@ export function questionViews(
           hint: copy.children.hint,
           maxLength: 2,
         };
+      case 'solidarity_children':
+        return {
+          ...common,
+          label: copy.solidarityChildren.label(taxYear),
+          hint: copy.solidarityChildren.hint,
+          maxLength: 2,
+        };
+      case 'solidarity_shared_custody_children':
+        return {
+          ...common,
+          label: copy.solidaritySharedCustody.label(taxYear),
+          hint: copy.solidaritySharedCustody.hint,
+          maxLength: 2,
+        };
       case 'single_parent_child':
         return {
           ...common,
