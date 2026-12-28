@@ -497,14 +497,15 @@ export const strings = {
     // Québec: two counts of children for the solidarity tax credit, which is paid on top of take-home.
     solidarityChildren: {
       label: (taxYear: number) =>
-        `How many children under 18 lived with you in ${String(taxYear)}, not shared with another parent?`,
-      hint: 'Children of yours, or of your spouse or common-law partner, who were under 18 on December 31 and lived with you all the time, or most of the time if you do not share custody. Do not count a child in the next question. Used for the solidarity tax credit, which is paid on top of your take-home. Leave blank for none.',
+        `How many children under 18 on December 31, ${String(taxYear)}, did you or your spouse get the Family Allowance for, not in shared custody?`,
+      hint: 'The Family Allowance is paid by Retraite Québec. Count each child under 18 for whom you or your spouse or common-law partner got it for December, unless Retraite Québec treats it as shared custody (count those in the next question). Used for the solidarity tax credit, which is paid on top of your take-home. Leave blank for none.',
       invalid: 'Enter a whole number of children, like 0, 1 or 2.',
     },
     solidaritySharedCustody: {
       label: (taxYear: number) =>
-        `How many children under 18 were in shared custody in ${String(taxYear)}?`,
-      hint: 'Children under 18 on December 31 who lived with you part of the time and with their other parent the rest of the time, in an arrangement where each of you has them about equally. Do not count them in the question above. Used for the solidarity tax credit, which is paid on top of your take-home. Leave blank for none.',
+        `How many children under 18 on December 31, ${String(taxYear)}, are in shared custody for the Family Allowance?`,
+      hint: 'Count each child under 18 for whom the Family Allowance for December is paid under Retraite Québec’s shared custody rules, where the child lives with each parent part of the time. Do not count them in the question above. The credit for these children is half as much. Used for the solidarity tax credit, which is paid on top of your take-home. Leave blank for none.',
+      invalid: 'Enter a whole number of children, like 0, 1 or 2.',
     },
     singleParentChild: {
       label: (taxYear: number) =>

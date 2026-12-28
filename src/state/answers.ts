@@ -90,9 +90,12 @@ function readOne(
     case 'children':
       return value === null ? { problem: copy.children.invalid } : { value };
     case 'solidarity_children':
-    case 'solidarity_shared_custody_children':
       return value === null
         ? { problem: copy.solidarityChildren.invalid }
+        : { value };
+    case 'solidarity_shared_custody_children':
+      return value === null
+        ? { problem: copy.solidaritySharedCustody.invalid }
         : { value };
     case 'birth_year':
       if (value === null || !FOUR_DIGITS.test(text.trim())) {

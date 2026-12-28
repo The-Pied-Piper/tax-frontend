@@ -339,7 +339,7 @@ describe('solidarity children answers', () => {
         .problems,
     ).toEqual({
       solidarity_shared_custody_children:
-        strings.optionalQuestions.solidarityChildren.invalid,
+        strings.optionalQuestions.solidaritySharedCustody.invalid,
     });
   });
 });
