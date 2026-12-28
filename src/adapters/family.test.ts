@@ -21,6 +21,30 @@ describe('family questions by place', () => {
     }
   });
 
+  it('sends Québec’s two solidarity child counts to their own lines', () => {
+    for (const year of [2025, 2026]) {
+      expect(adapters.questions('CA-QC', year)).toEqual(
+        expect.arrayContaining([
+          'solidarity_children',
+          'solidarity_shared_custody_children',
+        ]),
+      );
+      expect(
+        adapters.answerNames('CA-QC', year, 'solidarity_children'),
+      ).toEqual(['ca-qc/solidarity_children']);
+      expect(
+        adapters.answerNames(
+          'CA-QC',
+          year,
+          'solidarity_shared_custody_children',
+        ),
+      ).toEqual(['ca-qc/solidarity_shared_custody_children']);
+    }
+    expect(adapters.questions('CA-ON', 2025)).not.toContain(
+      'solidarity_children',
+    );
+  });
+
   it('sends the partner’s working income to Québec’s own line', () => {
     expect(
       adapters.answerNames('CA-QC', 2025, 'partner_working_income'),

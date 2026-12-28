@@ -17,6 +17,9 @@ export const PARTNER_NET_INCOME = 'partner_net_income' satisfies AnswerField;
 export const PARTNER_WORKING_INCOME =
   'partner_working_income' satisfies AnswerField;
 export const CHILDREN = 'children' satisfies AnswerField;
+export const SOLIDARITY_CHILDREN = 'solidarity_children' satisfies AnswerField;
+export const SOLIDARITY_SHARED_CUSTODY_CHILDREN =
+  'solidarity_shared_custody_children' satisfies AnswerField;
 export const SINGLE_PARENT_CHILD = 'single_parent_child' satisfies AnswerField;
 export const ELIGIBLE_DEPENDANT = 'eligible_dependant' satisfies AnswerField;
 export const DESIGNATED_CHILD = 'designated_child' satisfies AnswerField;
@@ -81,6 +84,10 @@ export const ENGINE_NAMES: Record<AnswerField, readonly string[]> = {
   partner_working_income: ['ca/cwb_spouse_working_income'],
   // The children count is each province's own line: a jurisdiction that asks it lists it in `answerNames`.
   children: [],
+  solidarity_children: ['ca-qc/solidarity_children'],
+  solidarity_shared_custody_children: [
+    'ca-qc/solidarity_shared_custody_children',
+  ],
   single_parent_child: ['ca/eligible_dependant_net_income_line_4'],
   eligible_dependant: ['ca-qc/cwb_eligible_dependant_line_38100'],
   designated_child: ['ca-qc/schedule_p_designated_child_line_50'],

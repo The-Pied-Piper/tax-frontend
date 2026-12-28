@@ -89,6 +89,11 @@ function readOne(
       return readSignedDollars(text);
     case 'children':
       return value === null ? { problem: copy.children.invalid } : { value };
+    case 'solidarity_children':
+    case 'solidarity_shared_custody_children':
+      return value === null
+        ? { problem: copy.solidarityChildren.invalid }
+        : { value };
     case 'birth_year':
       if (value === null || !FOUR_DIGITS.test(text.trim())) {
         return { problem: copy.birthYear.invalid };
@@ -186,6 +191,14 @@ export function basedOnParts(used: UsedAnswers): string[] {
       words.partnerWorkingIncome(shownDollars(used.partner_working_income)),
     );
   if (used.children !== undefined) parts.push(words.children(used.children));
+  if (used.solidarity_children !== undefined)
+    parts.push(words.solidarityChildren(used.solidarity_children));
+  if (used.solidarity_shared_custody_children !== undefined)
+    parts.push(
+      words.solidaritySharedCustodyChildren(
+        used.solidarity_shared_custody_children,
+      ),
+    );
   if (used.single_parent_child !== undefined)
     parts.push(words.singleParentChild(used.single_parent_child === 1));
   if (used.eligible_dependant !== undefined)

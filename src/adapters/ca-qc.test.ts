@@ -33,6 +33,8 @@ describe('Québec adapter', () => {
         'single_parent_child',
         'eligible_dependant',
         'designated_child',
+        'solidarity_children',
+        'solidarity_shared_custody_children',
       ]);
     }
   });

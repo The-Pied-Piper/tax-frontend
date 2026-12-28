@@ -22,6 +22,8 @@ const ALL = [
   'parent_of_a_child',
   'partner_working_income',
   'children',
+  'solidarity_children',
+  'solidarity_shared_custody_children',
   'single_parent_child',
 ] as const;
 
@@ -310,6 +312,35 @@ describe('requestAnswers', () => {
     expect(requestAnswers(ALL, { months_rent_paid: 0 }, namesOf)).toEqual([
       { name: 'n/months_rent_paid', value: '0' },
     ]);
+  });
+});
+
+describe('solidarity children answers', () => {
+  it('reads whole counts, names a bad one, and says them in the based on line', () => {
+    const asked = [
+      'solidarity_children',
+      'solidarity_shared_custody_children',
+    ] as const;
+    const read = readAnswers(
+      asked,
+      { solidarity_children: '2', solidarity_shared_custody_children: '1' },
+      2025,
+    );
+    expect(read.used).toEqual({
+      solidarity_children: 2,
+      solidarity_shared_custody_children: 1,
+    });
+    expect(basedOnParts(read.used)).toEqual([
+      '2 children under 18 at home',
+      '1 child in shared custody',
+    ]);
+    expect(
+      readAnswers(asked, { solidarity_shared_custody_children: 'one' }, 2025)
+        .problems,
+    ).toEqual({
+      solidarity_shared_custody_children:
+        strings.optionalQuestions.solidarityChildren.invalid,
+    });
   });
 });
 
