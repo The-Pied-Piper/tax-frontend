@@ -151,6 +151,7 @@ export type AnswerField =
   | 'parent_of_a_child'
   | 'partner_net_income'
   | 'partner_working_income'
+  | 'partner_quebec_income'
   | 'children'
   | 'solidarity_children'
   | 'solidarity_shared_custody_children'

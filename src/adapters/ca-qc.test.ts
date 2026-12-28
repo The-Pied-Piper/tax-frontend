@@ -31,6 +31,7 @@ describe('Québec adapter', () => {
         'partner_working_income',
         'parent_of_a_child',
         'single_parent_child',
+        'partner_quebec_income',
         'eligible_dependant',
         'designated_child',
         'solidarity_children',

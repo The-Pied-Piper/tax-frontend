@@ -430,6 +430,41 @@ describe('useTakeHome optional answers', () => {
     ]);
   });
 
+  it('holds a Québec request with a partner until the partner’s Québec income is given, then sends it', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setJurisdictionCode('CA-QC');
+    });
+    expect(fields(hook)).not.toContain('partner_quebec_income');
+    act(() => {
+      hook.result.current.setAnswer('spouse_or_partner', '1');
+    });
+    expect(fields(hook)).toContain('partner_quebec_income');
+    act(() => {
+      hook.result.current.submit();
+    });
+    expect(computeTakeHomeCalculation).not.toHaveBeenCalled();
+    expect(
+      hook.result.current.questions.find(
+        (q) => q.field === 'partner_quebec_income',
+      )?.problem,
+    ).toBe(strings.optionalQuestions.requiredBox);
+    act(() => {
+      hook.result.current.setAnswer('partner_quebec_income', '12000');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    expect(computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers).toEqual([
+      { name: 'ca/spouse_or_common_law_partner_on_december_31', value: '1' },
+      { name: 'ca/spouse_net_income_line_4', value: '0' },
+      { name: 'ca-qc/spouse_net_income_line_275', value: '12000' },
+    ]);
+  });
+
   it('asks Québec its two child questions and sends 1 for yes and 0 for no', async () => {
     const { hook, computeTakeHomeCalculation } = await load();
     act(() => {

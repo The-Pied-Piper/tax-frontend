@@ -1,4 +1,9 @@
-import { SENT_FOR_YES, SENT_WHEN_BLANK, type AnswerField } from '../adapters';
+import {
+  REQUIRED_WHEN_ASKED,
+  SENT_FOR_YES,
+  SENT_WHEN_BLANK,
+  type AnswerField,
+} from '../adapters';
 import type { Answer } from '../api';
 import { groupThousands, withUnit } from '../money/format';
 import {
@@ -18,7 +23,8 @@ export type MoneyField =
   | 'school_taxes_paid'
   | 'homeowner_credit_advance'
   | 'partner_net_income'
-  | 'partner_working_income';
+  | 'partner_working_income'
+  | 'partner_quebec_income';
 
 /**
  * The answers that go in the request, only for boxes that were filled in:
@@ -85,6 +91,12 @@ function readOne(
         ? { problem: copy.partnerWorkingIncome.invalid }
         : read;
     }
+    case 'partner_quebec_income': {
+      const read = readDollars(text);
+      return 'problem' in read
+        ? { problem: copy.partnerQuebecIncome.invalid }
+        : read;
+    }
     case 'partner_net_income':
       return readSignedDollars(text);
     case 'children':
@@ -148,7 +160,12 @@ export function readAnswers(
   const problems: AnswerProblems = {};
   for (const field of asked) {
     const text = texts[field];
-    if (text === undefined || text.trim() === '') continue;
+    if (text === undefined || text.trim() === '') {
+      // The engine refuses a blank here, so the box is asked for before anything is sent.
+      if (REQUIRED_WHEN_ASKED.includes(field))
+        problems[field] = strings.optionalQuestions.requiredBox;
+      continue;
+    }
     const read = readOne(field, text, taxYear);
     if ('problem' in read) problems[field] = read.problem;
     else Object.assign(used, { [field]: read.value });
@@ -192,6 +209,10 @@ export function basedOnParts(used: UsedAnswers): string[] {
   if (used.partner_working_income !== undefined)
     parts.push(
       words.partnerWorkingIncome(shownDollars(used.partner_working_income)),
+    );
+  if (used.partner_quebec_income !== undefined)
+    parts.push(
+      words.partnerQuebecIncome(shownDollars(used.partner_quebec_income)),
     );
   if (used.children !== undefined) parts.push(words.children(used.children));
   if (used.solidarity_children !== undefined)

@@ -315,6 +315,22 @@ describe('requestAnswers', () => {
   });
 });
 
+describe('Québec partner income', () => {
+  it('is required: a blank box is a problem, a negative or a word is too, an amount is read', () => {
+    const asked = ['partner_quebec_income'] as const;
+    const copy = strings.optionalQuestions;
+    expect(readAnswers(asked, {}, 2025).problems).toEqual({
+      partner_quebec_income: copy.requiredBox,
+    });
+    expect(
+      readAnswers(asked, { partner_quebec_income: '-5' }, 2025).problems,
+    ).toEqual({ partner_quebec_income: copy.partnerQuebecIncome.invalid });
+    expect(
+      readAnswers(asked, { partner_quebec_income: '1200.50' }, 2025),
+    ).toEqual({ used: { partner_quebec_income: '1200.50' }, problems: {} });
+  });
+});
+
 describe('family answers', () => {
   const asked = [
     'partner_net_income',
