@@ -325,6 +325,15 @@ describe('generateSalaryPages link take-home figures (#184)', () => {
 
   it('gives every link on every written page the linked page take_home, and never the page own', async () => {
     const { dir, written } = await buildPerSalary();
+    // Each page's data block holds the whole saved answer, so read each page once.
+    const takeHomes = new Map<string, string>();
+    const takeHomeOf = (salary: string) => {
+      const known = takeHomes.get(salary);
+      if (known !== undefined) return known;
+      const own = ownTakeHome(dir, salary);
+      takeHomes.set(salary, own);
+      return own;
+    };
     for (const file of written) {
       const { links, salary } = dataOf(dir, file);
       const all = [
@@ -334,12 +343,12 @@ describe('generateSalaryPages link take-home figures (#184)', () => {
       ].flatMap((l) => (l ? [l] : []));
       for (const link of all) {
         expect(link.takeHome, `${file} -> ${link.salary}`).toBe(
-          ownTakeHome(dir, link.salary),
+          takeHomeOf(link.salary),
         );
-        expect(link.takeHome).not.toBe(ownTakeHome(dir, salary));
+        expect(link.takeHome).not.toBe(takeHomeOf(salary));
       }
     }
-  }, 20_000); // each page reads the saved answers' full traces, which are large since engine 0.11.1
+  });
 
   it('keeps hrefs exactly as before: /ca-on/<salary>/ for a page that is written', async () => {
     const { dir, written } = await buildPerSalary();
