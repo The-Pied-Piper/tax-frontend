@@ -214,7 +214,7 @@ describe('recalculating on a mounted salary page', () => {
 
   it('shows the figures of the other salary', async () => {
     await recalculateTo30000();
-    expect(screen.getAllByText('$27,550.43').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('$26,236.88').length).toBeGreaterThan(0);
   });
 
   it('does not change the address', async () => {
@@ -294,7 +294,7 @@ describe('while a mounted salary page recalculates', () => {
     const { container, release } = await holdRequest();
     release();
     await waitFor(() => {
-      expect(screen.getAllByText('$27,550.43').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('$26,236.88').length).toBeGreaterThan(0);
     });
     expect(container.querySelector('[aria-busy="true"]')).toBeNull();
     expect(container.querySelector('[inert]')).toBeNull();

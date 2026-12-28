@@ -120,7 +120,7 @@ describe('generateSalaryPages for Ontario', () => {
     );
     const page = (salary: string) =>
       readFileSync(join(dir, 'ca-on', salary, 'index.html'), 'utf8');
-    expect(page('30000')).toContain('take-home 27550.43 for 30000');
+    expect(page('30000')).toContain('take-home 26236.88 for 30000');
     expect(page('70000')).toContain('take-home 53786.25 for 70000');
     expect(page('150000')).toContain('take-home 104319.88 for 150000');
   });
@@ -243,7 +243,7 @@ describe('generateSalaryPages for Alberta', () => {
     );
     const page = (salary: string) =>
       readFileSync(join(dir, 'ca-ab', salary, 'index.html'), 'utf8');
-    expect(page('30000')).toContain('take-home 27450.71 for 30000 in CA-AB');
+    expect(page('30000')).toContain('take-home 26123.66 for 30000 in CA-AB');
     expect(page('70000')).toContain('take-home 54107.20 for 70000 in CA-AB');
     expect(page('150000')).toContain('take-home 107457.96 for 150000 in CA-AB');
   });

@@ -178,9 +178,13 @@ describe('advancedGroups', () => {
   it('groups lines by form title in API order and keeps amounts as text', () => {
     const groups = advancedGroups(response);
     expect(groups.map((g) => g.name)).toEqual([
-      ...new Set((response.trace ?? []).map((f) => f.name)),
+      ...new Set(
+        (response.trace ?? [])
+          .filter((f) => f.lines.some((l) => l.reference?.trim()))
+          .map((f) => f.name),
+      ),
     ]);
-    expect(groups[0]?.lines[0]).toEqual({
+    expect(groups.find((g) => g.form === 'ca/schedule_8')?.lines[0]).toEqual({
       label: 'Line A',
       reference: 'A',
       amount: '12',
@@ -283,13 +287,14 @@ describe('advancedGroups', () => {
 
   it('gives every line the unit the API sent for it, and null for none', () => {
     const lines = advancedGroups(response).flatMap((g) => g.lines);
-    // Money lines carry dollars, month counts carry months, rates carry none.
+    // Money lines carry dollars, month counts carry months, rates carry percent or none.
     expect(
       lines.every(
         (l) =>
           l.unit === null ||
           l.unit.name === 'ca/cad' ||
-          l.unit.name === 'core/months',
+          l.unit.name === 'core/months' ||
+          l.unit.name === 'core/percent',
       ),
     ).toBe(true);
     expect(

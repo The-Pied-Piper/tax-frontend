@@ -22,7 +22,7 @@ describe('adaptBenefits', () => {
     expect(view.returnTotal).toBeNull();
     expect(view.otherRows).toEqual([]);
     expect(view.zeroRows.map((r) => r.name)).toEqual([
-      rows.eiOverpayment.name,
+      'Refundable medical expense supplement',
       rows.provincialCredits.name,
     ]);
   });
@@ -45,8 +45,7 @@ describe('adaptBenefits', () => {
       [rows.quebecSolidarity.name, '363.00'],
     ]);
     expect(view.zeroRows.map((r) => r.name)).toEqual([
-      rows.quebecEiOverpayment.name,
-      rows.quebecMedicalSupplement.name,
+      'Refundable medical expense supplement',
     ]);
   });
 

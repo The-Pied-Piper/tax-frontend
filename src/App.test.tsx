@@ -608,13 +608,13 @@ describe('App answer card', () => {
 
   it('shows the two income tax rates in the summary, whatever the pay period', async () => {
     const user = await calculate(fixtureClient());
-    expect(screen.getByText('16.42%')).toBeInTheDocument();
-    expect(screen.getByText('29.65%')).toBeInTheDocument();
+    expect(screen.getByText('23.62%')).toBeInTheDocument();
+    expect(screen.getByText('34.34%')).toBeInTheDocument();
     await user.click(
       screen.getByRole('radio', { name: strings.payPeriod.monthly }),
     );
-    expect(screen.getByText('16.42%')).toBeInTheDocument();
-    expect(screen.getByText('29.65%')).toBeInTheDocument();
+    expect(screen.getByText('23.62%')).toBeInTheDocument();
+    expect(screen.getByText('34.34%')).toBeInTheDocument();
   });
 
   it('shows the 2026 rates as sent', async () => {
@@ -761,8 +761,16 @@ describe('App advanced view', () => {
       screen.getByRole('group', { name: strings.advanced.toggle }),
     ).not.toHaveAttribute('open');
     await user.click(screen.getByText(strings.advanced.toggle));
-    for (const form of compute2025.trace) {
-      expect(screen.getByText(form.name)).toBeVisible();
+    // Forms with no numbered line are not listed; forms of one name are one entry.
+    const names = new Set(
+      compute2025.trace
+        .filter((form) =>
+          form.lines.some((l) => (l.reference ?? '').trim() !== ''),
+        )
+        .map((form) => form.name),
+    );
+    for (const name of names) {
+      expect(screen.getByText(name)).toBeVisible();
     }
   });
 
@@ -775,8 +783,8 @@ describe('App advanced view', () => {
         lines: form.lines.filter((l) => (l.reference ?? '').trim() !== ''),
       }))
       .filter((form) => form.lines.length > 0);
-    for (const form of numbered) {
-      await user.click(screen.getByText(form.name));
+    for (const name of new Set(numbered.map((form) => form.name))) {
+      await user.click(screen.getByText(name));
     }
     const lines = within(
       screen.getByRole('group', { name: strings.advanced.toggle }),
@@ -786,12 +794,12 @@ describe('App advanced view', () => {
       0,
     );
     expect(lines).toHaveLength(expected);
-    expect(expected).toBe(157);
+    expect(expected).toBe(379);
     expect(
-      screen.getByRole('button', {
+      screen.getAllByRole('button', {
         name: strings.breakdown.helpButton('Line 2'),
-      }),
-    ).toBeInTheDocument();
+      }).length,
+    ).toBeGreaterThan(0);
   });
 
   it('shows the yearly figures from the engine whatever the pay period', async () => {

@@ -54,7 +54,7 @@ export const schedule6: FormPageSpec = {
         'Your income is {income}, which is {over} over {threshold}. {rate} of that is {cut}. {basic} less {cut} is below zero, so the benefit is {benefit}.',
       figures: {
         threshold: result('$26,855', 'cwb_reduction_threshold'),
-        rate: printed('15%', '15% of line 25'),
+        rate: printed('15%', '(15%) of line 25'),
         income: result('$69,335', 'adjusted_family_net_income'),
         over: result('$42,480', 'cwb_net_income_over_base_amount'),
         cut: result('$6,372', 'cwb_reduction_line_27'),

@@ -1,6 +1,6 @@
 import { figuresOf, type FormPageSpec } from '../formPage';
 
-const { result, printed } = figuresOf('ca/schedule_8');
+const { result, printed } = figuresOf('ca-qc/schedule_8');
 
 /** Schedule 8 for Québec (5005-S8) in plain words. The figures are the 2025 form's, at a $70,000 salary. */
 export const schedule8Qc: FormPageSpec = {

@@ -698,11 +698,6 @@ export const strings = {
         claimed:
           'Claimed on your province or territory credit form, filed with your return',
       },
-      quebecMedicalSupplement: {
-        name: 'Québec medical expense supplement',
-        claimed:
-          'Claimed with a worksheet, only if you claimed medical expenses',
-      },
       quebecWorkPremium: {
         name: 'Québec work premium',
         claimed:

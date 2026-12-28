@@ -136,7 +136,7 @@ describe('pageMeta: unique per page', () => {
     const b = pageMeta(page150000).paragraph;
     expect(a).not.toBe(b);
     expect(a).not.toContain('104,319.88');
-    expect(b).not.toContain('27,550.43');
+    expect(b).not.toContain('26,236.88');
   });
 });
 

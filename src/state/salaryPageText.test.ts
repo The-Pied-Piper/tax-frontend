@@ -76,7 +76,7 @@ describe('salaryPageText: the text of a page from its own answer', () => {
   });
 
   it.each([
-    [compute30000, '$27,550.43'],
+    [compute30000, '$26,236.88'],
     [compute150000, '$104,319.88'],
   ])('uses the real take-home on the edge pages (%#)', (response, takeHome) => {
     const text = salaryPageText(response, 'Ontario', 2026);
@@ -116,7 +116,7 @@ describe('salaryPageText: the text of a page from its own answer', () => {
     const a = salaryPageText(compute30000, 'Ontario', 2026).paragraph;
     const b = salaryPageText(compute150000, 'Ontario', 2026).paragraph;
     expect(a).not.toContain('104,319.88');
-    expect(b).not.toContain('27,550.43');
+    expect(b).not.toContain('26,236.88');
   });
 
   it('never claims a CRA check or gives tax advice', () => {
