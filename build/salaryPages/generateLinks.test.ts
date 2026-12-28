@@ -305,8 +305,16 @@ async function buildPerSalary() {
   return { dir, ...result };
 }
 
-const ownTakeHome = (dir: string, salary: string) =>
-  dataOf(dir, `ca-on/${salary}/index.html`).response.take_home;
+// Each page's data block holds the whole saved answer, so a page is read once per folder.
+const takeHomes = new Map<string, string>();
+const ownTakeHome = (dir: string, salary: string) => {
+  const key = `${dir}/${salary}`;
+  const known = takeHomes.get(key);
+  if (known !== undefined) return known;
+  const own = dataOf(dir, `ca-on/${salary}/index.html`).response.take_home;
+  takeHomes.set(key, own);
+  return own;
+};
 
 describe('generateSalaryPages link take-home figures (#184)', () => {
   it('gives the previous, next and other links of a middle page the take_home of the page each points to', async () => {
@@ -325,15 +333,6 @@ describe('generateSalaryPages link take-home figures (#184)', () => {
 
   it('gives every link on every written page the linked page take_home, and never the page own', async () => {
     const { dir, written } = await buildPerSalary();
-    // Each page's data block holds the whole saved answer, so read each page once.
-    const takeHomes = new Map<string, string>();
-    const takeHomeOf = (salary: string) => {
-      const known = takeHomes.get(salary);
-      if (known !== undefined) return known;
-      const own = ownTakeHome(dir, salary);
-      takeHomes.set(salary, own);
-      return own;
-    };
     for (const file of written) {
       const { links, salary } = dataOf(dir, file);
       const all = [
@@ -343,9 +342,9 @@ describe('generateSalaryPages link take-home figures (#184)', () => {
       ].flatMap((l) => (l ? [l] : []));
       for (const link of all) {
         expect(link.takeHome, `${file} -> ${link.salary}`).toBe(
-          takeHomeOf(link.salary),
+          ownTakeHome(dir, link.salary),
         );
-        expect(link.takeHome).not.toBe(takeHomeOf(salary));
+        expect(link.takeHome).not.toBe(ownTakeHome(dir, salary));
       }
     }
   });
