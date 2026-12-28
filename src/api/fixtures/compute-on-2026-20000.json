@@ -2578,68 +2578,6 @@
           "text": "No value given, so the form's default gives CA$0.00."
         },
         {
-          "label": "on428_qualifying_food_donations_line_87",
-          "name": null,
-          "reference": "87 box A",
-          "amount": "0",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "No value given, so the form's default gives CA$0.00."
-        },
-        {
-          "label": "on428_attendant_care_federal_limit_applied_line_36",
-          "name": null,
-          "reference": null,
-          "amount": "0",
-          "unit": null,
-          "text": "Left blank, taken as 0."
-        },
-        {
-          "label": "on428_attendant_care_federal_limit_applied_checked_line_36",
-          "name": null,
-          "reference": null,
-          "amount": "0",
-          "unit": null,
-          "text": "On428 attendant care federal limit applied line 36 (0), a yes or no answer of 0 or 1."
-        },
-        {
-          "label": "on428_year_of_death_line_36",
-          "name": null,
-          "reference": null,
-          "amount": "0",
-          "unit": null,
-          "text": "Left blank, taken as 0."
-        },
-        {
-          "label": "on428_year_of_death_checked_line_36",
-          "name": null,
-          "reference": null,
-          "amount": "0",
-          "unit": null,
-          "text": "On428 year of death line 36 (0), a yes or no answer of 0 or 1."
-        },
-        {
-          "label": "on428_farmers_food_donation_credit_line_87",
-          "name": "Community food program donation tax credit for farmers",
-          "reference": "87 box B",
-          "amount": "0.00",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "25% of line 87 box A (CA$0.00) gives CA$0.00 (rounded to the nearest cent)."
-        },
-        {
           "label": "basic_personal_amount",
           "name": "Basic personal amount",
           "reference": "9",
@@ -2653,21 +2591,6 @@
             "as_percentage": false
           },
           "text": "Credit amount of 12989.00 (rounded to the nearest cent)."
-        },
-        {
-          "label": "on428_basic_reduction_line_74",
-          "name": "Basic reduction",
-          "reference": "74",
-          "amount": "300.00",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "Credit amount of 300.00 (rounded to the nearest cent)."
         },
         {
           "label": "on428_pension_income_amount_maximum",
@@ -2751,6 +2674,375 @@
             "as_percentage": false
           },
           "text": "Line 25 of Schedule 8 (CA$816.75) gives CA$816.75."
+        },
+        {
+          "label": "on428_ei_credit_amount_line_21",
+          "name": "Employment insurance premiums",
+          "reference": "21",
+          "amount": "326.00",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "Line 16 of T2204 (CA$326.00) gives CA$326.00."
+        },
+        {
+          "label": "on428_taxable_income_line_1",
+          "name": null,
+          "reference": "1",
+          "amount": "19835.00",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "Line 26000 of T1 Income Tax and Benefit Return (CA$19835.00) gives CA$19835.00."
+        },
+        {
+          "label": "on428_bracket_lower_bound_line_3",
+          "name": null,
+          "reference": "3",
+          "amount": "0.00",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "Line 1 (CA$19835.00) falls in the bracket that starts at CA$0.00."
+        },
+        {
+          "label": "on428_bracket_column_rate_line_5",
+          "name": "Rate",
+          "reference": "5",
+          "amount": "0.0505",
+          "unit": null,
+          "text": "Line 1 (CA$19835.00) falls in a bracket with the rate 5.05%."
+        },
+        {
+          "label": "on428_tax_at_column_start_line_7",
+          "name": null,
+          "reference": "7",
+          "amount": "0.00",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "Line 1 (CA$19835.00) falls in a bracket with CA$0.00 of tax on the income below it."
+        },
+        {
+          "label": "worksheet_on428_age_amount_net_income_line_2",
+          "name": "Worksheet ON428 age amount line 2: amount from line 23600",
+          "reference": null,
+          "amount": "19835.00",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "Line 23600 of T1 Income Tax and Benefit Return (CA$19835.00) gives CA$19835.00."
+        },
+        {
+          "label": "on428_taxable_income_over_lower_bound_line_4",
+          "name": null,
+          "reference": "4",
+          "amount": "19835.00",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "Line 1 (CA$19835.00) less line 3 (CA$0.00), not below 0, gives CA$19835.00 (rounded to the nearest cent)."
+        },
+        {
+          "label": "on428_excess_times_column_rate_line_6",
+          "name": null,
+          "reference": "6",
+          "amount": "1001.67",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "Line 5 (5.05%) of line 4 (CA$19835.00) gives CA$1001.67 (rounded to the nearest cent)."
+        },
+        {
+          "label": "worksheet_on428_age_amount_line_4",
+          "name": "Worksheet ON428 age amount line 4",
+          "reference": null,
+          "amount": "0.00",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "\"Worksheet ON428 age amount line 2: amount from line 23600\" (CA$19835.00) less \"Worksheet ON428 age amount line 3: income threshold\" (CA$47210.00), not below 0, gives CA$0.00 (rounded to the nearest cent)."
+        },
+        {
+          "label": "worksheet_on428_age_amount_line_6",
+          "name": "Worksheet ON428 age amount line 6",
+          "reference": null,
+          "amount": "0.00",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "15% of \"Worksheet ON428 age amount line 4\" (CA$0.00) gives CA$0.00 (rounded to the nearest cent)."
+        },
+        {
+          "label": "worksheet_on428_age_amount_line_7",
+          "name": "Worksheet ON428 age amount line 7",
+          "reference": null,
+          "amount": "6341.00",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "\"Worksheet ON428 age amount line 1: maximum amount\" (CA$6341.00) less \"Worksheet ON428 age amount line 6\" (CA$0.00), not below 0, gives CA$6341.00 (rounded to the nearest cent)."
+        },
+        {
+          "label": "on428_cpp_ei_credit_amounts_line_24",
+          "name": null,
+          "reference": "24",
+          "amount": "1142.75",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "Line 19 (CA$816.75) plus line 21 (CA$326.00) gives CA$1142.75 (rounded to the nearest cent)."
+        },
+        {
+          "label": "on428_tax_on_taxable_income_line_8",
+          "name": "Ontario tax on taxable income",
+          "reference": "8",
+          "amount": "1001.67",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "Line 6 (CA$1001.67) plus line 7 (CA$0.00) gives CA$1001.67 (rounded to the nearest cent)."
+        },
+        {
+          "label": "on428_age_65_or_older",
+          "name": "Aged 65 or older at the end of the year",
+          "reference": null,
+          "amount": "0",
+          "unit": null,
+          "text": "Left blank, taken as 0."
+        },
+        {
+          "label": "on428_age_amount_claimed_line_10",
+          "name": "Age amount before the printed maximum",
+          "reference": null,
+          "amount": "0.00",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "\"Worksheet ON428 age amount line 7\" (CA$6341.00) for each of \"Aged 65 or older at the end of the year\" (0) gives CA$0.00 (rounded to the nearest cent)."
+        },
+        {
+          "label": "on428_age_amount_line_10",
+          "name": "Age amount",
+          "reference": "10",
+          "amount": "0.00",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "\"Age amount before the printed maximum\" (CA$0.00), at most \"Worksheet ON428 age amount line 1: maximum amount\" (CA$6341.00)."
+        },
+        {
+          "label": "on428_personal_amounts_subtotal_line_18",
+          "name": null,
+          "reference": "18",
+          "amount": "12989.00",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "Line 9 (CA$12989.00) plus line 10 (CA$0.00) gives CA$12989.00 (rounded to the nearest cent)."
+        },
+        {
+          "label": "on428_credits_subtotal_line_25",
+          "name": null,
+          "reference": "25",
+          "amount": "14131.75",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "Line 18 (CA$12989.00) plus line 24 (CA$1142.75) gives CA$14131.75 (rounded to the nearest cent)."
+        },
+        {
+          "label": "on428_credits_with_pension_line_28",
+          "name": null,
+          "reference": "28",
+          "amount": "14131.75",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "Line 25 (CA$14131.75) plus \"Pension income amount\" (CA$0.00) gives CA$14131.75 (rounded to the nearest cent)."
+        },
+        {
+          "label": "on428_credits_with_disability_line_31",
+          "name": null,
+          "reference": "31",
+          "amount": "14131.75",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "Line 28 (CA$14131.75) gives CA$14131.75 (rounded to the nearest cent)."
+        }
+      ]
+    },
+    {
+      "form": "ca-on/on428_tax",
+      "name": "Form ON428: Ontario Tax",
+      "lines": [
+        {
+          "label": "on428_qualifying_food_donations_line_87",
+          "name": null,
+          "reference": "87 box A",
+          "amount": "0",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "No value given, so the form's default gives CA$0.00."
+        },
+        {
+          "label": "on428_attendant_care_federal_limit_applied_line_36",
+          "name": null,
+          "reference": null,
+          "amount": "0",
+          "unit": null,
+          "text": "Left blank, taken as 0."
+        },
+        {
+          "label": "on428_attendant_care_federal_limit_applied_checked_line_36",
+          "name": null,
+          "reference": null,
+          "amount": "0",
+          "unit": null,
+          "text": "On428 attendant care federal limit applied line 36 (0), a yes or no answer of 0 or 1."
+        },
+        {
+          "label": "on428_year_of_death_line_36",
+          "name": null,
+          "reference": null,
+          "amount": "0",
+          "unit": null,
+          "text": "Left blank, taken as 0."
+        },
+        {
+          "label": "on428_year_of_death_checked_line_36",
+          "name": null,
+          "reference": null,
+          "amount": "0",
+          "unit": null,
+          "text": "On428 year of death line 36 (0), a yes or no answer of 0 or 1."
+        },
+        {
+          "label": "on428_farmers_food_donation_credit_line_87",
+          "name": "Community food program donation tax credit for farmers",
+          "reference": "87 box B",
+          "amount": "0.00",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "25% of line 87 box A (CA$0.00) gives CA$0.00 (rounded to the nearest cent)."
+        },
+        {
+          "label": "on428_basic_reduction_line_74",
+          "name": "Basic reduction",
+          "reference": "74",
+          "amount": "300.00",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "Credit amount of 300.00 (rounded to the nearest cent)."
         },
         {
           "label": "on428_dividend_tax_credit_worksheet_line_a",
@@ -2858,21 +3150,6 @@
           "text": "11.16% of line 48 box A (CA$0.00) gives CA$0.00 (rounded to the nearest cent)."
         },
         {
-          "label": "on428_ei_credit_amount_line_21",
-          "name": "Employment insurance premiums",
-          "reference": "21",
-          "amount": "326.00",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "Line 16 of T2204 (CA$326.00) gives CA$326.00."
-        },
-        {
           "label": "on428_lift_credit_line_85",
           "name": "Low-income individuals and families tax (LIFT) credit",
           "reference": "85",
@@ -2963,59 +3240,6 @@
           "text": "Lesser of line 39 (CA$595.05) and the medical expense dollar limit (CA$2885.00) gives CA$595.05 (rounded to the nearest cent)."
         },
         {
-          "label": "on428_taxable_income_line_1",
-          "name": null,
-          "reference": "1",
-          "amount": "19835.00",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "Line 26000 of T1 Income Tax and Benefit Return (CA$19835.00) gives CA$19835.00."
-        },
-        {
-          "label": "on428_bracket_lower_bound_line_3",
-          "name": null,
-          "reference": "3",
-          "amount": "0.00",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "Line 1 (CA$19835.00) falls in the bracket that starts at CA$0.00."
-        },
-        {
-          "label": "on428_bracket_column_rate_line_5",
-          "name": "Rate",
-          "reference": "5",
-          "amount": "0.0505",
-          "unit": null,
-          "text": "Line 1 (CA$19835.00) falls in a bracket with the rate 5.05%."
-        },
-        {
-          "label": "on428_tax_at_column_start_line_7",
-          "name": null,
-          "reference": "7",
-          "amount": "0.00",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "Line 1 (CA$19835.00) falls in a bracket with CA$0.00 of tax on the income below it."
-        },
-        {
           "label": "on428_taxable_income_line_89",
           "name": null,
           "reference": "1",
@@ -3076,21 +3300,6 @@
           "text": "24.63% of 72 worksheet line 1 box A (CA$0.00) gives CA$0.00 (rounded to the nearest cent)."
         },
         {
-          "label": "worksheet_on428_age_amount_net_income_line_2",
-          "name": "Worksheet ON428 age amount line 2: amount from line 23600",
-          "reference": null,
-          "amount": "19835.00",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "Line 23600 of T1 Income Tax and Benefit Return (CA$19835.00) gives CA$19835.00."
-        },
-        {
           "label": "on428_dividend_tax_credit_worksheet_line_c",
           "name": "Amount A minus amount B",
           "reference": "57 worksheet line C",
@@ -3119,81 +3328,6 @@
             "as_percentage": false
           },
           "text": "10% of 57 worksheet line C (CA$0.00) gives CA$0.00 (rounded to the nearest cent)."
-        },
-        {
-          "label": "on428_taxable_income_over_lower_bound_line_4",
-          "name": null,
-          "reference": "4",
-          "amount": "19835.00",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "Line 1 (CA$19835.00) less line 3 (CA$0.00), not below 0, gives CA$19835.00 (rounded to the nearest cent)."
-        },
-        {
-          "label": "on428_excess_times_column_rate_line_6",
-          "name": null,
-          "reference": "6",
-          "amount": "1001.67",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "Line 5 (5.05%) of line 4 (CA$19835.00) gives CA$1001.67 (rounded to the nearest cent)."
-        },
-        {
-          "label": "worksheet_on428_age_amount_line_4",
-          "name": "Worksheet ON428 age amount line 4",
-          "reference": null,
-          "amount": "0.00",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "\"Worksheet ON428 age amount line 2: amount from line 23600\" (CA$19835.00) less \"Worksheet ON428 age amount line 3: income threshold\" (CA$47210.00), not below 0, gives CA$0.00 (rounded to the nearest cent)."
-        },
-        {
-          "label": "worksheet_on428_age_amount_line_6",
-          "name": "Worksheet ON428 age amount line 6",
-          "reference": null,
-          "amount": "0.00",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "15% of \"Worksheet ON428 age amount line 4\" (CA$0.00) gives CA$0.00 (rounded to the nearest cent)."
-        },
-        {
-          "label": "worksheet_on428_age_amount_line_7",
-          "name": "Worksheet ON428 age amount line 7",
-          "reference": null,
-          "amount": "6341.00",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "\"Worksheet ON428 age amount line 1: maximum amount\" (CA$6341.00) less \"Worksheet ON428 age amount line 6\" (CA$0.00), not below 0, gives CA$6341.00 (rounded to the nearest cent)."
         },
         {
           "label": "on428_adapted_van_expenses_line_36",
@@ -3406,21 +3540,6 @@
           "text": "On428 attendant care allowed line 36 (CA$0.00) less on428 attendant care federal included line 36 (CA$0.00) gives CA$0.00 (not rounded)."
         },
         {
-          "label": "on428_cpp_ei_credit_amounts_line_24",
-          "name": null,
-          "reference": "24",
-          "amount": "1142.75",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "Line 19 (CA$816.75) plus line 21 (CA$326.00) gives CA$1142.75 (rounded to the nearest cent)."
-        },
-        {
           "label": "on428_dividend_tax_credit_line_57",
           "name": "Ontario dividend tax credit",
           "reference": "57",
@@ -3526,21 +3645,6 @@
           "text": "On428 patient move allowed line 36 (CA$0.00) less on428 patient move federal included line 36 (CA$0.00) gives CA$0.00 (not rounded)."
         },
         {
-          "label": "on428_tax_on_taxable_income_line_8",
-          "name": "Ontario tax on taxable income",
-          "reference": "8",
-          "amount": "1001.67",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "Line 6 (CA$1001.67) plus line 7 (CA$0.00) gives CA$1001.67 (rounded to the nearest cent)."
-        },
-        {
           "label": "on428_tax_reduction_line_77",
           "name": null,
           "reference": "77",
@@ -3569,104 +3673,6 @@
             "as_percentage": false
           },
           "text": "2 times line 77 (CA$300.00) gives CA$600.00 (rounded to the nearest cent)."
-        },
-        {
-          "label": "on428_age_65_or_older",
-          "name": "Aged 65 or older at the end of the year",
-          "reference": null,
-          "amount": "0",
-          "unit": null,
-          "text": "Left blank, taken as 0."
-        },
-        {
-          "label": "on428_age_amount_claimed_line_10",
-          "name": "Age amount before the printed maximum",
-          "reference": null,
-          "amount": "0.00",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "\"Worksheet ON428 age amount line 7\" (CA$6341.00) for each of \"Aged 65 or older at the end of the year\" (0) gives CA$0.00 (rounded to the nearest cent)."
-        },
-        {
-          "label": "on428_age_amount_line_10",
-          "name": "Age amount",
-          "reference": "10",
-          "amount": "0.00",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "\"Age amount before the printed maximum\" (CA$0.00), at most \"Worksheet ON428 age amount line 1: maximum amount\" (CA$6341.00)."
-        },
-        {
-          "label": "on428_personal_amounts_subtotal_line_18",
-          "name": null,
-          "reference": "18",
-          "amount": "12989.00",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "Line 9 (CA$12989.00) plus line 10 (CA$0.00) gives CA$12989.00 (rounded to the nearest cent)."
-        },
-        {
-          "label": "on428_credits_subtotal_line_25",
-          "name": null,
-          "reference": "25",
-          "amount": "14131.75",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "Line 18 (CA$12989.00) plus line 24 (CA$1142.75) gives CA$14131.75 (rounded to the nearest cent)."
-        },
-        {
-          "label": "on428_credits_with_pension_line_28",
-          "name": null,
-          "reference": "28",
-          "amount": "14131.75",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "Line 25 (CA$14131.75) plus \"Pension income amount\" (CA$0.00) gives CA$14131.75 (rounded to the nearest cent)."
-        },
-        {
-          "label": "on428_credits_with_disability_line_31",
-          "name": null,
-          "reference": "31",
-          "amount": "14131.75",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "Line 28 (CA$14131.75) gives CA$14131.75 (rounded to the nearest cent)."
         },
         {
           "label": "on428_credits_with_transfers_line_35",

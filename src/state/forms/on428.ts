@@ -1,7 +1,8 @@
 import { figuresOf, type FormPageSpec } from '../formPage';
 import { contentPath, formSlug } from '../siteLinks';
 
-const { result, printed } = figuresOf('ca-on/on428');
+const { result } = figuresOf('ca-on/on428');
+const { printed: printedTax } = figuresOf('ca-on/on428_tax');
 
 /** Form ON428 in plain words. The figures are the 2025 form's, at a $70,000 salary. */
 export const on428: FormPageSpec = {
@@ -63,14 +64,23 @@ export const on428: FormPageSpec = {
         'The amounts add up to {total}. {rate} of that is {discount}. Your tax drops from {before} to {after}.',
       figures: {
         basic: result('$12,747', 'basic_personal_amount'),
-        rate: printed('5.05%', '5.05% of line 44'),
-        total: result('$17,116.23', 'on428_total_credit_amounts_line_44'),
+        rate: printedTax('5.05%', '5.05% of line 44'),
+        total: result(
+          '$17,116.23',
+          'on428_total_credit_amounts_line_44',
+          'ca-on/on428_tax',
+        ),
         discount: result(
           '$864.37',
           'on428_credit_amounts_at_credit_rate_line_46',
+          'ca-on/on428_tax',
         ),
         before: result('$4,175.82', 'on428_tax_on_taxable_income_line_8'),
-        after: result('$3,311.45', 'on428_tax_minus_credits_line_53'),
+        after: result(
+          '$3,311.45',
+          'on428_tax_minus_credits_line_53',
+          'ca-on/on428_tax',
+        ),
       },
     },
     {
@@ -82,12 +92,16 @@ export const on428: FormPageSpec = {
       example:
         'Your Ontario tax after credits is {tax}. That is under {first}, so the surtax is {surtax}.',
       figures: {
-        first: printed('$5,710', 'over 5710.00'),
-        firstRate: printed('20%', '20% of the part of line 65'),
-        second: printed('$7,307', 'over 7307.00'),
-        secondRate: printed('36%', '36% of the part of line 65'),
-        tax: result('$3,311.45', 'on428_surtax_base_line_65'),
-        surtax: result('$0', 'on428_surtax_total_line_68'),
+        first: printedTax('$5,710', 'over 5710.00'),
+        firstRate: printedTax('20%', '20% of the part of line 65'),
+        second: printedTax('$7,307', 'over 7307.00'),
+        secondRate: printedTax('36%', '36% of the part of line 65'),
+        tax: result(
+          '$3,311.45',
+          'on428_surtax_base_line_65',
+          'ca-on/on428_tax',
+        ),
+        surtax: result('$0', 'on428_surtax_total_line_68', 'ca-on/on428_tax'),
       },
     },
     {
@@ -99,10 +113,22 @@ export const on428: FormPageSpec = {
       example:
         '{doubled} less your tax of {tax} is below zero, so the reduction is {reduction}.',
       figures: {
-        set: result('$294', 'on428_basic_reduction_line_74'),
-        doubled: result('$588', 'on428_tax_reduction_doubled_line_78'),
-        tax: result('$3,311.45', 'on428_tax_with_minimum_tax_addition_line_73'),
-        reduction: result('$0', 'on428_ontario_tax_reduction_line_80'),
+        set: result('$294', 'on428_basic_reduction_line_74', 'ca-on/on428_tax'),
+        doubled: result(
+          '$588',
+          'on428_tax_reduction_doubled_line_78',
+          'ca-on/on428_tax',
+        ),
+        tax: result(
+          '$3,311.45',
+          'on428_tax_with_minimum_tax_addition_line_73',
+          'ca-on/on428_tax',
+        ),
+        reduction: result(
+          '$0',
+          'on428_ontario_tax_reduction_line_80',
+          'ca-on/on428_tax',
+        ),
       },
     },
     {
@@ -113,7 +139,7 @@ export const on428: FormPageSpec = {
         'LIFT stands for Low-income Individuals and Families Tax credit. It lowers the tax of people on lower pay. This line copies the amount from Schedule ON428-A.',
       example: 'At this pay the amount is {credit}.',
       figures: {
-        credit: result('$0', 'on428_lift_credit_line_85'),
+        credit: result('$0', 'on428_lift_credit_line_85', 'ca-on/on428_tax'),
       },
       links: [
         {
@@ -134,9 +160,18 @@ export const on428: FormPageSpec = {
         tax: result(
           '$3,311.45',
           'on428_tax_after_farmers_food_donation_credit_line_88',
+          'ca-on/on428_tax',
         ),
-        premium: result('$600', 'on428_ontario_health_premium_line_89'),
-        total: result('$3,911.45', 'on428_ontario_tax_line_90'),
+        premium: result(
+          '$600',
+          'on428_ontario_health_premium_line_89',
+          'ca-on/on428_tax',
+        ),
+        total: result(
+          '$3,911.45',
+          'on428_ontario_tax_line_90',
+          'ca-on/on428_tax',
+        ),
       },
     },
   ],
