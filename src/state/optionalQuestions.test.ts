@@ -100,6 +100,7 @@ describe('questionViews', () => {
       [
         'birth_year',
         'spouse_or_partner',
+        'partner_lived_with',
         'partner_net_income',
         'partner_working_income',
         'partner_quebec_income',
@@ -211,6 +212,7 @@ describe('withBirthMonth', () => {
 describe('withFamily', () => {
   const asked = [
     'spouse_or_partner',
+    'partner_lived_with',
     'partner_net_income',
     'partner_working_income',
     'partner_quebec_income',
@@ -221,6 +223,7 @@ describe('withFamily', () => {
   it('shows the partner incomes only after Yes to the partner question', () => {
     expect(withFamily(asked, { spouse_or_partner: '1' })).toEqual([
       'spouse_or_partner',
+      'partner_lived_with',
       'partner_net_income',
       'partner_working_income',
       'partner_quebec_income',

@@ -149,6 +149,7 @@ export type AnswerField =
   | 'days_at_address'
   | 'spouse_or_partner'
   | 'parent_of_a_child'
+  | 'partner_lived_with'
   | 'partner_net_income'
   | 'partner_working_income'
   | 'partner_quebec_income'

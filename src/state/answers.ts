@@ -121,6 +121,7 @@ function readOne(
         ? { problem: copy.birthMonth.invalid }
         : { value };
     case 'spouse_or_partner':
+    case 'partner_lived_with':
     case 'parent_of_a_child':
     case 'eligible_dependant':
     case 'designated_child':
@@ -202,6 +203,8 @@ export function basedOnParts(used: UsedAnswers): string[] {
     parts.push(words.daysAtAddress(used.days_at_address));
   if (used.spouse_or_partner !== undefined)
     parts.push(words.spouse(used.spouse_or_partner === 1));
+  if (used.partner_lived_with !== undefined)
+    parts.push(words.partnerLivedWith(used.partner_lived_with === 1));
   if (used.parent_of_a_child !== undefined)
     parts.push(words.parent(used.parent_of_a_child === 1));
   if (used.partner_net_income !== undefined)

@@ -67,4 +67,13 @@ describe('family questions by place', () => {
       adapters.answerNames('CA-ON', 2025, 'partner_working_income'),
     ).toEqual(['ca/cwb_spouse_working_income']);
   });
+
+  it('sends the lived with answer to the federal input everywhere', () => {
+    for (const code of ['CA-ON', 'CA-QC', 'CA-BC']) {
+      expect(adapters.questions(code, 2025)).toContain('partner_lived_with');
+      expect(adapters.answerNames(code, 2025, 'partner_lived_with')).toEqual([
+        'ca/partner_lived_with_supported_or_supported_by',
+      ]);
+    }
+  });
 });
