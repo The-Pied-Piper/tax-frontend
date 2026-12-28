@@ -606,7 +606,7 @@ describe('App answer card', () => {
     expect(screen.getByText(strings.answer.label.monthly)).toBeInTheDocument();
   });
 
-  it('shows the two income tax rates in the summary, whatever the pay period', async () => {
+  it('shows the two rates in the summary, whatever the pay period', async () => {
     const user = await calculate(fixtureClient());
     expect(screen.getByText('23.62%')).toBeInTheDocument();
     expect(screen.getByText('34.34%')).toBeInTheDocument();

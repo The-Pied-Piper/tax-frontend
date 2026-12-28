@@ -43,6 +43,15 @@ export const FORM_PAGE_OF: Readonly<Record<string, string>> = {
   'ca/t2204': 't2204',
   'ca/schedule_6': 'schedule-6',
   'ca-qc/tp1_schedule_f': 'schedule-f',
+  'ca-nb/nb428_tax': 'nb428',
+  'ca-mb/mb428_credits_part_2': 'mb428',
+  'ca-qc/tp1_credits_lines_350_to_361': 'tp1',
+  'ca/t1_employment_income': 't1',
+  'ca/t1_deductions_from_net_income': 't1',
+  'ca/t1_personal_amounts_copied_by_provinces': 't1',
+  'ca/t1_refund_or_balance_owing': 't1',
+  'ca-qc/schedule_6': 'schedule-6',
+  'ca-qc/schedule_8': 'schedule-8-qc',
 };
 
 /** The id of the page that explains an engine form, or null when it has none. */
