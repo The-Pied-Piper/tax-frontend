@@ -325,6 +325,11 @@ describe('the credits and benefits card copy', () => {
         claimed:
           'Claimed with Schedule D, and you must be registered for direct deposit. Revenu Québec pays it monthly, four times a year or once a year.',
       },
+      medicalExpenseSupplement: {
+        name: 'Medical expense supplement',
+        claimed:
+          'Worked out for you when you file your federal return. You get it if you claimed medical expenses, you are 18 or older, and your family income is low.',
+      },
     });
   });
 
