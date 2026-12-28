@@ -49,12 +49,12 @@ export const ASKED_WITHOUT_PARTNER: readonly AnswerField[] = [
  * none). A No sends nothing.
  */
 export const SENT_FOR_YES: Partial<Record<AnswerField, string>> = {
-  single_parent_child: '0',
+  [SINGLE_PARENT_CHILD]: '0',
 };
 
 /** What an asked answer left blank sends: a partner with no income has net income 0, which the engine needs once a partner is claimed. */
 export const SENT_WHEN_BLANK: Partial<Record<AnswerField, string>> = {
-  partner_net_income: '0',
+  [PARTNER_NET_INCOME]: '0',
 };
 
 /** The ages at which the birth month matters unless an adapter says otherwise. */

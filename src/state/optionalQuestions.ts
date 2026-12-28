@@ -147,6 +147,7 @@ export function questionViews(
           ...common,
           label: copy.partnerNetIncome.label(taxYear),
           hint: copy.partnerNetIncome.hint,
+          // Room for the minus sign.
           maxLength: DOLLARS_TEXT_LENGTH + 1,
           decimal: true,
           signed: true,

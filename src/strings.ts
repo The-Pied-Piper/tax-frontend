@@ -477,21 +477,21 @@ export const strings = {
     partnerNetIncome: {
       label: (taxYear: number) =>
         `Your partner’s income for ${String(taxYear)}, after deductions`,
-      hint: 'Their income for the whole year, in dollars, after deductions such as retirement savings. It is the net income on their tax return. If they did not file, give what it would have been. A loss can start with a minus sign. Enter 0 if they had no income. If you were living together on December 31, use their income for the whole year, even if you were apart for part of it. If your relationship broke down and you were not back together on December 31, take off their income from before the separation. If they live outside Canada, give their income from all countries in Canadian dollars. The partner amount applies only if you supported them, and only one of you can claim it. Leave blank to count it as 0.',
+      hint: 'Their income for the whole year, in dollars, after deductions such as retirement savings. It is the net income on their tax return. If they did not file, give what it would have been. A loss can start with a minus sign. Enter 0 if they had no income. If you were living together on December 31, use their income for the whole year, even if you were apart for part of it. If they are temporarily outside Canada but still a resident of Canada, give their income from all countries. The partner amount applies only if you supported them, and only one of you can claim it. Leave blank to count it as 0.',
       invalid:
         'Enter your partner’s income in dollars as a plain number with up to two decimals, like 15000 or 15000.50. A loss can start with a minus sign.',
     },
     partnerWorkingIncome: {
       label: (taxYear: number) =>
         `Your partner’s working income for ${String(taxYear)}`,
-      hint: 'Counted only if you and your partner lived together on December 31 and your partner was a resident of Canada all year. In dollars: wages and other employment income, taxable scholarships and bursaries, and profit from self-employment (not losses). Leave out investment, pension and benefit income. Income earned on a reserve that is tax-exempt can be included, but only if you include yours. Used for the Canada workers benefit, which is paid on top of your take-home. Leave blank to count it as 0.',
+      hint: 'Counted only if your partner lived with you on December 31 and was a resident of Canada all year. It does not count if they were a full-time student for more than 13 weeks (unless you had an eligible dependant), in prison for 90 days or more, or exempt from tax as a foreign officer. In dollars: wages and other employment income, taxable scholarships and bursaries, and profit from self-employment (not losses). Leave out investment, pension and benefit income. Income earned on a reserve that is tax-exempt can be included, but only if you include yours. Used for the Canada workers benefit, which is paid on top of your take-home. Leave blank to count it as 0.',
       invalid:
         'Enter your partner’s working income as an amount of zero or more.',
     },
     children: {
       label: (taxYear: number) =>
         `How many dependent children did you have in ${String(taxYear)}?`,
-      hint: 'Children of yours, or of your spouse or common-law partner, who lived with you and were 18 or younger on December 31 (Saskatchewan: under 18 at any time in the year). Count only children you can claim: no one else claims them, and with a partner only one of you can claim. Do not count a child you gave in the single parent question. Leave blank for none.',
+      hint: 'Children of yours, or of your spouse or common-law partner, who lived with you, were 18 or younger on December 31, and had no spouse of their own. The age rule differs a little by province. Count only children you can claim on your province or territory form: no one else claims them, no Children’s Special Allowance is paid for them, and with a partner only one of you can claim, usually the one with the higher income. Do not count a child you gave in the single parent question, or a child you claim for an impairment. Leave blank for none.',
       invalid: 'Enter a whole number of children, like 0, 1 or 2.',
     },
     singleParentChild: {

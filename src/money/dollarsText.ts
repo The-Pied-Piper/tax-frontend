@@ -28,5 +28,9 @@ export function signedDollarsText(text: string): string | null {
 /** True when the text is a plain amount with a minus sign in front: a negative where the box takes zero or more. */
 export function isNegativeDollars(text: string): boolean {
   const trimmed = text.trim();
-  return trimmed.startsWith('-') && dollarsText(trimmed.slice(1)) !== null;
+  return (
+    trimmed.startsWith('-') &&
+    dollarsText(trimmed.slice(1)) !== null &&
+    !/^-\s/.test(trimmed)
+  );
 }
