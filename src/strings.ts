@@ -491,7 +491,7 @@ export const strings = {
     children: {
       label: (taxYear: number) =>
         `How many dependent children did you have in ${String(taxYear)}?`,
-      hint: 'Children of yours, or of your spouse or common-law partner, who lived with you, were 18 or younger on December 31, and had no spouse of their own. The age rule differs a little by province. Count only children you can claim on your province or territory form. No one else can claim them, and no Children’s Special Allowance is paid for them. With a partner, only one of you can claim. In most provinces a child you gave in the single parent question is not counted here. Leave blank for none.',
+      hint: 'Children of yours, or of your spouse or common-law partner, who lived with you, were 18 or younger on December 31, and had no spouse of their own. The age rule differs a little by province. Count only children you can claim on your province or territory form. No one else can claim them. With a partner, only one of you can claim. In most provinces, a child you gave in the single parent question is not counted here, and a child you get the Children’s Special Allowance for is not counted either. Leave blank for none.',
       invalid: 'Enter a whole number of children, like 0, 1 or 2.',
     },
     singleParentChild: {
