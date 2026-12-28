@@ -711,7 +711,7 @@ export const strings = {
       medicalExpenseSupplement: {
         name: 'Medical expense supplement',
         claimed:
-          'Worked out for you when you file your federal return. You may be able to claim it if you claimed medical expenses, you are 18 or older, you lived in Canada all year, you earned some money from work, and your family income is low.',
+          'Worked out for you when you file your federal return. You may be able to claim it if you claimed medical expenses, were 18 or older at the end of the year, lived in Canada all year, earned enough money from work, and have a low family income.',
       },
     },
   },
