@@ -492,8 +492,8 @@ export const strings = {
     // Asked only after Yes to the partner question above. Yes is sent as 1; unanswered counts as Yes.
     partnerLivedWith: {
       label: (taxYear: number) =>
-        `In ${String(taxYear)}, were you living with your partner, supporting them, or being supported by them?`,
-      hint: 'Answer No if, at any point in the year, none of these was true: you were living with your spouse or common-law partner, you were supporting them, or they were supporting you. For example, the relationship may have broken down and you each lived and managed apart. Otherwise answer Yes. It is one of the conditions for the amount for an eligible dependant. Leave blank to count it as Yes.',
+        `Throughout ${String(taxYear)}, were you living with your partner, supporting them, or being supported by them?`,
+      hint: 'Answer No if, at any point in the year, none of these was true: you were living with your spouse or common-law partner, you were supporting them, or they were supporting you. For example, you lived separate and apart because of a breakdown of your relationship. Otherwise answer Yes. It is one of the conditions for the amount for an eligible dependant. Leave blank to count it as Yes.',
     },
     // Québec only: asked right after the partner's income, and needed before the answer can be worked out.
     partnerQuebecIncome: {
