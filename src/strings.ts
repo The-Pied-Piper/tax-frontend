@@ -450,6 +450,7 @@ export const strings = {
     // Opens a long explanation under a question.
     moreHelp: 'More about this question',
     intro: 'You can leave any question blank.',
+    familyHeading: 'Your family',
     birthYear: {
       label: 'Year you were born',
       hint: 'Used for the tax credit for people 65 or older at the end of the year, and for pension plan payments, which start the month after you turn 18 and stop after the month you turn 70.',

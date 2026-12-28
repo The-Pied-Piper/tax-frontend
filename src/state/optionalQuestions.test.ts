@@ -95,6 +95,34 @@ describe('questionViews', () => {
     ]);
   });
 
+  it('flags every family question for the Your family heading, and no other', () => {
+    const views = questionViews(
+      [
+        'birth_year',
+        'spouse_or_partner',
+        'partner_net_income',
+        'partner_working_income',
+        'partner_quebec_income',
+        'parent_of_a_child',
+        'children',
+        'solidarity_children',
+        'solidarity_shared_custody_children',
+        'single_parent_child',
+        'eligible_dependant',
+        'designated_child',
+        'rent_paid',
+      ],
+      {},
+      {},
+      2025,
+    );
+    expect(views.filter((v) => v.family).map((v) => v.field)).toEqual(
+      views
+        .map((v) => v.field)
+        .filter((f) => f !== 'birth_year' && f !== 'rent_paid'),
+    );
+  });
+
   it('takes decimals for dollar boxes only, and words Manitoba months without the British Columbia rule', () => {
     const views = questionViews(MANITOBA, {}, {}, 2025);
     expect(views.map((v) => [v.field, v.decimal === true])).toEqual([

@@ -391,3 +391,48 @@ describe('OptionalQuestions', () => {
     expect(details).toHaveAttribute('open');
   });
 });
+
+describe('OptionalQuestions, family heading', () => {
+  it('draws the family questions under one "Your family" heading, after the others', async () => {
+    const user = userEvent.setup();
+    const partner: QuestionView = {
+      field: 'spouse_or_partner',
+      label: 'Did you have a partner?',
+      hint: 'Partner hint',
+      value: '',
+      maxLength: 1,
+      yesNo: true,
+      family: true,
+      problem: null,
+    };
+    render(
+      <OptionalQuestions
+        questions={[partner, birth]}
+        year={2025}
+        onChange={() => undefined}
+      />,
+    );
+    await user.click(screen.getByText(strings.optionalQuestions.toggle));
+    const heading = screen.getByRole('heading', { name: 'Your family' });
+    const box = screen.getByLabelText('Year you were born');
+    expect(
+      box.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('group', { name: 'Did you have a partner?' }),
+    ).toBeTruthy();
+  });
+
+  it('draws no heading when no family question is asked', async () => {
+    const user = userEvent.setup();
+    render(
+      <OptionalQuestions
+        questions={[birth]}
+        year={2025}
+        onChange={() => undefined}
+      />,
+    );
+    await user.click(screen.getByText(strings.optionalQuestions.toggle));
+    expect(screen.queryByRole('heading', { name: 'Your family' })).toBeNull();
+  });
+});

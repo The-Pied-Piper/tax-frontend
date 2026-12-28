@@ -200,7 +200,10 @@ export function OptionalQuestions({
     );
   }
 
-  const plain = questions.filter((q) => q.group === undefined);
+  const plain = questions.filter(
+    (q) => q.group === undefined && q.family === undefined,
+  );
+  const family = questions.filter((q) => q.family !== undefined);
   const groups = HOME_GROUPS.filter((g) =>
     questions.some((q) => q.group === g),
   );
@@ -230,6 +233,10 @@ export function OptionalQuestions({
       <div className={styles.questions}>
         <p className={styles.intro}>{copy.intro}</p>
         {plain.map(field)}
+        {family.length > 0 && (
+          <h3 className={styles.familyHeading}>{copy.familyHeading}</h3>
+        )}
+        {family.map(field)}
         {groups.map(homeGroup)}
       </div>
     </Disclosure>

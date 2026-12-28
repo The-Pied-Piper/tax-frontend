@@ -25,6 +25,21 @@ const GROUPS: Partial<Record<AnswerField, HomeGroup>> = {
   days_at_address: 'own',
 };
 
+/** The questions about the person's family: drawn together under one heading. */
+const FAMILY: readonly AnswerField[] = [
+  'spouse_or_partner',
+  'partner_net_income',
+  'partner_working_income',
+  'partner_quebec_income',
+  'parent_of_a_child',
+  'children',
+  'solidarity_children',
+  'solidarity_shared_custody_children',
+  'single_parent_child',
+  'eligible_dependant',
+  'designated_child',
+];
+
 /** True for a place that asks owners' questions too (Manitoba), which words its rent boxes for that. */
 export function asksOwners(asked: readonly AnswerField[]): boolean {
   return asked.includes('school_taxes_paid');
@@ -90,6 +105,8 @@ export type QuestionView = {
   signed?: boolean;
   /** The home group the box belongs to: shown only while that group is ticked. */
   group?: HomeGroup;
+  /** A family question: drawn under the family heading. */
+  family?: true;
   problem: string | null;
 };
 
@@ -110,6 +127,7 @@ export function questionViews(
       value: texts[field] ?? '',
       problem: problems[field] ?? null,
       ...(GROUPS[field] ? { group: GROUPS[field] } : {}),
+      ...(FAMILY.includes(field) ? { family: true as const } : {}),
     };
     switch (field) {
       case 'birth_year':

@@ -85,6 +85,13 @@ details[open] > .summary::after {
   color: var(--faint);
 }
 
+.familyHeading {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
 .home {
   grid-column: 1 / -1;
   min-width: 0;
