@@ -1,5 +1,6 @@
 import { strings } from '../strings';
 import { adaptCanadian, type ProvincialLine } from './ca-federal';
+import { CHILDREN, SHARED_QUESTIONS } from './questions';
 import type { JurisdictionAdapter } from './types';
 
 /** Saskatchewan's own lines; the federal rows come from `ca-federal.ts`. */
@@ -15,5 +16,7 @@ const SASKATCHEWAN: ProvincialLine = {
 
 export const caSkAdapter: JurisdictionAdapter = {
   jurisdictionCode: 'CA-SK',
+  questions: [...SHARED_QUESTIONS, CHILDREN],
+  answerNames: { children: ['ca-sk/sk428_dependent_children_number_line_18'] },
   adapt: (response) => adaptCanadian(response, SASKATCHEWAN),
 };

@@ -4,6 +4,7 @@ import {
   questionViews,
   visibleFields,
   withBirthMonth,
+  withFamily,
 } from './optionalQuestions';
 
 const copy = strings.optionalQuestions;
@@ -176,5 +177,34 @@ describe('withBirthMonth', () => {
     expect(withBirthMonth(asked, { birth_year: '1955' }, 2025, [18])).toEqual([
       'birth_year',
     ]);
+  });
+});
+
+describe('withFamily', () => {
+  const asked = [
+    'spouse_or_partner',
+    'partner_net_income',
+    'partner_working_income',
+    'single_parent_child',
+    'children',
+  ] as const;
+
+  it('shows the partner incomes only after Yes to the partner question', () => {
+    expect(withFamily(asked, { spouse_or_partner: '1' })).toEqual([
+      'spouse_or_partner',
+      'partner_net_income',
+      'partner_working_income',
+      'children',
+    ]);
+  });
+
+  it('shows the single parent question unless the answer is Yes to a partner', () => {
+    for (const texts of [{}, { spouse_or_partner: '0' }]) {
+      expect(withFamily(asked, texts)).toEqual([
+        'spouse_or_partner',
+        'single_parent_child',
+        'children',
+      ]);
+    }
   });
 });

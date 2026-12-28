@@ -1,7 +1,11 @@
-import type { AnswerField } from '../adapters';
+import { SENT_FOR_YES, SENT_WHEN_BLANK, type AnswerField } from '../adapters';
 import type { Answer } from '../api';
 import { groupThousands, withUnit } from '../money/format';
-import { dollarsText } from '../money/dollarsText';
+import {
+  dollarsText,
+  isNegativeDollars,
+  signedDollarsText,
+} from '../money/dollarsText';
 import { wholeNumber } from '../money/wholeNumber';
 import { strings } from '../strings';
 
@@ -10,7 +14,11 @@ export type AnswerTexts = Partial<Record<AnswerField, string>>;
 
 /** The boxes that take dollars; the rest take whole numbers. */
 export type MoneyField =
-  'rent_paid' | 'school_taxes_paid' | 'homeowner_credit_advance';
+  | 'rent_paid'
+  | 'school_taxes_paid'
+  | 'homeowner_credit_advance'
+  | 'partner_net_income'
+  | 'partner_working_income';
 
 /**
  * The answers that go in the request, only for boxes that were filled in:
@@ -40,14 +48,22 @@ const FOUR_DIGITS = /^[0-9]{4}$/;
 function readDollars(text: string): { value: string } | { problem: string } {
   const value = dollarsText(text);
   if (value !== null) return { value };
-  const negative =
-    text.trim().startsWith('-') &&
-    dollarsText(text.trim().replace(/^-/, '')) !== null;
+  const negative = isNegativeDollars(text);
   return {
     problem: negative
       ? strings.optionalQuestions.amountNegative
       : strings.optionalQuestions.amountInvalid,
   };
+}
+
+/** A partner's net income: dollars as text, a loss starting with a minus sign. */
+function readSignedDollars(
+  text: string,
+): { value: string } | { problem: string } {
+  const value = signedDollarsText(text);
+  return value !== null
+    ? { value }
+    : { problem: strings.optionalQuestions.partnerNetIncome.invalid };
 }
 
 /** The answer a box holds, or the sentence that says why it is not acceptable. Same limits as the service. */
@@ -63,6 +79,16 @@ function readOne(
     case 'school_taxes_paid':
     case 'homeowner_credit_advance':
       return readDollars(text);
+    case 'partner_working_income': {
+      const read = readDollars(text);
+      return 'problem' in read
+        ? { problem: copy.partnerWorkingIncome.invalid }
+        : read;
+    }
+    case 'partner_net_income':
+      return readSignedDollars(text);
+    case 'children':
+      return value === null ? { problem: copy.children.invalid } : { value };
     case 'birth_year':
       if (value === null || !FOUR_DIGITS.test(text.trim())) {
         return { problem: copy.birthYear.invalid };
@@ -78,6 +104,7 @@ function readOne(
     case 'parent_of_a_child':
     case 'eligible_dependant':
     case 'designated_child':
+    case 'single_parent_child':
       return value === 0 || value === 1
         ? { value }
         : { problem: copy.yesNoInvalid };
@@ -152,6 +179,15 @@ export function basedOnParts(used: UsedAnswers): string[] {
     parts.push(words.spouse(used.spouse_or_partner === 1));
   if (used.parent_of_a_child !== undefined)
     parts.push(words.parent(used.parent_of_a_child === 1));
+  if (used.partner_net_income !== undefined)
+    parts.push(words.partnerNetIncome(shownDollars(used.partner_net_income)));
+  if (used.partner_working_income !== undefined)
+    parts.push(
+      words.partnerWorkingIncome(shownDollars(used.partner_working_income)),
+    );
+  if (used.children !== undefined) parts.push(words.children(used.children));
+  if (used.single_parent_child !== undefined)
+    parts.push(words.singleParentChild(used.single_parent_child === 1));
   if (used.eligible_dependant !== undefined)
     parts.push(words.eligibleDependant(used.eligible_dependant === 1));
   if (used.designated_child !== undefined)
@@ -160,8 +196,21 @@ export function basedOnParts(used: UsedAnswers): string[] {
 }
 
 /**
+ * The text sent for an answer: what the adapters' tables say for a yes, or for
+ * a blank that is asked (`SENT_FOR_YES`, `SENT_WHEN_BLANK`), else the answer as typed.
+ */
+function sentValue(field: AnswerField, used: UsedAnswers): string | undefined {
+  const value = used[field];
+  if (value === undefined) return SENT_WHEN_BLANK[field];
+  const forYes = SENT_FOR_YES[field];
+  if (forYes !== undefined) return value === 1 ? forYes : undefined;
+  return String(value);
+}
+
+/**
  * The `answers` list of the request: one entry per engine input an answer
- * sets, the value as text. Empty when nothing was answered.
+ * sets, the value as text. Empty when nothing was answered. The partner's
+ * income is asked, and so sent, only after a yes to the partner question.
  */
 export function requestAnswers(
   asked: readonly AnswerField[],
@@ -169,9 +218,9 @@ export function requestAnswers(
   namesOf: (field: AnswerField) => readonly string[],
 ): Answer[] {
   return asked.flatMap((field) => {
-    const value = used[field];
+    const value = sentValue(field, used);
     return value === undefined
       ? []
-      : namesOf(field).map((name) => ({ name, value: String(value) }));
+      : namesOf(field).map((name) => ({ name, value }));
   });
 }

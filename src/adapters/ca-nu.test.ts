@@ -12,7 +12,10 @@ describe('Nunavut adapter', () => {
       'birth_year',
       'birth_month',
       'spouse_or_partner',
+      'partner_net_income',
+      'partner_working_income',
       'parent_of_a_child',
+      'single_parent_child',
       'days_lived_in_territory',
     ]);
   });

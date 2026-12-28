@@ -13,6 +13,11 @@ export const HOMEOWNER_CREDIT_ADVANCE =
 export const DAYS_AT_ADDRESS = 'days_at_address' satisfies AnswerField;
 export const SPOUSE_OR_PARTNER = 'spouse_or_partner' satisfies AnswerField;
 export const PARENT_OF_A_CHILD = 'parent_of_a_child' satisfies AnswerField;
+export const PARTNER_NET_INCOME = 'partner_net_income' satisfies AnswerField;
+export const PARTNER_WORKING_INCOME =
+  'partner_working_income' satisfies AnswerField;
+export const CHILDREN = 'children' satisfies AnswerField;
+export const SINGLE_PARENT_CHILD = 'single_parent_child' satisfies AnswerField;
 export const ELIGIBLE_DEPENDANT = 'eligible_dependant' satisfies AnswerField;
 export const DESIGNATED_CHILD = 'designated_child' satisfies AnswerField;
 
@@ -21,8 +26,36 @@ export const SHARED_QUESTIONS: readonly AnswerField[] = [
   BIRTH_YEAR,
   BIRTH_MONTH,
   SPOUSE_OR_PARTNER,
+  PARTNER_NET_INCOME,
+  PARTNER_WORKING_INCOME,
   PARENT_OF_A_CHILD,
+  SINGLE_PARENT_CHILD,
 ];
+
+/** Asked, and so sent, only after Yes to the partner question. */
+export const ASKED_WITH_PARTNER: readonly AnswerField[] = [
+  PARTNER_NET_INCOME,
+  PARTNER_WORKING_INCOME,
+];
+
+/** Asked unless the answer to the partner question is Yes: a partner amount and a dependant amount are never both claimed. */
+export const ASKED_WITHOUT_PARTNER: readonly AnswerField[] = [
+  SINGLE_PARENT_CHILD,
+];
+
+/**
+ * What a Yes sends in place of 1: a yes to the single parent question is the
+ * dependant's net income, 0 (the copy tells the person we assume the child had
+ * none). A No sends nothing.
+ */
+export const SENT_FOR_YES: Partial<Record<AnswerField, string>> = {
+  [SINGLE_PARENT_CHILD]: '0',
+};
+
+/** What an asked answer left blank sends: a partner with no income has net income 0, which the engine needs once a partner is claimed. */
+export const SENT_WHEN_BLANK: Partial<Record<AnswerField, string>> = {
+  [PARTNER_NET_INCOME]: '0',
+};
 
 /** The ages at which the birth month matters unless an adapter says otherwise. */
 export const DEFAULT_BIRTH_MONTH_AGES: readonly number[] = [18, 70];
@@ -44,6 +77,11 @@ export const ENGINE_NAMES: Record<AnswerField, readonly string[]> = {
   days_at_address: ['ca-mb/mb479_days_at_address_line_24'],
   spouse_or_partner: ['ca/spouse_or_common_law_partner_on_december_31'],
   parent_of_a_child: ['ca/parent_of_a_child'],
+  partner_net_income: ['ca/spouse_net_income_line_4'],
+  partner_working_income: ['ca/cwb_spouse_working_income'],
+  // The children count is each province's own line: a jurisdiction that asks it lists it in `answerNames`.
+  children: [],
+  single_parent_child: ['ca/eligible_dependant_net_income_line_4'],
   eligible_dependant: ['ca-qc/cwb_eligible_dependant_line_38100'],
   designated_child: ['ca-qc/schedule_p_designated_child_line_50'],
 };

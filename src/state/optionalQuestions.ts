@@ -1,4 +1,10 @@
-import type { AnswerField } from '../adapters';
+import {
+  ASKED_WITH_PARTNER,
+  ASKED_WITHOUT_PARTNER,
+  type AnswerField,
+} from '../adapters';
+import { DOLLARS_TEXT_LENGTH } from '../money/dollarsText';
+import { wholeNumber } from '../money/wholeNumber';
 import { strings } from '../strings';
 import { daysInYear, type AnswerProblems, type AnswerTexts } from './answers';
 
@@ -51,8 +57,22 @@ export function withBirthMonth(
   return asked.filter((f) => f !== 'birth_month' || matches);
 }
 
-/** The widest dollar text: 14 digits, a point and two decimals. */
-const DOLLARS_LENGTH = 17;
+/**
+ * Drops what depends on the partner answer: the partner's incomes show only
+ * after Yes to the partner question, and the single parent question only
+ * when it is not Yes (a partner amount and a dependant amount are never both claimed).
+ */
+export function withFamily(
+  asked: readonly AnswerField[],
+  texts: AnswerTexts,
+): AnswerField[] {
+  const hasPartner = wholeNumber(texts.spouse_or_partner ?? '') === 1;
+  return asked.filter((f) => {
+    if (ASKED_WITH_PARTNER.includes(f)) return hasPartner;
+    if (ASKED_WITHOUT_PARTNER.includes(f)) return !hasPartner;
+    return true;
+  });
+}
 
 /** One optional box, with its words, as the form draws it. */
 export type QuestionView = {
@@ -66,6 +86,8 @@ export type QuestionView = {
   yesNo?: boolean;
   /** Dollar boxes take decimals; the others whole numbers. */
   decimal?: boolean;
+  /** A dollar box that takes a minus sign: a phone's decimal keypad has none, so it shows the text keypad. */
+  signed?: boolean;
   /** The home group the box belongs to: shown only while that group is ticked. */
   group?: HomeGroup;
   problem: string | null;
@@ -120,6 +142,39 @@ export function questionViews(
           maxLength: 1,
           yesNo: true,
         };
+      case 'partner_net_income':
+        return {
+          ...common,
+          label: copy.partnerNetIncome.label(taxYear),
+          hint: copy.partnerNetIncome.hint,
+          // Room for the minus sign.
+          maxLength: DOLLARS_TEXT_LENGTH + 1,
+          decimal: true,
+          signed: true,
+        };
+      case 'partner_working_income':
+        return {
+          ...common,
+          label: copy.partnerWorkingIncome.label(taxYear),
+          hint: copy.partnerWorkingIncome.hint,
+          maxLength: DOLLARS_TEXT_LENGTH,
+          decimal: true,
+        };
+      case 'children':
+        return {
+          ...common,
+          label: copy.children.label(taxYear),
+          hint: copy.children.hint,
+          maxLength: 2,
+        };
+      case 'single_parent_child':
+        return {
+          ...common,
+          label: copy.singleParentChild.label(taxYear),
+          hint: copy.singleParentChild.hint,
+          maxLength: 1,
+          yesNo: true,
+        };
       case 'eligible_dependant':
         return {
           ...common,
@@ -162,7 +217,7 @@ export function questionViews(
           ...common,
           label: copy.rentPaid.label(taxYear),
           hint: copy.rentPaid.hint,
-          maxLength: DOLLARS_LENGTH,
+          maxLength: DOLLARS_TEXT_LENGTH,
           decimal: true,
         };
       case 'school_taxes_paid':
@@ -170,7 +225,7 @@ export function questionViews(
           ...common,
           label: copy.schoolTaxes.label(taxYear),
           hint: copy.schoolTaxes.hint,
-          maxLength: DOLLARS_LENGTH,
+          maxLength: DOLLARS_TEXT_LENGTH,
           decimal: true,
         };
       case 'homeowner_credit_advance':
@@ -178,7 +233,7 @@ export function questionViews(
           ...common,
           label: copy.taxAdvance.label,
           hint: copy.taxAdvance.hint,
-          maxLength: DOLLARS_LENGTH,
+          maxLength: DOLLARS_TEXT_LENGTH,
           decimal: true,
         };
     }

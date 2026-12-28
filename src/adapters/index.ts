@@ -4,6 +4,8 @@ import { caMbAdapter } from './ca-mb';
 import { caNtAdapter } from './ca-nt';
 import { caNuAdapter } from './ca-nu';
 import { caOnAdapter } from './ca-on';
+import { caNsAdapter } from './ca-ns';
+import { caPeAdapter } from './ca-pe';
 import { caQcAdapter } from './ca-qc';
 import { caSkAdapter } from './ca-sk';
 import { caYtAdapter } from './ca-yt';
@@ -11,6 +13,12 @@ import { AdapterRegistry } from './registry';
 
 export * from './types';
 export { advancedGroups, fallbackResult } from './fallback';
+export {
+  ASKED_WITH_PARTNER,
+  ASKED_WITHOUT_PARTNER,
+  SENT_FOR_YES,
+  SENT_WHEN_BLANK,
+} from './questions';
 export { COMING_SOON } from './coming-soon';
 export { AdapterRegistry } from './registry';
 
@@ -21,7 +29,9 @@ adapters.register(caBcAdapter);
 adapters.register(caMbAdapter);
 adapters.register(caNtAdapter);
 adapters.register(caNuAdapter);
+adapters.register(caNsAdapter);
 adapters.register(caOnAdapter);
+adapters.register(caPeAdapter);
 adapters.register(caQcAdapter);
 adapters.register(caSkAdapter);
 adapters.register(caYtAdapter);

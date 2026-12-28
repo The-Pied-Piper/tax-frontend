@@ -183,7 +183,7 @@ export function OptionalQuestions({
           <input
             id={inputId}
             type="text"
-            inputMode={q.decimal ? 'decimal' : 'numeric'}
+            inputMode={q.signed ? 'text' : q.decimal ? 'decimal' : 'numeric'}
             autoComplete="off"
             maxLength={q.maxLength}
             value={q.value}

@@ -149,5 +149,9 @@ export type AnswerField =
   | 'days_at_address'
   | 'spouse_or_partner'
   | 'parent_of_a_child'
+  | 'partner_net_income'
+  | 'partner_working_income'
+  | 'children'
+  | 'single_parent_child'
   | 'eligible_dependant'
   | 'designated_child';

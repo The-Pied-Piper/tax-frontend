@@ -1,0 +1,32 @@
+import { describe, expect, it } from 'vitest';
+import { adapters } from './index';
+
+describe('family questions by place', () => {
+  it('sets each province’s own children line, and asks it nowhere else', () => {
+    const lines = {
+      'CA-ON': 'ca-on/on428_dependent_children_number_line_75',
+      'CA-MB': 'ca-mb/mb479_dependent_children_number_line_16',
+      'CA-SK': 'ca-sk/sk428_dependent_children_number_line_18',
+      'CA-NS': 'ca-ns/ns428_dependent_children_number_line_75',
+      'CA-PE': 'ca-pe/pe428_dependent_children_number_line_80',
+    };
+    for (const [code, line] of Object.entries(lines)) {
+      for (const year of [2025, 2026]) {
+        expect(adapters.questions(code, year)).toContain('children');
+        expect(adapters.answerNames(code, year, 'children')).toEqual([line]);
+      }
+    }
+    for (const code of ['CA-AB', 'CA-BC', 'CA-QC', 'CA-NT', 'CA-NB']) {
+      expect(adapters.questions(code, 2025)).not.toContain('children');
+    }
+  });
+
+  it('sends the partner’s working income to Québec’s own line', () => {
+    expect(
+      adapters.answerNames('CA-QC', 2025, 'partner_working_income'),
+    ).toEqual(['ca-qc/cwb_spouse_working_income']);
+    expect(
+      adapters.answerNames('CA-ON', 2025, 'partner_working_income'),
+    ).toEqual(['ca/cwb_spouse_working_income']);
+  });
+});

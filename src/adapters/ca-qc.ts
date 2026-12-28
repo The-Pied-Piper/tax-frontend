@@ -103,6 +103,8 @@ export const caQcAdapter: JurisdictionAdapter = {
   questions: [...SHARED_QUESTIONS, ELIGIBLE_DEPENDANT, DESIGNATED_CHILD],
   // The Québec Pension Plan has no stop at 70, so only turning 18 needs the month.
   birthMonthAges: [18],
+  // Québec's Canada workers benefit lines are its own.
+  answerNames: { partner_working_income: ['ca-qc/cwb_spouse_working_income'] },
   adapt(response): AdapterOutput {
     const found: Record<keyof typeof LABELS, Found | undefined> = {
       qpp: find(response, LABELS.qpp),
