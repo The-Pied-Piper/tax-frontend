@@ -19,7 +19,8 @@ function row(
 const cwb = (amount: string) => row('cwb', rows.canadaWorkersBenefit, amount);
 const provincial = (amount: string) =>
   row('provincial', rows.provincialCredits, amount);
-const ei = (amount: string) => row('ei', rows.eiOverpayment, amount);
+const premium = (amount: string) =>
+  row('premium', rows.quebecWorkPremium, amount);
 
 describe('BenefitsCard', () => {
   it('lists the part above $0 and keeps the $0 parts in a closed disclosure', async () => {
@@ -28,7 +29,7 @@ describe('BenefitsCard', () => {
       returnRows: [cwb('1665.00')],
       returnTotal: null,
       otherRows: [],
-      zeroRows: [ei('0.00'), provincial('0.00')],
+      zeroRows: [premium('0.00'), provincial('0.00')],
     };
     render(<BenefitsCard view={view} />);
     expect(
@@ -57,7 +58,7 @@ describe('BenefitsCard', () => {
       returnRows: [],
       returnTotal: null,
       otherRows: [],
-      zeroRows: [ei('0.00'), cwb('0.00'), provincial('0.00')],
+      zeroRows: [premium('0.00'), cwb('0.00'), provincial('0.00')],
     };
     render(<BenefitsCard view={view} />);
     expect(screen.getByText(copy.allZero)).toBeInTheDocument();
