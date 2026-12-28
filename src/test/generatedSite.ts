@@ -92,6 +92,20 @@ const engineAnswer70000 = engineOf(
 );
 
 /**
+ * The $70,000 answer with one trace line under each form, so every form still
+ * has its heading and its link in the advanced view. The lines are most of a
+ * page's size: for tests that follow links and read head tags, never the lines,
+ * building and parsing pages without the rest is about ten times faster.
+ */
+export const answerWithShortTrace = (): EngineAnswer => ({
+  ...engineAnswer70000,
+  trace: engineAnswer70000.trace?.map((form) => ({
+    ...form,
+    lines: form.lines.slice(0, 1),
+  })),
+});
+
+/**
  * What the local engine would answer: the $70,000 answer for every salary of every
  * province, or what `answerFor` makes of the province and the salary.
  */
