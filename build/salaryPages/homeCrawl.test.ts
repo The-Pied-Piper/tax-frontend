@@ -2,7 +2,7 @@ import { publishedSlugs } from '../../src/test/pageLinks';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  answerWithoutTrace,
+  answerWithShortTrace,
   engineOptions,
   listedIn,
   siteUrl as site,
@@ -48,6 +48,7 @@ async function build(
   options: {
     list?: 'alberta' | 'none';
     withHubs?: boolean;
+    fullTrace?: boolean;
   } = {},
 ) {
   const dir = outDir();
@@ -60,7 +61,11 @@ async function build(
         : undefined;
   const { written: salaryFiles, built } = await generateSalaryPages({
     published: publishedSlugs,
-    ...engineOptions(listedIn(provinces, list), list, answerWithoutTrace),
+    ...engineOptions(
+      listedIn(provinces, list),
+      list,
+      options.fullTrace ? undefined : answerWithShortTrace,
+    ),
     // Only the provinces the fake API lists: a site-URL build fails on any
     // other. The hubs below still take every province. With no province
     // returned the build is the no-site-URL one, which skips them instead.
@@ -128,8 +133,9 @@ function linksFrom(dir: string, file: string): Set<string> {
 }
 
 describe('crawl from the built home page', () => {
+  // The one test that reads the trace lines, so it builds with all of them.
   it('has no CA$ anywhere in the home page or any written page', async () => {
-    const { dir, written } = await build({ list: 'alberta' });
+    const { dir, written } = await build({ list: 'alberta', fullTrace: true });
     expect(written.length).toBeGreaterThan(0);
     for (const file of ['index.html', ...written]) {
       expect(readFileSync(join(dir, file), 'utf8'), file).not.toContain('CA$');

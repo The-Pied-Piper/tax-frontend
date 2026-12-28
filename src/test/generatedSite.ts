@@ -92,13 +92,17 @@ const engineAnswer70000 = engineOf(
 );
 
 /**
- * The $70,000 answer without its trace lines, which are most of a page's size.
- * For tests that follow links and read head tags, never the trace: building and
- * parsing pages without them is about ten times faster.
+ * The $70,000 answer with one trace line under each form, so every form still
+ * has its heading and its link in the advanced view. The lines are most of a
+ * page's size: for tests that follow links and read head tags, never the lines,
+ * building and parsing pages without the rest is about ten times faster.
  */
-export const answerWithoutTrace = (): EngineAnswer => ({
+export const answerWithShortTrace = (): EngineAnswer => ({
   ...engineAnswer70000,
-  trace: [],
+  trace: engineAnswer70000.trace?.map((form) => ({
+    ...form,
+    lines: form.lines.slice(0, 1),
+  })),
 });
 
 /**

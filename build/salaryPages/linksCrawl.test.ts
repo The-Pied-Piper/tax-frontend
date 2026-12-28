@@ -1,7 +1,7 @@
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  answerWithoutTrace,
+  answerWithShortTrace,
   engineOptions,
   listedIn,
   siteUrl as site,
@@ -34,7 +34,7 @@ async function build() {
   const published = new Set(contentPages.map((page) => page.slug));
   const { written: salaryFiles, built } = await generateSalaryPages({
     published,
-    ...engineOptions(provinces, withAlberta, answerWithoutTrace),
+    ...engineOptions(provinces, withAlberta, answerWithShortTrace),
     // Only the provinces the fake API lists: a site-URL build fails on any other.
     provinces: listedIn(provinces, withAlberta),
     outDir: dir,

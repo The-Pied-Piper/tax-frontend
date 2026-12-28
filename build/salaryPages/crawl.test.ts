@@ -7,7 +7,7 @@ const withoutForms: ReadonlySet<string> = new Set(
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  answerWithoutTrace,
+  answerWithShortTrace,
   engineOptions,
   listedIn,
   siteUrl as site,
@@ -45,7 +45,7 @@ async function build(options: { list?: 'xland' | 'alberta' } = {}) {
         : undefined;
   const { written } = await generateSalaryPages({
     published: withoutForms,
-    ...engineOptions([...provinces, xland], list, answerWithoutTrace),
+    ...engineOptions([...provinces, xland], list, answerWithShortTrace),
     // Only the provinces the fake API lists: a site-URL build fails on any other.
     provinces: listedIn(
       options.list === 'xland' ? [...provinces, xland] : provinces,
