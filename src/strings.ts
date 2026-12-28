@@ -681,14 +681,6 @@ export const strings = {
     allZero:
       'Checked for credits and benefits you can claim: $0 at this salary',
     rows: {
-      eiOverpayment: {
-        name: 'EI you paid in too much',
-        claimed: 'Worked out for you when you file',
-      },
-      quebecEiOverpayment: {
-        name: 'EI you paid in too much, minus your Québec parental insurance premium',
-        claimed: 'Worked out for you when you file your federal return',
-      },
       canadaWorkersBenefit: {
         name: 'Canada workers benefit',
         claimed: 'Claimed with Schedule 6',

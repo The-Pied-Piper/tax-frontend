@@ -15,8 +15,6 @@ const rows = strings.benefitsCard.rows;
 const WORDS: Readonly<
   Record<string, { name: string; claimed: string } | undefined>
 > = {
-  'Employment insurance (EI) overpayment': rows.eiOverpayment,
-  'Net EI overpayment': rows.quebecEiOverpayment,
   'Canada workers benefit (CWB)': rows.canadaWorkersBenefit,
   'Provincial or territorial credits': rows.provincialCredits,
   'Tax credits respecting the work premium': rows.quebecWorkPremium,
