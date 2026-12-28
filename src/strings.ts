@@ -466,8 +466,8 @@ export const strings = {
     yesNoInvalid: 'Choose Yes or No.',
     spouse: {
       label: (taxYear: number) =>
-        `Did you have a spouse or common-law partner on December 31, ${String(taxYear)}?`,
-      hint: 'Answer Yes if you were married or common-law on December 31 and were not separated for 90 days or more, including December 31, because the relationship broke down. It sets your partner-related credits and, if you were under 19, your age-based credits. If you answer Yes, you can also give your partner’s income below.',
+        `Did you have a spouse or common-law partner on December 31, ${String(taxYear)}, or did your partner die during ${String(taxYear)}?`,
+      hint: 'Answer Yes if you were married or common-law on December 31 and were not separated for 90 days or more, including December 31, because the relationship broke down. Also answer Yes if your spouse or common-law partner died during the year. It sets your partner-related credits and, if you were under 19, your age-based credits. If you answer Yes because your partner was alive on December 31, you can also give your partner’s income below.',
     },
     parent: {
       label: 'Are you a parent?',
