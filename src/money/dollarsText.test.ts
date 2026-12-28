@@ -53,7 +53,7 @@ describe('isNegativeDollars', () => {
   it('is true only for a plain amount with a minus sign in front', () => {
     expect(isNegativeDollars('-5')).toBe(true);
     expect(isNegativeDollars(' -5.50 ')).toBe(true);
-    for (const text of ['5', '-', '-abc', '--5', '']) {
+    for (const text of ['5', '-', '-abc', '--5', '- 5', '']) {
       expect(isNegativeDollars(text), text).toBe(false);
     }
   });
