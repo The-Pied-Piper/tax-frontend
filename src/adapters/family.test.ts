@@ -21,6 +21,20 @@ describe('family questions by place', () => {
     }
   });
 
+  it('asks Québec alone for the partner’s Québec income', () => {
+    expect(adapters.questions('CA-QC', 2025)).toContain(
+      'partner_quebec_income',
+    );
+    expect(
+      adapters.answerNames('CA-QC', 2025, 'partner_quebec_income'),
+    ).toEqual(['ca-qc/spouse_net_income_line_275']);
+    for (const code of ['CA-ON', 'CA-BC', 'CA-NS']) {
+      expect(adapters.questions(code, 2025)).not.toContain(
+        'partner_quebec_income',
+      );
+    }
+  });
+
   it('sends the partner’s working income to Québec’s own line', () => {
     expect(
       adapters.answerNames('CA-QC', 2025, 'partner_working_income'),

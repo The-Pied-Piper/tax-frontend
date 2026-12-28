@@ -160,6 +160,14 @@ export function questionViews(
           maxLength: DOLLARS_TEXT_LENGTH,
           decimal: true,
         };
+      case 'partner_quebec_income':
+        return {
+          ...common,
+          label: copy.partnerQuebecIncome.label(taxYear),
+          hint: copy.partnerQuebecIncome.hint,
+          maxLength: DOLLARS_TEXT_LENGTH,
+          decimal: true,
+        };
       case 'children':
         return {
           ...common,

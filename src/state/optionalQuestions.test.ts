@@ -185,6 +185,7 @@ describe('withFamily', () => {
     'spouse_or_partner',
     'partner_net_income',
     'partner_working_income',
+    'partner_quebec_income',
     'single_parent_child',
     'children',
   ] as const;
@@ -194,6 +195,7 @@ describe('withFamily', () => {
       'spouse_or_partner',
       'partner_net_income',
       'partner_working_income',
+      'partner_quebec_income',
       'children',
     ]);
   });
