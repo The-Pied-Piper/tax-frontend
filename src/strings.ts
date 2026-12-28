@@ -493,7 +493,7 @@ export const strings = {
     partnerLivedWith: {
       label: (taxYear: number) =>
         `Throughout ${String(taxYear)}, were you living with your partner, supporting them, or being supported by them?`,
-      hint: 'Answer No if, at any point in the year, none of these was true: you were living with your spouse or common-law partner, you were supporting them, or they were supporting you. For example, you lived separate and apart because of a breakdown of your relationship. Otherwise answer Yes. It is one of the conditions for the amount for an eligible dependant. Leave blank to count it as Yes.',
+      hint: 'Answer No if, at any point in the year, none of these was true: you were living with your spouse or common-law partner, you were supporting them, or they were supporting you. Otherwise answer Yes. It is one of the conditions for the amount for an eligible dependant. Leave blank to count it as Yes.',
     },
     // Québec only: asked right after the partner's income, and needed before the answer can be worked out.
     partnerQuebecIncome: {
@@ -623,7 +623,7 @@ export const strings = {
       partnerLivedWith: (yes: boolean) =>
         yes
           ? 'living with, supporting or supported by your partner'
-          : 'at some point, none of: living with, supporting or supported by your partner',
+          : 'at some point, none of living with, supporting or being supported by your partner',
       partnerNetIncome: (amount: string) => `partner’s income ${amount}`,
       partnerWorkingIncome: (amount: string) =>
         `partner’s working income ${amount}`,
