@@ -16,6 +16,8 @@ export const PARENT_OF_A_CHILD = 'parent_of_a_child' satisfies AnswerField;
 export const PARTNER_NET_INCOME = 'partner_net_income' satisfies AnswerField;
 export const PARTNER_WORKING_INCOME =
   'partner_working_income' satisfies AnswerField;
+export const PARTNER_QUEBEC_INCOME =
+  'partner_quebec_income' satisfies AnswerField;
 export const CHILDREN = 'children' satisfies AnswerField;
 export const SINGLE_PARENT_CHILD = 'single_parent_child' satisfies AnswerField;
 export const ELIGIBLE_DEPENDANT = 'eligible_dependant' satisfies AnswerField;
@@ -36,6 +38,7 @@ export const SHARED_QUESTIONS: readonly AnswerField[] = [
 export const ASKED_WITH_PARTNER: readonly AnswerField[] = [
   PARTNER_NET_INCOME,
   PARTNER_WORKING_INCOME,
+  PARTNER_QUEBEC_INCOME,
 ];
 
 /** Asked unless the answer to the partner question is Yes: a partner amount and a dependant amount are never both claimed. */
@@ -51,6 +54,11 @@ export const ASKED_WITHOUT_PARTNER: readonly AnswerField[] = [
 export const SENT_FOR_YES: Partial<Record<AnswerField, string>> = {
   [SINGLE_PARENT_CHILD]: '0',
 };
+
+/** Asked questions that must be answered: the engine refuses the request without them. */
+export const REQUIRED_WHEN_ASKED: readonly AnswerField[] = [
+  PARTNER_QUEBEC_INCOME,
+];
 
 /** What an asked answer left blank sends: a partner with no income has net income 0, which the engine needs once a partner is claimed. */
 export const SENT_WHEN_BLANK: Partial<Record<AnswerField, string>> = {
@@ -79,6 +87,7 @@ export const ENGINE_NAMES: Record<AnswerField, readonly string[]> = {
   parent_of_a_child: ['ca/parent_of_a_child'],
   partner_net_income: ['ca/spouse_net_income_line_4'],
   partner_working_income: ['ca/cwb_spouse_working_income'],
+  partner_quebec_income: ['ca-qc/spouse_net_income_line_275'],
   // The children count is each province's own line: a jurisdiction that asks it lists it in `answerNames`.
   children: [],
   single_parent_child: ['ca/eligible_dependant_net_income_line_4'],

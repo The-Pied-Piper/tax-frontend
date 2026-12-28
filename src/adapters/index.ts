@@ -16,6 +16,7 @@ export { advancedGroups, fallbackResult } from './fallback';
 export {
   ASKED_WITH_PARTNER,
   ASKED_WITHOUT_PARTNER,
+  REQUIRED_WHEN_ASKED,
   SENT_FOR_YES,
   SENT_WHEN_BLANK,
 } from './questions';

@@ -8,11 +8,14 @@ import { find, row, sameUnit, type Found, type Wanted } from './ca-federal';
 import {
   DESIGNATED_CHILD,
   ELIGIBLE_DEPENDANT,
+  PARTNER_NET_INCOME,
+  PARTNER_QUEBEC_INCOME,
   SHARED_QUESTIONS,
 } from './questions';
 import { advancedGroups, fallbackResult, responseUnit } from './fallback';
 import type {
   AdapterOutput,
+  AnswerField,
   AdvancedGroup,
   JurisdictionAdapter,
 } from './types';
@@ -100,7 +103,14 @@ function quebecFallback(
 
 export const caQcAdapter: JurisdictionAdapter = {
   jurisdictionCode: 'CA-QC',
-  questions: [...SHARED_QUESTIONS, ELIGIBLE_DEPENDANT, DESIGNATED_CHILD],
+  // Québec's own question on the partner's income follows the shared one.
+  questions: [
+    ...SHARED_QUESTIONS.flatMap<AnswerField>((field) =>
+      field === PARTNER_NET_INCOME ? [field, PARTNER_QUEBEC_INCOME] : [field],
+    ),
+    ELIGIBLE_DEPENDANT,
+    DESIGNATED_CHILD,
+  ],
   // The Québec Pension Plan has no stop at 70, so only turning 18 needs the month.
   birthMonthAges: [18],
   // Québec's Canada workers benefit lines are its own.
