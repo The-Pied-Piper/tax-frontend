@@ -1208,21 +1208,6 @@
       "name": "Form ON428: Ontario Tax",
       "lines": [
         {
-          "label": "on428_donations_credit_line_49",
-          "name": "Donations and gifts",
-          "reference": "49",
-          "amount": "0",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "No value given, so the form's default gives CA$0.00."
-        },
-        {
           "label": "on428_pension_income_amount",
           "name": "Pension income amount",
           "reference": "27",
@@ -1238,67 +1223,6 @@
           "text": "No value given, so the form's default gives CA$0.00."
         },
         {
-          "label": "on428_qualifying_food_donations_line_87",
-          "name": null,
-          "reference": "87 box A",
-          "amount": "0",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "No value given, so the form's default gives CA$0.00."
-        },
-        {
-          "label": "on428_additional_tax_for_minimum_tax_line_72",
-          "name": "Ontario additional tax for minimum tax purposes",
-          "reference": "72",
-          "amount": "0",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "Left blank, taken as CA$0.00."
-        },
-        {
-          "label": "on428_tax_reduction_conditions_count_line_80",
-          "name": null,
-          "reference": null,
-          "amount": "0",
-          "unit": null,
-          "text": "Condition 1 \"There is an amount on line 72\" (read line 72 (CA$0.00)) does not apply."
-        },
-        {
-          "label": "on428_tax_reduction_conditions_count_line_80",
-          "name": null,
-          "reference": null,
-          "amount": "1",
-          "unit": null,
-          "text": "No condition applies, so the count is 1."
-        },
-        {
-          "label": "on428_farmers_food_donation_credit_line_87",
-          "name": "Community food program donation tax credit for farmers",
-          "reference": "87 box B",
-          "amount": "0.00",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "25% of line 87 box A (CA$0.00) gives CA$0.00 (rounded to the nearest cent)."
-        },
-        {
           "label": "basic_personal_amount",
           "name": "Basic personal amount",
           "reference": "9",
@@ -1312,21 +1236,6 @@
             "as_percentage": false
           },
           "text": "Credit amount of 12747.00 (rounded to the nearest cent)."
-        },
-        {
-          "label": "on428_basic_reduction_line_74",
-          "name": "Basic reduction",
-          "reference": "74",
-          "amount": "294.00",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "Credit amount of 294.00 (rounded to the nearest cent)."
         },
         {
           "label": "on428_cpp_base_credit_amount_line_19",
@@ -1357,21 +1266,6 @@
             "as_percentage": false
           },
           "text": "Line 16 of T2204 (CA$1077.48) gives CA$1077.48."
-        },
-        {
-          "label": "on428_lift_credit_line_85",
-          "name": "Low-income individuals and families tax (LIFT) credit",
-          "reference": "85",
-          "amount": "0.00",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "Line 20 of Schedule ON428-A (CA$0.00) gives CA$0.00."
         },
         {
           "label": "on428_taxable_income_line_1",
@@ -1425,36 +1319,6 @@
             "as_percentage": false
           },
           "text": "Line 1 (CA$88926.00) falls in a bracket with CA$2670.74 of tax on the income below it."
-        },
-        {
-          "label": "on428_taxable_income_line_89",
-          "name": null,
-          "reference": "1",
-          "amount": "88926.00",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "Line 26000 of T1 Income Tax and Benefit Return, Steps 2 to 4 (CA$88926.00) gives CA$88926.00."
-        },
-        {
-          "label": "on428_ontario_health_premium_line_89",
-          "name": "Ontario health premium",
-          "reference": "89",
-          "amount": "750.00",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "Line 1 (CA$88926.00) is over 72600.00, so the amount is CA$750.00 (rounded to the nearest cent)."
         },
         {
           "label": "on428_taxable_income_over_lower_bound_line_4",
@@ -1562,21 +1426,6 @@
           "text": "Line 28 (CA$17180.58) gives CA$17180.58 (rounded to the nearest cent)."
         },
         {
-          "label": "on428_credits_with_transfers_line_35",
-          "name": null,
-          "reference": "35",
-          "amount": "17180.58",
-          "unit": {
-            "name": "ca/cad",
-            "placement": "before",
-            "singular": "CA$",
-            "plural": "CA$",
-            "spaced": false,
-            "as_percentage": false
-          },
-          "text": "Line 31 (CA$17180.58) gives CA$17180.58 (rounded to the nearest cent)."
-        },
-        {
           "label": "on428_tax_on_taxable_income_line_8",
           "name": "Ontario tax on taxable income",
           "reference": "8",
@@ -1590,6 +1439,163 @@
             "as_percentage": false
           },
           "text": "Line 6 (CA$3297.66) plus line 7 (CA$2670.74) gives CA$5968.40 (rounded to the nearest cent)."
+        }
+      ]
+    },
+    {
+      "form": "ca-on/on428_tax",
+      "name": "Form ON428: Ontario Tax",
+      "lines": [
+        {
+          "label": "on428_donations_credit_line_49",
+          "name": "Donations and gifts",
+          "reference": "49",
+          "amount": "0",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "No value given, so the form's default gives CA$0.00."
+        },
+        {
+          "label": "on428_qualifying_food_donations_line_87",
+          "name": null,
+          "reference": "87 box A",
+          "amount": "0",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "No value given, so the form's default gives CA$0.00."
+        },
+        {
+          "label": "on428_additional_tax_for_minimum_tax_line_72",
+          "name": "Ontario additional tax for minimum tax purposes",
+          "reference": "72",
+          "amount": "0",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "Left blank, taken as CA$0.00."
+        },
+        {
+          "label": "on428_tax_reduction_conditions_count_line_80",
+          "name": null,
+          "reference": null,
+          "amount": "0",
+          "unit": null,
+          "text": "Condition 1 \"There is an amount on line 72\" (read line 72 (CA$0.00)) does not apply."
+        },
+        {
+          "label": "on428_tax_reduction_conditions_count_line_80",
+          "name": null,
+          "reference": null,
+          "amount": "1",
+          "unit": null,
+          "text": "No condition applies, so the count is 1."
+        },
+        {
+          "label": "on428_farmers_food_donation_credit_line_87",
+          "name": "Community food program donation tax credit for farmers",
+          "reference": "87 box B",
+          "amount": "0.00",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "25% of line 87 box A (CA$0.00) gives CA$0.00 (rounded to the nearest cent)."
+        },
+        {
+          "label": "on428_basic_reduction_line_74",
+          "name": "Basic reduction",
+          "reference": "74",
+          "amount": "294.00",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "Credit amount of 294.00 (rounded to the nearest cent)."
+        },
+        {
+          "label": "on428_lift_credit_line_85",
+          "name": "Low-income individuals and families tax (LIFT) credit",
+          "reference": "85",
+          "amount": "0.00",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "Line 20 of Schedule ON428-A (CA$0.00) gives CA$0.00."
+        },
+        {
+          "label": "on428_taxable_income_line_89",
+          "name": null,
+          "reference": "1",
+          "amount": "88926.00",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "Line 26000 of T1 Income Tax and Benefit Return, Steps 2 to 4 (CA$88926.00) gives CA$88926.00."
+        },
+        {
+          "label": "on428_ontario_health_premium_line_89",
+          "name": "Ontario health premium",
+          "reference": "89",
+          "amount": "750.00",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "Line 1 (CA$88926.00) is over 72600.00, so the amount is CA$750.00 (rounded to the nearest cent)."
+        },
+        {
+          "label": "on428_credits_with_transfers_line_35",
+          "name": null,
+          "reference": "35",
+          "amount": "17180.58",
+          "unit": {
+            "name": "ca/cad",
+            "placement": "before",
+            "singular": "CA$",
+            "plural": "CA$",
+            "spaced": false,
+            "as_percentage": false
+          },
+          "text": "Line 31 (CA$17180.58) gives CA$17180.58 (rounded to the nearest cent)."
         },
         {
           "label": "on428_tax_reduction_line_77",

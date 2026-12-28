@@ -34,6 +34,7 @@ describe('FORM_PAGE_OF', () => {
   it('is exactly the engine-key table', () => {
     expect({ ...FORM_PAGE_OF }).toEqual({
       'ca-on/on428': 'on428',
+      'ca-on/on428_tax': 'on428',
       'ca-on/on428_a': 'on428-a',
       'ca-ab/ab428': 'ab428',
       'ca-ab/ab428_credits': 'ab428',
@@ -99,6 +100,7 @@ describe('FORM_PAGE_OF', () => {
 describe('pageOfForm', () => {
   it('gives the page id of a form with a page', () => {
     expect(pageOfForm('ca-on/on428')).toBe('on428');
+    expect(pageOfForm('ca-on/on428_tax')).toBe('on428');
     expect(pageOfForm('ca/t2204')).toBe('t2204');
   });
 

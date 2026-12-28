@@ -5,7 +5,7 @@ import type { JurisdictionAdapter } from './types';
 
 /** Ontario's own lines; the federal rows come from `ca-federal.ts`. */
 const ONTARIO: ProvincialLine = {
-  wanted: { form: 'ca-on/on428', label: 'on428_ontario_tax_line_90' },
+  wanted: { form: 'ca-on/on428_tax', label: 'on428_ontario_tax_line_90' },
   id: 'ontario-tax',
   text: {
     cpp2Zero: strings.adapters.caOn.cpp2Zero,

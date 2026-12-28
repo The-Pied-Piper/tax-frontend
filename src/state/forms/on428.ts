@@ -1,7 +1,8 @@
 import { figuresOf, type FormPageSpec } from '../formPage';
 import { contentPath, formSlug } from '../siteLinks';
 
-const { result, printed } = figuresOf('ca-on/on428');
+const { result, printed } = figuresOf('ca-on/on428_tax');
+const main = figuresOf('ca-on/on428');
 
 /** Form ON428 in plain words. The figures are the 2025 form's, at a $70,000 salary. */
 export const on428: FormPageSpec = {
@@ -25,7 +26,7 @@ export const on428: FormPageSpec = {
       example:
         '{taken}, the extra part of your pension plan payments, is taken off first. That leaves a taxable income of {income}.',
       figures: {
-        income: result('$69,335', 'on428_taxable_income_line_1'),
+        income: main.result('$69,335', 'on428_taxable_income_line_1'),
         taken: result(
           '$665',
           'deductions_from_total_income',
@@ -42,15 +43,18 @@ export const on428: FormPageSpec = {
       example:
         'Your income reaches the slice that starts at {start}. That slice is taxed at {rate}. The tax on the slices below it comes to {below}. The {above} of your income above {start} adds {added}. Ontario tax before credits: {tax}.',
       figures: {
-        start: result('$52,886', 'on428_bracket_lower_bound_line_3'),
-        rate: result('9.15%', 'on428_bracket_column_rate_line_5'),
-        below: result('$2,670.74', 'on428_tax_at_column_start_line_7'),
-        above: result(
+        start: main.result('$52,886', 'on428_bracket_lower_bound_line_3'),
+        rate: main.result('9.15%', 'on428_bracket_column_rate_line_5'),
+        below: main.result('$2,670.74', 'on428_tax_at_column_start_line_7'),
+        above: main.result(
           '$16,449',
           'on428_taxable_income_over_lower_bound_line_4',
         ),
-        added: result('$1,505.08', 'on428_excess_times_column_rate_line_6'),
-        tax: result('$4,175.82', 'on428_tax_on_taxable_income_line_8'),
+        added: main.result(
+          '$1,505.08',
+          'on428_excess_times_column_rate_line_6',
+        ),
+        tax: main.result('$4,175.82', 'on428_tax_on_taxable_income_line_8'),
       },
     },
     {
@@ -62,14 +66,14 @@ export const on428: FormPageSpec = {
       example:
         'The amounts add up to {total}. {rate} of that is {discount}. Your tax drops from {before} to {after}.',
       figures: {
-        basic: result('$12,747', 'basic_personal_amount'),
+        basic: main.result('$12,747', 'basic_personal_amount'),
         rate: printed('5.05%', '5.05% of line 44'),
         total: result('$17,116.23', 'on428_total_credit_amounts_line_44'),
         discount: result(
           '$864.37',
           'on428_credit_amounts_at_credit_rate_line_46',
         ),
-        before: result('$4,175.82', 'on428_tax_on_taxable_income_line_8'),
+        before: main.result('$4,175.82', 'on428_tax_on_taxable_income_line_8'),
         after: result('$3,311.45', 'on428_tax_minus_credits_line_53'),
       },
     },
