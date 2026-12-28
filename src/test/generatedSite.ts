@@ -92,6 +92,16 @@ const engineAnswer70000 = engineOf(
 );
 
 /**
+ * The $70,000 answer without its trace lines, which are most of a page's size.
+ * For tests that follow links and read head tags, never the trace: building and
+ * parsing pages without them is about ten times faster.
+ */
+export const answerWithoutTrace = (): EngineAnswer => ({
+  ...engineAnswer70000,
+  trace: [],
+});
+
+/**
  * What the local engine would answer: the $70,000 answer for every salary of every
  * province, or what `answerFor` makes of the province and the salary.
  */
