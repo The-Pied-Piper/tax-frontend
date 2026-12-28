@@ -328,7 +328,7 @@ describe('the credits and benefits card copy', () => {
       medicalExpenseSupplement: {
         name: 'Medical expense supplement',
         claimed:
-          'Worked out for you when you file your federal return. You get it if you claimed medical expenses, you are 18 or older, and your family income is low.',
+          'Worked out for you when you file your federal return. You may be able to claim it if you claimed medical expenses, you are 18 or older, you lived in Canada all year, you earned some money from work, and your family income is low.',
       },
     });
   });
