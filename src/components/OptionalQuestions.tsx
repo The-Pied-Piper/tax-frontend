@@ -34,7 +34,7 @@ function Disclosure({
   blocked: number;
   /** False for a section with no problem in it: a stopped press leaves it as it is. */
   opensOnBlocked?: boolean;
-  /** A subsection inside the main disclosure: smaller, and spans the whole grid row. */
+  /** A subsection inside the main disclosure: set one step in from the toggle. */
   section?: boolean;
   children: ReactNode;
 }) {

@@ -30,7 +30,7 @@ const GROUPS: Partial<Record<AnswerField, HomeGroup>> = {
   days_at_address: 'own',
 };
 
-/** The questions about the person's family: drawn together under one heading. */
+/** The questions about the person's family: drawn together in one subsection. */
 const FAMILY: readonly AnswerField[] = [
   'spouse_or_partner',
   'partner_lived_with',
@@ -46,7 +46,7 @@ const FAMILY: readonly AnswerField[] = [
   'designated_child',
 ];
 
-/** The questions about the person's savings: drawn together under one heading. */
+/** The questions about the person's savings: drawn together in one subsection. */
 const SAVINGS: readonly AnswerField[] = [
   'rrsp_contributions',
   'rrsp_contributions_early',
@@ -119,9 +119,9 @@ export type QuestionView = {
   signed?: boolean;
   /** The home group the box belongs to: shown only while that group is ticked. */
   group?: HomeGroup;
-  /** A family question: drawn under the family heading. */
+  /** A family question: drawn in the family subsection. */
   family?: true;
-  /** A savings question: drawn under the savings heading. */
+  /** A savings question: drawn in the savings subsection. */
   savings?: true;
   problem: string | null;
 };

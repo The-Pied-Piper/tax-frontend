@@ -75,6 +75,9 @@ describe('OptionalQuestions, home questions', () => {
   async function open() {
     const user = userEvent.setup();
     await user.click(screen.getByText(strings.optionalQuestions.toggle));
+    const homeSummary = screen.getByText('Your home', { selector: 'summary' });
+    await user.click(homeSummary);
+    expect(homeSummary.closest('details')).toHaveAttribute('open');
     return user;
   }
 
@@ -232,8 +235,11 @@ describe('OptionalQuestions, home questions', () => {
         onChange={() => undefined}
       />,
     );
-    await open();
+    await userEvent
+      .setup()
+      .click(screen.getByText(strings.optionalQuestions.toggle));
     expect(screen.queryByRole('checkbox')).toBeNull();
+    expect(screen.queryByText('Your home', { selector: 'summary' })).toBeNull();
   });
 
   it('takes decimals on a dollar box', () => {
@@ -465,6 +471,64 @@ describe('OptionalQuestions, subsections', () => {
     expect(summaryOf('About you').closest('details')).toContainElement(
       screen.getByLabelText('Year you were born'),
     );
+  });
+
+  it('draws no home subsection without a year', async () => {
+    const user = userEvent.setup();
+    render(
+      <OptionalQuestions
+        questions={[birth, rentBox]}
+        onChange={() => undefined}
+      />,
+    );
+    await user.click(screen.getByText(strings.optionalQuestions.toggle));
+    expect(screen.queryByText('Your home', { selector: 'summary' })).toBeNull();
+  });
+
+  it('a stopped press opens the home subsection that holds the problem', async () => {
+    const user = userEvent.setup();
+    const props = {
+      year: 2025,
+      home: { rent: true, own: null },
+      onChange: () => undefined,
+    };
+    const { rerender } = render(
+      <OptionalQuestions questions={[birth, rentBox]} {...props} />,
+    );
+    await user.click(screen.getByText(strings.optionalQuestions.toggle));
+    rerender(
+      <OptionalQuestions
+        questions={[birth, { ...rentBox, problem: 'Not an amount.' }]}
+        blocked={1}
+        {...props}
+      />,
+    );
+    expect(summaryOf('Your home').closest('details')).toHaveAttribute('open');
+    expect(summaryOf('About you').closest('details')).not.toHaveAttribute(
+      'open',
+    );
+  });
+
+  it('a stopped press opens a family subsection that holds the problem', async () => {
+    const user = userEvent.setup();
+    const bad = { ...partner, problem: 'Choose Yes or No.' };
+    const { rerender } = render(
+      <OptionalQuestions
+        questions={[birth, bad]}
+        year={2025}
+        onChange={() => undefined}
+      />,
+    );
+    await user.click(screen.getByText(strings.optionalQuestions.toggle));
+    rerender(
+      <OptionalQuestions
+        questions={[birth, bad]}
+        blocked={1}
+        year={2025}
+        onChange={() => undefined}
+      />,
+    );
+    expect(summaryOf('Your family').closest('details')).toHaveAttribute('open');
   });
 
   it('a stopped press opens only the subsection that holds the problem', async () => {
