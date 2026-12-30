@@ -26,20 +26,27 @@ type Props = {
 function Disclosure({
   summary,
   blocked,
+  opensOnBlocked = true,
+  section = false,
   children,
 }: {
   summary: string;
   blocked: number;
+  /** False for a section with no problem in it: a stopped press leaves it as it is. */
+  opensOnBlocked?: boolean;
+  /** A subsection inside the main disclosure: set one step in from the toggle. */
+  section?: boolean;
   children: ReactNode;
 }) {
   const [opened, setOpened] = useState(false);
   const [seenBlocked, setSeenBlocked] = useState(blocked);
   if (blocked !== seenBlocked) {
     setSeenBlocked(blocked);
-    setOpened(true);
+    if (opensOnBlocked) setOpened(true);
   }
   return (
     <details
+      className={section ? styles.section : undefined}
       open={opened}
       onToggle={(e) => {
         setOpened(e.currentTarget.open);
@@ -232,20 +239,45 @@ export function OptionalQuestions({
       </Fragment>
     );
   }
+  // Each kind of question is its own closed subsection; a stopped press of
+  // Calculate opens the ones that hold a problem.
+  function section(
+    key: string,
+    heading: string,
+    boxes: readonly ReactNode[],
+    list: readonly QuestionView[],
+  ) {
+    return (
+      <Disclosure
+        key={key}
+        summary={heading}
+        blocked={blocked}
+        opensOnBlocked={list.some((q) => q.problem !== null)}
+        section
+      >
+        <div className={styles.questions}>{boxes}</div>
+      </Disclosure>
+    );
+  }
+  const homeQuestions = questions.filter((q) => q.group !== undefined);
   return (
     <Disclosure summary={copy.toggle} blocked={blocked}>
-      <div className={styles.questions}>
+      <div className={styles.sections}>
         <p className={styles.intro}>{copy.intro}</p>
-        {plain.map(field)}
-        {family.length > 0 && (
-          <h3 className={styles.familyHeading}>{copy.familyHeading}</h3>
-        )}
-        {family.map(field)}
-        {savings.length > 0 && (
-          <h3 className={styles.familyHeading}>{copy.savingsHeading}</h3>
-        )}
-        {savings.map(field)}
-        {groups.map(homeGroup)}
+        {savings.length > 0 &&
+          section('savings', copy.savingsHeading, savings.map(field), savings)}
+        {plain.length > 0 &&
+          section('personal', copy.personalHeading, plain.map(field), plain)}
+        {family.length > 0 &&
+          section('family', copy.familyHeading, family.map(field), family)}
+        {groups.length > 0 &&
+          year !== undefined &&
+          section(
+            'home',
+            copy.homeHeading,
+            groups.map(homeGroup),
+            homeQuestions,
+          )}
       </div>
     </Disclosure>
   );
