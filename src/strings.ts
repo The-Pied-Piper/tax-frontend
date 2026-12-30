@@ -475,7 +475,7 @@ export const strings = {
     },
     parent: {
       label: 'Are you a parent?',
-      hint: 'Answer Yes if you are a parent of a child, whatever your own age. A Yes counts you as a parent for credits that depend on it, such as the Canada workers benefit and some provincial credits, and shows the questions about your children below.',
+      hint: 'Answer Yes if you are a parent of a child, whatever your own age. For the Canada workers benefit, a child also includes your spouse or common-law partner’s child. It also includes a person in your custody and control who was wholly dependent on you for support. And it includes a child you lived with and cared for under a kinship or close relationship program, unless you get the Children’s Special Allowance for them. A Yes counts you as a parent for credits that depend on it, such as the Canada workers benefit and some provincial credits, and shows the questions about your children below.',
     },
     // Family questions. The two partner incomes show only after Yes to the partner question above.
     partnerNetIncome: {
