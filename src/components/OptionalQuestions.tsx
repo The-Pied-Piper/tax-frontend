@@ -52,7 +52,9 @@ function Disclosure({
         setOpened(e.currentTarget.open);
       }}
     >
-      <summary className={styles.summary}>{summary}</summary>
+      <summary className={section ? styles.sectionSummary : styles.summary}>
+        {summary}
+      </summary>
       {children}
     </details>
   );
@@ -264,10 +266,10 @@ export function OptionalQuestions({
     <Disclosure summary={copy.toggle} blocked={blocked}>
       <div className={styles.sections}>
         <p className={styles.intro}>{copy.intro}</p>
-        {savings.length > 0 &&
-          section('savings', copy.savingsHeading, savings.map(field), savings)}
         {plain.length > 0 &&
           section('personal', copy.personalHeading, plain.map(field), plain)}
+        {savings.length > 0 &&
+          section('savings', copy.savingsHeading, savings.map(field), savings)}
         {family.length > 0 &&
           section('family', copy.familyHeading, family.map(field), family)}
         {groups.length > 0 &&

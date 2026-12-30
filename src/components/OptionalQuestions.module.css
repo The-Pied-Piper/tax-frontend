@@ -92,6 +92,39 @@ details[open] > .summary::after {
   margin-top: 16px;
 }
 
+/* A subsection's summary has a caret (the same glyphs as the benefits card), unlike the box of the main toggle. */
+.sectionSummary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--radius-control);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.sectionSummary::-webkit-details-marker {
+  display: none;
+}
+
+.sectionSummary::before {
+  content: '▸';
+  display: inline-block;
+  width: 1.2em;
+  color: var(--muted);
+}
+
+details[open] > .sectionSummary::before {
+  content: '▾';
+}
+
+.sectionSummary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* A subsection sits under the main disclosure, one step in. */
 .section {
   margin-left: 4px;

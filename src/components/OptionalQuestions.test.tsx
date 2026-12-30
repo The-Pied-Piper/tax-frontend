@@ -424,7 +424,7 @@ describe('OptionalQuestions, subsections', () => {
     return screen.getByText(name, { selector: 'summary' });
   }
 
-  it('draws savings, about you and family as separate closed subsections, savings first', async () => {
+  it('draws about you, savings and family as separate closed subsections, about you first', async () => {
     const user = userEvent.setup();
     render(
       <OptionalQuestions
@@ -434,7 +434,7 @@ describe('OptionalQuestions, subsections', () => {
       />,
     );
     await user.click(screen.getByText(strings.optionalQuestions.toggle));
-    const names = ['Your savings', 'About you', 'Your family'];
+    const names = ['About you', 'Your savings', 'Your family'];
     const details = names.map((n) => summaryOf(n).closest('details'));
     for (const d of details) expect(d).not.toHaveAttribute('open');
     const order = screen
@@ -449,6 +449,22 @@ describe('OptionalQuestions, subsections', () => {
       screen.getByRole('group', { name: 'Did you have a partner?' }),
     );
     expect(details[0]).not.toHaveAttribute('open');
+  });
+
+  it('gives a subsection a caret summary, and keeps the main toggle the box', async () => {
+    const user = userEvent.setup();
+    render(
+      <OptionalQuestions
+        questions={[birth]}
+        year={2025}
+        onChange={() => undefined}
+      />,
+    );
+    await user.click(screen.getByText(strings.optionalQuestions.toggle));
+    expect(summaryOf('About you').className).toContain('sectionSummary');
+    expect(
+      screen.getByText(strings.optionalQuestions.toggle).className,
+    ).not.toContain('sectionSummary');
   });
 
   it('draws only the subsections that have a question', async () => {
