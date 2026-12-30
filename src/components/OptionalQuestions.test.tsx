@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { HomeTicks, QuestionView } from '../state/optionalQuestions';
 import { strings } from '../strings';
@@ -621,5 +621,37 @@ describe('OptionalQuestions, follow-up questions', () => {
     );
     // jsdom cannot say it prefers less motion, so the box leaves at once.
     expect(screen.queryByLabelText('Partner income')).toBeNull();
+  });
+
+  it('keeps a box on the page while it fades out, then removes it', async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    try {
+      const { rerender } = render(
+        <OptionalQuestions
+          questions={[partner, income]}
+          onChange={() => undefined}
+        />,
+      );
+      await user.click(screen.getByText(strings.optionalQuestions.toggle));
+      await user.click(
+        screen.getByText(strings.optionalQuestions.familyHeading),
+      );
+      rerender(
+        <OptionalQuestions
+          questions={[{ ...partner, value: '0' }]}
+          onChange={() => undefined}
+        />,
+      );
+      const box = screen.getByLabelText('Partner income');
+      const wrapper = box.closest('[aria-hidden="true"]');
+      expect(wrapper).not.toBeNull();
+      fireEvent.transitionEnd(box);
+      expect(screen.getByLabelText('Partner income')).toBe(box);
+      if (wrapper) fireEvent.transitionEnd(wrapper);
+      expect(screen.queryByLabelText('Partner income')).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

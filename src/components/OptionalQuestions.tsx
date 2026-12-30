@@ -1,7 +1,7 @@
-import { Fragment, useId, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useId, useState, type ReactNode } from 'react';
 import type { AnswerField } from '../adapters';
 import {
-  followUpOf,
+  bringsFollowUps,
   NO_HOME_TICKS,
   type HomeGroup,
   type HomeTicks,
@@ -61,6 +61,9 @@ function Disclosure({
   );
 }
 
+// How long the fade lasts; the same as the transition in the CSS.
+const CLOSE_MS = 200;
+
 // Whether a box may leave at once: where the person asks for less motion (or
 // the browser cannot say), a follow-up is not animated out.
 function instantMotion(): boolean {
@@ -74,16 +77,30 @@ function instantMotion(): boolean {
 // ease in, and ease out again when the answer changes, so the page does not
 // jump. Empty children means nothing is asked now.
 function FollowUps({ children }: { children: ReactNode }) {
-  const open = children !== null && children !== false;
+  const open = Array.isArray(children) ? children.length > 0 : !!children;
   const [kept, setKept] = useState<ReactNode>(null);
   if (open && kept !== children) setKept(children);
   if (!open && kept !== null && instantMotion()) setKept(null);
+  const closing = !open && kept !== null;
+  // The fade ends on its own; this is the way out where it cannot (a closed
+  // section, a hidden tab), so a gone box is never left behind.
+  useEffect(() => {
+    if (!closing) return undefined;
+    const timer = window.setTimeout(() => {
+      setKept(null);
+    }, CLOSE_MS * 1.5);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [closing]);
   if (kept === null) return null;
   return (
     <div
       className={open ? styles.followUps : styles.followUpsOut}
-      onTransitionEnd={() => {
-        if (!open) setKept(null);
+      inert={!open}
+      aria-hidden={!open || undefined}
+      onTransitionEnd={(e) => {
+        if (!open && e.target === e.currentTarget) setKept(null);
       }}
     >
       <div className={styles.followUpsInner}>
@@ -219,7 +236,7 @@ export function OptionalQuestions({
     return (
       <Fragment key={q.field}>
         {field(q)}
-        {list.some((o) => followUpOf(o.field) === q.field) && (
+        {bringsFollowUps(q.field) && (
           <FollowUps>{later.length > 0 && later.map(field)}</FollowUps>
         )}
       </Fragment>

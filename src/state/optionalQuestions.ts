@@ -116,6 +116,11 @@ export function followUpOf(field: AnswerField): AnswerField | undefined {
   return undefined;
 }
 
+/** True for a question whose answer can bring boxes in: its place is kept so they can leave gently too. */
+export function bringsFollowUps(field: AnswerField): boolean {
+  return field === SPOUSE_OR_PARTNER || field === BIRTH_YEAR;
+}
+
 /** One optional box, with its words, as the form draws it. */
 export type QuestionView = {
   field: AnswerField;
