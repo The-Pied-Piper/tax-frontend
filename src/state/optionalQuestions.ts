@@ -41,6 +41,14 @@ const FAMILY: readonly AnswerField[] = [
   'designated_child',
 ];
 
+/** The copy of each savings box. */
+const SAVINGS_COPY = {
+  rrsp_contributions: 'rrspContributions',
+  rrsp_contributions_early: 'rrspContributionsEarly',
+  rrsp_limit: 'rrspLimit',
+  fhsa_contributions: 'fhsaContributions',
+} as const;
+
 /** True for a place that asks owners' questions too (Manitoba), which words its rent boxes for that. */
 export function asksOwners(asked: readonly AnswerField[]): boolean {
   return asked.includes('school_taxes_paid');
@@ -195,6 +203,19 @@ export function questionViews(
           maxLength: DOLLARS_TEXT_LENGTH,
           decimal: true,
         };
+      case 'rrsp_contributions':
+      case 'rrsp_contributions_early':
+      case 'rrsp_limit':
+      case 'fhsa_contributions': {
+        const words = copy[SAVINGS_COPY[field]];
+        return {
+          ...common,
+          label: words.label(taxYear),
+          hint: words.hint,
+          maxLength: DOLLARS_TEXT_LENGTH,
+          decimal: true,
+        };
+      }
       case 'children':
         return {
           ...common,

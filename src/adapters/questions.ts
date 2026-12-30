@@ -19,6 +19,11 @@ export const PARTNER_WORKING_INCOME =
   'partner_working_income' satisfies AnswerField;
 export const PARTNER_QUEBEC_INCOME =
   'partner_quebec_income' satisfies AnswerField;
+export const RRSP_CONTRIBUTIONS = 'rrsp_contributions' satisfies AnswerField;
+export const RRSP_CONTRIBUTIONS_EARLY =
+  'rrsp_contributions_early' satisfies AnswerField;
+export const RRSP_LIMIT = 'rrsp_limit' satisfies AnswerField;
+export const FHSA_CONTRIBUTIONS = 'fhsa_contributions' satisfies AnswerField;
 export const CHILDREN = 'children' satisfies AnswerField;
 export const SOLIDARITY_CHILDREN = 'solidarity_children' satisfies AnswerField;
 export const SOLIDARITY_SHARED_CUSTODY_CHILDREN =
@@ -37,6 +42,10 @@ export const SHARED_QUESTIONS: readonly AnswerField[] = [
   PARTNER_WORKING_INCOME,
   PARENT_OF_A_CHILD,
   SINGLE_PARENT_CHILD,
+  RRSP_CONTRIBUTIONS,
+  RRSP_CONTRIBUTIONS_EARLY,
+  RRSP_LIMIT,
+  FHSA_CONTRIBUTIONS,
 ];
 
 /** Asked, and so sent, only after Yes to the partner question. */
@@ -97,6 +106,10 @@ export const ENGINE_NAMES: Record<AnswerField, readonly string[]> = {
   // Québec's own line: its adapter lists it in `answerNames`.
   partner_quebec_income: [],
   // The children count is each province's own line: a jurisdiction that asks it lists it in `answerNames`.
+  rrsp_contributions: ['ca/rrsp_contributions_march_to_december'],
+  rrsp_contributions_early: ['ca/rrsp_contributions_january_to_march'],
+  rrsp_limit: ['ca/rrsp_deduction_limit'],
+  fhsa_contributions: ['ca/fhsa_contributions_in_2025'],
   children: [],
   solidarity_children: ['ca-qc/solidarity_children'],
   solidarity_shared_custody_children: [

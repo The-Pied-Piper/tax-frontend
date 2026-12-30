@@ -24,7 +24,11 @@ export type MoneyField =
   | 'homeowner_credit_advance'
   | 'partner_net_income'
   | 'partner_working_income'
-  | 'partner_quebec_income';
+  | 'partner_quebec_income'
+  | 'rrsp_contributions'
+  | 'rrsp_contributions_early'
+  | 'rrsp_limit'
+  | 'fhsa_contributions';
 
 /**
  * The answers that go in the request, only for boxes that were filled in:
@@ -72,6 +76,14 @@ function readSignedDollars(
     : { problem: strings.optionalQuestions.partnerNetIncome.invalid };
 }
 
+/** The copy of each savings box. */
+const RRSP_COPY = {
+  rrsp_contributions: 'rrspContributions',
+  rrsp_contributions_early: 'rrspContributionsEarly',
+  rrsp_limit: 'rrspLimit',
+  fhsa_contributions: 'fhsaContributions',
+} as const;
+
 /** The answer a box holds, or the sentence that says why it is not acceptable. Same limits as the service. */
 function readOne(
   field: AnswerField,
@@ -89,6 +101,15 @@ function readOne(
       const read = readDollars(text);
       return 'problem' in read
         ? { problem: copy.partnerWorkingIncome.invalid }
+        : read;
+    }
+    case 'rrsp_contributions':
+    case 'rrsp_contributions_early':
+    case 'rrsp_limit':
+    case 'fhsa_contributions': {
+      const read = readDollars(text);
+      return 'problem' in read
+        ? { problem: copy[RRSP_COPY[field]].invalid }
         : read;
     }
     case 'partner_quebec_income': {
@@ -217,6 +238,16 @@ export function basedOnParts(used: UsedAnswers): string[] {
     parts.push(
       words.partnerQuebecIncome(shownDollars(used.partner_quebec_income)),
     );
+  if (used.rrsp_contributions !== undefined)
+    parts.push(words.rrspContributions(shownDollars(used.rrsp_contributions)));
+  if (used.rrsp_contributions_early !== undefined)
+    parts.push(
+      words.rrspContributionsEarly(shownDollars(used.rrsp_contributions_early)),
+    );
+  if (used.rrsp_limit !== undefined)
+    parts.push(words.rrspLimit(shownDollars(used.rrsp_limit)));
+  if (used.fhsa_contributions !== undefined)
+    parts.push(words.fhsaContributions(shownDollars(used.fhsa_contributions)));
   if (used.children !== undefined) parts.push(words.children(used.children));
   if (used.solidarity_children !== undefined)
     parts.push(words.solidarityChildren(used.solidarity_children));

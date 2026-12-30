@@ -46,6 +46,10 @@ describe('AdapterRegistry', () => {
       'partner_working_income',
       'parent_of_a_child',
       'single_parent_child',
+      'rrsp_contributions',
+      'rrsp_contributions_early',
+      'rrsp_limit',
+      'fhsa_contributions',
     ]);
     expect(registry.questions('YY', 2025)).toEqual([
       'birth_year',
@@ -56,6 +60,10 @@ describe('AdapterRegistry', () => {
       'partner_working_income',
       'parent_of_a_child',
       'single_parent_child',
+      'rrsp_contributions',
+      'rrsp_contributions_early',
+      'rrsp_limit',
+      'fhsa_contributions',
     ]);
   });
 
