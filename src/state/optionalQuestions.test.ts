@@ -1,6 +1,7 @@
 import { DOLLARS_TEXT_LENGTH } from '../money/dollarsText';
 import { strings } from '../strings';
 import {
+  followUpOf,
   type HomeTicks,
   questionViews,
   visibleFields,
@@ -257,5 +258,13 @@ describe('withFamily', () => {
         'children',
       ]);
     }
+  });
+});
+
+describe('followUpOf', () => {
+  it('names the question whose answer brings a box in, and nothing for the others', () => {
+    expect(followUpOf('partner_net_income')).toBe('spouse_or_partner');
+    expect(followUpOf('birth_month')).toBe('birth_year');
+    expect(followUpOf('birth_year')).toBeUndefined();
   });
 });

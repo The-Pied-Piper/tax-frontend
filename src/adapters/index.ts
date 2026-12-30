@@ -16,9 +16,12 @@ export { advancedGroups, fallbackResult } from './fallback';
 export {
   ASKED_WITH_PARTNER,
   ASKED_WITHOUT_PARTNER,
+  BIRTH_MONTH,
+  BIRTH_YEAR,
   REQUIRED_WHEN_ASKED,
   SENT_FOR_YES,
   SENT_WHEN_BLANK,
+  SPOUSE_OR_PARTNER,
 } from './questions';
 export { COMING_SOON } from './coming-soon';
 export { AdapterRegistry } from './registry';
