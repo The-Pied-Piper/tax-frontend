@@ -450,7 +450,9 @@ export const strings = {
     // Opens a long explanation under a question.
     moreHelp: 'More about this question',
     intro: 'You can leave any question blank.',
+    personalHeading: 'About you',
     familyHeading: 'Your family',
+    homeHeading: 'Your home',
     savingsHeading: 'Your savings',
     birthYear: {
       label: 'Year you were born',

@@ -392,38 +392,60 @@ describe('OptionalQuestions', () => {
   });
 });
 
-describe('OptionalQuestions, family heading', () => {
-  it('draws the family questions under one "Your family" heading, after the others', async () => {
+describe('OptionalQuestions, subsections', () => {
+  const rrsp: QuestionView = {
+    field: 'rrsp_contributions',
+    label: 'RRSP contributions you made in 2025',
+    hint: 'RRSP hint',
+    value: '',
+    maxLength: 17,
+    decimal: true,
+    savings: true,
+    problem: null,
+  };
+  const partner: QuestionView = {
+    field: 'spouse_or_partner',
+    label: 'Did you have a partner?',
+    hint: 'Partner hint',
+    value: '',
+    maxLength: 1,
+    yesNo: true,
+    family: true,
+    problem: null,
+  };
+
+  function summaryOf(name: string) {
+    return screen.getByText(name, { selector: 'summary' });
+  }
+
+  it('draws savings, about you and family as separate closed subsections, savings first', async () => {
     const user = userEvent.setup();
-    const partner: QuestionView = {
-      field: 'spouse_or_partner',
-      label: 'Did you have a partner?',
-      hint: 'Partner hint',
-      value: '',
-      maxLength: 1,
-      yesNo: true,
-      family: true,
-      problem: null,
-    };
     render(
       <OptionalQuestions
-        questions={[partner, birth]}
+        questions={[birth, partner, rrsp]}
         year={2025}
         onChange={() => undefined}
       />,
     );
     await user.click(screen.getByText(strings.optionalQuestions.toggle));
-    const heading = screen.getByRole('heading', { name: 'Your family' });
-    const box = screen.getByLabelText('Year you were born');
-    expect(
-      box.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    expect(
+    const names = ['Your savings', 'About you', 'Your family'];
+    const details = names.map((n) => summaryOf(n).closest('details'));
+    for (const d of details) expect(d).not.toHaveAttribute('open');
+    const order = screen
+      .getAllByText(/^(Your savings|About you|Your family)$/, {
+        selector: 'summary',
+      })
+      .map((el) => el.textContent);
+    expect(order).toEqual(names);
+    await user.click(summaryOf('Your family'));
+    expect(details[2]).toHaveAttribute('open');
+    expect(details[2]).toContainElement(
       screen.getByRole('group', { name: 'Did you have a partner?' }),
-    ).toBeTruthy();
+    );
+    expect(details[0]).not.toHaveAttribute('open');
   });
 
-  it('draws no heading when no family question is asked', async () => {
+  it('draws only the subsections that have a question', async () => {
     const user = userEvent.setup();
     render(
       <OptionalQuestions
@@ -433,32 +455,45 @@ describe('OptionalQuestions, family heading', () => {
       />,
     );
     await user.click(screen.getByText(strings.optionalQuestions.toggle));
-    expect(screen.queryByRole('heading', { name: 'Your family' })).toBeNull();
+    expect(
+      screen.queryByText('Your family', { selector: 'summary' }),
+    ).toBeNull();
+    expect(
+      screen.queryByText('Your savings', { selector: 'summary' }),
+    ).toBeNull();
+    expect(screen.queryByText('Your home', { selector: 'summary' })).toBeNull();
+    expect(summaryOf('About you').closest('details')).toContainElement(
+      screen.getByLabelText('Year you were born'),
+    );
   });
-});
 
-describe('OptionalQuestions, savings heading', () => {
-  it('draws the savings questions under one "Your savings" heading', async () => {
+  it('a stopped press opens only the subsection that holds the problem', async () => {
     const user = userEvent.setup();
-    const rrsp: QuestionView = {
-      field: 'rrsp_contributions',
-      label: 'RRSP contributions you made in 2025',
-      hint: 'RRSP hint',
-      value: '',
-      maxLength: 17,
-      decimal: true,
-      savings: true,
-      problem: null,
-    };
-    render(
+    const bad = { ...rrsp, value: 'x', problem: 'Not an amount.' };
+    const { rerender } = render(
       <OptionalQuestions
-        questions={[rrsp, birth]}
+        questions={[birth, bad]}
         year={2025}
         onChange={() => undefined}
       />,
     );
     await user.click(screen.getByText(strings.optionalQuestions.toggle));
-    expect(screen.getByRole('heading', { name: 'Your savings' })).toBeTruthy();
-    expect(screen.getByLabelText(rrsp.label)).toBeTruthy();
+    expect(summaryOf('Your savings').closest('details')).not.toHaveAttribute(
+      'open',
+    );
+    rerender(
+      <OptionalQuestions
+        questions={[birth, bad]}
+        blocked={1}
+        year={2025}
+        onChange={() => undefined}
+      />,
+    );
+    expect(summaryOf('Your savings').closest('details')).toHaveAttribute(
+      'open',
+    );
+    expect(summaryOf('About you').closest('details')).not.toHaveAttribute(
+      'open',
+    );
   });
 });
