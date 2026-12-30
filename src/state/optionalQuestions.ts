@@ -4,6 +4,7 @@ import {
   ASKED_WITHOUT_PARTNER,
   BIRTH_MONTH,
   BIRTH_YEAR,
+  PARENT_OF_A_CHILD,
   SPOUSE_OR_PARTNER,
   type AnswerField,
 } from '../adapters';
@@ -116,6 +117,7 @@ export function withFamily(
  * that box indented under it, so it is clear why the page grew.
  */
 export function followUpOf(field: AnswerField): AnswerField | undefined {
+  if (ASKED_WITH_PARENT.includes(field)) return PARENT_OF_A_CHILD;
   if (ASKED_WITH_PARTNER.includes(field)) return SPOUSE_OR_PARTNER;
   if (field === BIRTH_MONTH) return BIRTH_YEAR;
   return undefined;
@@ -123,7 +125,11 @@ export function followUpOf(field: AnswerField): AnswerField | undefined {
 
 /** True for a question whose answer can bring boxes in: its place is kept so they can leave gently too. */
 export function bringsFollowUps(field: AnswerField): boolean {
-  return field === SPOUSE_OR_PARTNER || field === BIRTH_YEAR;
+  return (
+    field === SPOUSE_OR_PARTNER ||
+    field === PARENT_OF_A_CHILD ||
+    field === BIRTH_YEAR
+  );
 }
 
 /** One optional box, with its words, as the form draws it. */

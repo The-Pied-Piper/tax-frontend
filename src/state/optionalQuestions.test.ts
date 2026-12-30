@@ -285,6 +285,8 @@ describe('followUpOf', () => {
   it('names the question whose answer brings a box in, and nothing for the others', () => {
     expect(followUpOf('partner_net_income')).toBe('spouse_or_partner');
     expect(followUpOf('birth_month')).toBe('birth_year');
+    expect(followUpOf('children')).toBe('parent_of_a_child');
+    expect(followUpOf('single_parent_child')).toBe('parent_of_a_child');
     expect(followUpOf('birth_year')).toBeUndefined();
   });
 });
