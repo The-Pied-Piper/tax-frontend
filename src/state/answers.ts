@@ -77,7 +77,7 @@ function readSignedDollars(
 }
 
 /** The copy of each savings box. */
-const RRSP_COPY = {
+export const SAVINGS_COPY = {
   rrsp_contributions: 'rrspContributions',
   rrsp_contributions_early: 'rrspContributionsEarly',
   rrsp_limit: 'rrspLimit',
@@ -109,7 +109,7 @@ function readOne(
     case 'fhsa_contributions': {
       const read = readDollars(text);
       return 'problem' in read
-        ? { problem: copy[RRSP_COPY[field]].invalid }
+        ? { problem: copy[SAVINGS_COPY[field]].invalid }
         : read;
     }
     case 'partner_quebec_income': {

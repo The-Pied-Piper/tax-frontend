@@ -451,6 +451,7 @@ export const strings = {
     moreHelp: 'More about this question',
     intro: 'You can leave any question blank.',
     familyHeading: 'Your family',
+    savingsHeading: 'Your savings',
     birthYear: {
       label: 'Year you were born',
       hint: 'Used for the tax credit for people 65 or older at the end of the year, and for pension plan payments, which start the month after you turn 18 and stop after the month you turn 70.',
@@ -508,29 +509,33 @@ export const strings = {
     // Savings: contributions the person made. They lower the tax; the money is still theirs, so take-home does not drop.
     rrspContributions: {
       label: (taxYear: number) =>
-        `RRSP contributions you made from March 4, ${String(taxYear)}, to December 31, ${String(taxYear)}`,
-      hint: 'Money you put into your own RRSP, or your spouse’s or common-law partner’s (a spousal RRSP), in dollars. Do not include money transferred in from a pension plan or another RRSP, or contributions you already deducted on an earlier return. The money you put in is still yours, in your RRSP: we do not count it as spent, so your take-home does not go down. Only the tax it saves shows. Leave blank for none.',
+        `RRSP contributions you made in ${String(taxYear)}`,
+      hint: (taxYear: number) =>
+        `Money you put into your own RRSP, or your spouse’s or common-law partner’s (a spousal RRSP), in dollars. Count what you paid in during ${String(taxYear)} after the early-year deadline: your receipts say which tax year each contribution is for, so leave out those marked for ${String(taxYear - 1)}. Put contributions made early in ${String(taxYear + 1)} in the next question. The money you put in is still yours, in your RRSP: we do not count it as spent, so your take-home does not go down. Only the tax it saves shows. Leave blank for none.`,
       invalid:
         'Enter the contributions as an amount of zero or more, like 3000 or 3000.50.',
     },
     rrspContributionsEarly: {
       label: (taxYear: number) =>
-        `RRSP contributions you made from January 1 to March 2, ${String(taxYear + 1)}`,
-      hint: 'You can deduct contributions made in the first 60 days of the next year on this year’s return, if you did not deduct them on an earlier one. Same rules as the question above. Leave blank for none.',
+        `RRSP contributions you made early in ${String(taxYear + 1)}, for ${String(taxYear)}`,
+      hint: (taxYear: number) =>
+        `The first weeks of ${String(taxYear + 1)} count for ${String(taxYear)}: your receipt shows the last date and which tax year it is for. Enter only contributions marked for ${String(taxYear)}. Same rules as the question above. Leave blank for none.`,
       invalid:
         'Enter the contributions as an amount of zero or more, like 3000 or 3000.50.',
     },
     rrspLimit: {
       label: (taxYear: number) =>
         `Your RRSP deduction limit for ${String(taxYear)}`,
-      hint: 'It is printed on your latest notice of assessment from the Canada Revenue Agency. It is the most you can deduct. If you leave it blank, we assume your contributions fit and deduct everything you entered above.',
+      hint: () =>
+        'It is printed on your latest notice of assessment from the Canada Revenue Agency. If you leave it blank, we assume your contributions fit and deduct everything you entered above.',
       invalid:
         'Enter your RRSP deduction limit as an amount of zero or more, like 12000 or 12000.50.',
     },
     fhsaContributions: {
       label: (taxYear: number) =>
         `FHSA contributions you made in ${String(taxYear)}`,
-      hint: 'The total put into your first home savings accounts during the year, in dollars. It is in box 18 of your T4FHSA slips. The deduction is at most $8,000 for the year, and we work out the rest from that. The money you put in is still yours: we do not count it as spent, so your take-home does not go down. Only the tax it saves shows. Leave blank for none.',
+      hint: () =>
+        'The total put into your first home savings accounts during the year, in dollars. It is in box 18 of your T4FHSA slips. We work out how much you can deduct from that. The money you put in is still yours: we do not count it as spent, so your take-home does not go down. Only the tax it saves shows. Leave blank for none.',
       invalid:
         'Enter the contributions as an amount of zero or more, like 8000 or 8000.50.',
     },
@@ -660,7 +665,7 @@ export const strings = {
         `partner’s Québec income ${amount}`,
       rrspContributions: (amount: string) => `RRSP contributions ${amount}`,
       rrspContributionsEarly: (amount: string) =>
-        `RRSP contributions in the first 60 days ${amount}`,
+        `RRSP contributions early next year ${amount}`,
       rrspLimit: (amount: string) => `RRSP deduction limit ${amount}`,
       fhsaContributions: (amount: string) => `FHSA contributions ${amount}`,
       children: (count: number) =>

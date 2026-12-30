@@ -1,3 +1,4 @@
+import { DOLLARS_TEXT_LENGTH } from '../money/dollarsText';
 import { strings } from '../strings';
 import {
   type HomeTicks,
@@ -93,6 +94,23 @@ describe('questionViews', () => {
       ['homeowner_credit_advance', 'own'],
       ['days_at_address', 'own'],
     ]);
+  });
+
+  it('flags the four savings questions for the Your savings heading, and words each for the year', () => {
+    const fields = [
+      'rrsp_contributions',
+      'rrsp_contributions_early',
+      'rrsp_limit',
+      'fhsa_contributions',
+    ] as const;
+    const views = questionViews(['birth_year', ...fields], {}, {}, 2025);
+    expect(views.filter((v) => v.savings).map((v) => v.field)).toEqual(fields);
+    const early = views.find((v) => v.field === 'rrsp_contributions_early');
+    expect(early?.label).toBe(
+      'RRSP contributions you made early in 2026, for 2025',
+    );
+    expect(early?.decimal).toBe(true);
+    expect(early?.maxLength).toBe(DOLLARS_TEXT_LENGTH);
   });
 
   it('flags every family question for the Your family heading, and no other', () => {

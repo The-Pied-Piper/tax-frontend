@@ -105,11 +105,11 @@ export const ENGINE_NAMES: Record<AnswerField, readonly string[]> = {
   partner_working_income: ['ca/cwb_spouse_working_income'],
   // Québec's own line: its adapter lists it in `answerNames`.
   partner_quebec_income: [],
-  // The children count is each province's own line: a jurisdiction that asks it lists it in `answerNames`.
   rrsp_contributions: ['ca/rrsp_contributions_march_to_december'],
   rrsp_contributions_early: ['ca/rrsp_contributions_january_to_march'],
   rrsp_limit: ['ca/rrsp_deduction_limit'],
   fhsa_contributions: ['ca/fhsa_contributions_in_2025'],
+  // The children count is each province's own line: a jurisdiction that asks it lists it in `answerNames`.
   children: [],
   solidarity_children: ['ca-qc/solidarity_children'],
   solidarity_shared_custody_children: [

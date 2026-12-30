@@ -201,9 +201,13 @@ export function OptionalQuestions({
   }
 
   const plain = questions.filter(
-    (q) => q.group === undefined && q.family === undefined,
+    (q) =>
+      q.group === undefined &&
+      q.family === undefined &&
+      q.savings === undefined,
   );
   const family = questions.filter((q) => q.family !== undefined);
+  const savings = questions.filter((q) => q.savings !== undefined);
   const groups = HOME_GROUPS.filter((g) =>
     questions.some((q) => q.group === g),
   );
@@ -237,6 +241,10 @@ export function OptionalQuestions({
           <h3 className={styles.familyHeading}>{copy.familyHeading}</h3>
         )}
         {family.map(field)}
+        {savings.length > 0 && (
+          <h3 className={styles.familyHeading}>{copy.savingsHeading}</h3>
+        )}
+        {savings.map(field)}
         {groups.map(homeGroup)}
       </div>
     </Disclosure>
