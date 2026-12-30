@@ -497,6 +497,26 @@ describe('useTakeHome optional answers', () => {
     ]);
   });
 
+  it('stops sending the children answers when the parent answer is changed to No', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setAnswer('parent_of_a_child', '1');
+      hook.result.current.setAnswer('children', '2');
+    });
+    act(() => {
+      hook.result.current.setAnswer('parent_of_a_child', '0');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    expect(computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers).toEqual([
+      { name: 'ca/parent_of_a_child', value: '0' },
+    ]);
+  });
+
   it('sends Québec’s two solidarity children counts to their own engine lines', async () => {
     const { hook, computeTakeHomeCalculation } = await load();
     act(() => {
