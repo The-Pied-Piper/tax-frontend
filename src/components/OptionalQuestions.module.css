@@ -92,7 +92,7 @@ details[open] > .summary::after {
   margin-top: 16px;
 }
 
-/* A subsection's summary has a caret that turns down when open, unlike the box of the main toggle. */
+/* A subsection's summary has a caret (the same glyphs as the benefits card), unlike the box of the main toggle. */
 .sectionSummary {
   display: flex;
   align-items: center;
@@ -110,31 +110,19 @@ details[open] > .summary::after {
 }
 
 .sectionSummary::before {
-  content: '';
-  flex: none;
-  box-sizing: border-box;
-  width: 7px;
-  height: 7px;
-  margin: 0 5px 0 3px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(-45deg);
-  transition: transform 0.15s;
+  content: '▸';
+  display: inline-block;
+  width: 1.2em;
+  color: var(--muted);
 }
 
 details[open] > .sectionSummary::before {
-  transform: rotate(45deg);
+  content: '▾';
 }
 
 .sectionSummary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sectionSummary::before {
-    transition: none;
-  }
 }
 
 /* A subsection sits under the main disclosure, one step in. */
