@@ -481,7 +481,7 @@ export const strings = {
     partnerNetIncome: {
       label: (taxYear: number) =>
         `Your partner’s income for ${String(taxYear)}, after deductions`,
-      hint: 'Their income for the whole year, in dollars, after deductions such as retirement savings. It is the net income on their tax return. If they did not file, give what it would have been. A loss can start with a minus sign. Enter 0 if they had no income. If you were living together on December 31, use their income for the whole year, even if you were apart for part of it. If they are temporarily outside Canada but still a resident of Canada, give their income from all countries. The partner amount applies only if you supported them, and only one of you can claim it. Leave blank to count it as 0.',
+      hint: 'Their income for the whole year, in dollars, after deductions such as retirement savings. It is the net income on their tax return. If they did not file, give what it would have been. A loss can start with a minus sign. Enter 0 if they had no income. If you were living together on December 31, use their income for the whole year, even if you were apart for part of it. If they are temporarily outside Canada but still a resident of Canada, give their income from all countries. The partner amount applies only if you supported them, and only one of you can claim it. Needed to work out your result.',
       invalid:
         'Enter your partner’s income in dollars as a plain number with up to two decimals, like 15000 or 15000.50. A loss can start with a minus sign.',
     },

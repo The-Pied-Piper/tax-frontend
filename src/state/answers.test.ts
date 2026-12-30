@@ -498,9 +498,16 @@ describe('family answers', () => {
     ).toEqual([]);
   });
 
-  it('sends a blank partner income, once asked, as 0', () => {
+  it('requires the partner income once asked, and sends a typed 0 as 0', () => {
+    expect(readAnswers(['partner_net_income'], {}, 2025).problems).toEqual({
+      partner_net_income: 'Enter an amount, or 0 if there was none.',
+    });
     expect(
-      requestAnswers(['partner_net_income'], {}, (f) => [`n/${f}`]),
+      requestAnswers(
+        ['partner_net_income'],
+        { partner_net_income: '0' },
+        (f) => [`n/${f}`],
+      ),
     ).toEqual([{ name: 'n/partner_net_income', value: '0' }]);
   });
 

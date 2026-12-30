@@ -18,7 +18,6 @@ export {
   ASKED_WITHOUT_PARTNER,
   REQUIRED_WHEN_ASKED,
   SENT_FOR_YES,
-  SENT_WHEN_BLANK,
 } from './questions';
 export { COMING_SOON } from './coming-soon';
 export { AdapterRegistry } from './registry';
