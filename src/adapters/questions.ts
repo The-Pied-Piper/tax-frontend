@@ -108,6 +108,7 @@ export const ENGINE_NAMES: Record<AnswerField, readonly string[]> = {
   rrsp_contributions: ['ca/rrsp_contributions_march_to_december'],
   rrsp_contributions_early: ['ca/rrsp_contributions_january_to_march'],
   rrsp_limit: ['ca/rrsp_deduction_limit'],
+  // The engine's own name for this input; its one manifest serves 2025 and 2026 under it.
   fhsa_contributions: ['ca/fhsa_contributions_in_2025'],
   // The children count is each province's own line: a jurisdiction that asks it lists it in `answerNames`.
   children: [],

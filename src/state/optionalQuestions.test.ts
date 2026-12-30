@@ -107,7 +107,7 @@ describe('questionViews', () => {
     expect(views.filter((v) => v.savings).map((v) => v.field)).toEqual(fields);
     const early = views.find((v) => v.field === 'rrsp_contributions_early');
     expect(early?.label).toBe(
-      'RRSP contributions you made early in 2026, for 2025',
+      'RRSP contributions you made in the first 60 days of 2026',
     );
     expect(early?.decimal).toBe(true);
     expect(early?.maxLength).toBe(DOLLARS_TEXT_LENGTH);

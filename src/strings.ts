@@ -509,17 +509,17 @@ export const strings = {
     // Savings: contributions the person made. They lower the tax; the money is still theirs, so take-home does not drop.
     rrspContributions: {
       label: (taxYear: number) =>
-        `RRSP contributions you made in ${String(taxYear)}`,
+        `RRSP contributions you made in ${String(taxYear)}, after the first 60 days of the year`,
       hint: (taxYear: number) =>
-        `Money you put into your own RRSP, or your spouse’s or common-law partner’s (a spousal RRSP), in dollars. Count what you paid in during ${String(taxYear)} after the early-year deadline: your receipts say which tax year each contribution is for, so leave out those marked for ${String(taxYear - 1)}. Put contributions made early in ${String(taxYear + 1)} in the next question. The money you put in is still yours, in your RRSP: we do not count it as spent, so your take-home does not go down. Only the tax it saves shows. Leave blank for none.`,
+        `Money you put into your own RRSP, or your spouse’s or common-law partner’s (a spousal RRSP), in dollars. Contributions made in the first 60 days of ${String(taxYear)} go on your ${String(taxYear - 1)} return, so leave them out. Put contributions made in the first 60 days of ${String(taxYear + 1)} in the next question. The money you put in is still yours, in your RRSP: we do not count it as spent, so your take-home does not go down. Only the tax it saves shows. Leave blank for none.`,
       invalid:
         'Enter the contributions as an amount of zero or more, like 3000 or 3000.50.',
     },
     rrspContributionsEarly: {
       label: (taxYear: number) =>
-        `RRSP contributions you made early in ${String(taxYear + 1)}, for ${String(taxYear)}`,
+        `RRSP contributions you made in the first 60 days of ${String(taxYear + 1)}`,
       hint: (taxYear: number) =>
-        `The first weeks of ${String(taxYear + 1)} count for ${String(taxYear)}: your receipt shows the last date and which tax year it is for. Enter only contributions marked for ${String(taxYear)}. Same rules as the question above. Leave blank for none.`,
+        `The first 60 days of ${String(taxYear + 1)} count for ${String(taxYear)}. Enter what you put into your own or your spouse’s or common-law partner’s RRSP in that time, even if you are not sure you will deduct it this year. Same rules as the question above. Leave blank for none.`,
       invalid:
         'Enter the contributions as an amount of zero or more, like 3000 or 3000.50.',
     },
