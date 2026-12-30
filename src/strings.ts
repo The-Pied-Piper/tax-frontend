@@ -542,7 +542,7 @@ export const strings = {
     children: {
       label: (taxYear: number) =>
         `How many dependent children did you have in ${String(taxYear)}?`,
-      hint: 'Count all of them. Children of yours, or of your spouse or common-law partner, who lived with you, were 18 or younger on December 31, and had no spouse of their own. The age rule differs a little by province. Count only children you can claim on your province or territory form. No one else can claim them. With a partner, only one of you can claim. Do not count a child you get the Children’s Special Allowance for. If you answered Yes to the single parent question, still count that child here: where your province’s form leaves that child out, we take them off for you. Leave blank for none.',
+      hint: 'Children of yours, or of your spouse or common-law partner, who lived with you, were 18 or younger on December 31, and had no spouse of their own. The age rule differs a little by province. Count only children you can claim on your province or territory form. No one else can claim them. With a partner, only one of you can claim. Do not count a child you get the Children’s Special Allowance for. If you answered Yes to the single parent question, still include that child in this number: where your province’s form leaves that child out, we take them off for you. Leave blank for none.',
       invalid: 'Enter a whole number of children, like 0, 1 or 2.',
     },
     // Québec: two counts of children for the solidarity tax credit, which is paid on top of take-home.

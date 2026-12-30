@@ -131,9 +131,8 @@ export interface JurisdictionAdapter {
   birthMonthAges?: readonly number[];
   /**
    * Set where the form leaves the child claimed as an eligible dependant out of
-   * the dependent children count (Manitoba, Nova Scotia, Prince Edward Island,
-   * Saskatchewan). The site then takes one off the count a Yes to the single
-   * parent question. Left out, the count is sent as given (Ontario's form has no such rule).
+   * the dependent children count. The site then takes one off the count after a
+   * Yes to the single parent question. Left out, the count is sent as given.
    */
   leavesClaimedChildOutOfCount?: boolean;
   /** Engine input names that differ from the shared ones (`ENGINE_NAMES`), by answer. */

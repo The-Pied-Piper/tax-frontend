@@ -21,6 +21,14 @@ describe('family questions by place', () => {
     }
   });
 
+  it('leaves the claimed child out of the count in the four provinces whose forms do, not Ontario', () => {
+    for (const code of ['CA-MB', 'CA-NS', 'CA-PE', 'CA-SK']) {
+      expect(adapters.leavesClaimedChildOutOfCount(code, 2025)).toBe(true);
+      expect(adapters.leavesClaimedChildOutOfCount(code, 2026)).toBe(true);
+    }
+    expect(adapters.leavesClaimedChildOutOfCount('CA-ON', 2025)).toBe(false);
+  });
+
   it('asks Québec alone for the partner’s Québec income', () => {
     expect(adapters.questions('CA-QC', 2025)).toContain(
       'partner_quebec_income',
