@@ -291,3 +291,57 @@ details[open] > .sectionSummary::before {
   outline-offset: 2px;
   border-radius: var(--radius-control);
 }
+
+/* Questions a person's answer brings in: indented under it, and eased in and out so the page does not jump. */
+.followUps,
+.followUpsOut {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-left: 6px;
+  transition:
+    grid-template-rows 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.followUps {
+  animation: followUpsIn 0.2s ease;
+}
+
+.followUpsOut {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.followUpsInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.followUpsBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid var(--edge);
+}
+
+@keyframes followUpsIn {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  to {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .followUps,
+  .followUpsOut {
+    animation: none;
+    transition: none;
+  }
+}
