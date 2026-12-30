@@ -299,6 +299,31 @@ describe('requestAnswers', () => {
     ]);
   });
 
+  it('takes the child claimed as an eligible dependant off the count where the form leaves it out', () => {
+    const asked = ['children', 'single_parent_child'] as const;
+    const send = (used: Parameters<typeof requestAnswers>[1], leaves = true) =>
+      requestAnswers(asked, used, (f) => [`n/${f}`], leaves);
+    expect(send({ children: 2, single_parent_child: 1 })).toEqual([
+      { name: 'n/children', value: '1' },
+      { name: 'n/single_parent_child', value: '0' },
+    ]);
+    expect(send({ children: 2, single_parent_child: 1 }, false)[0]).toEqual({
+      name: 'n/children',
+      value: '2',
+    });
+    expect(send({ children: 2, single_parent_child: 0 })[0]).toEqual({
+      name: 'n/children',
+      value: '2',
+    });
+    expect(send({ children: 0, single_parent_child: 1 })[0]).toEqual({
+      name: 'n/children',
+      value: '0',
+    });
+    expect(send({ single_parent_child: 1 }).map((a) => a.name)).toEqual([
+      'n/single_parent_child',
+    ]);
+  });
+
   it('sends yes and no as 1 and 0', () => {
     expect(
       requestAnswers(

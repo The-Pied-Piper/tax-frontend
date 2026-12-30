@@ -6,6 +6,7 @@ import type { JurisdictionAdapter } from './types';
 export const caPeAdapter: JurisdictionAdapter = {
   jurisdictionCode: 'CA-PE',
   questions: [...SHARED_QUESTIONS, CHILDREN],
+  leavesClaimedChildOutOfCount: true,
   answerNames: { children: ['ca-pe/pe428_dependent_children_number_line_80'] },
   adapt: fallbackResult,
 };

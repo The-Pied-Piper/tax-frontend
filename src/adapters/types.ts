@@ -129,6 +129,12 @@ export interface JurisdictionAdapter {
    * Left out, both. Québec's plan has no stop at 70.
    */
   birthMonthAges?: readonly number[];
+  /**
+   * Set where the form leaves the child claimed as an eligible dependant out of
+   * the dependent children count. The site then takes one off the count after a
+   * Yes to the single parent question. Left out, the count is sent as given.
+   */
+  leavesClaimedChildOutOfCount?: boolean;
   /** Engine input names that differ from the shared ones (`ENGINE_NAMES`), by answer. */
   answerNames?: Partial<Record<AnswerField, readonly string[]>>;
   adapt(response: ComputeTakeHomeCalculationResponse): AdapterOutput;

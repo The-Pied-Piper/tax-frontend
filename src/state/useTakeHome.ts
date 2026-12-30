@@ -372,8 +372,11 @@ export function useTakeHome(
     const jurisdictionName =
       jurisdictions.find((j) => j.code === jurisdictionCode)?.name ??
       jurisdictionCode;
-    const answers = requestAnswers(askedHere, read.used, (field) =>
-      registry.answerNames(jurisdictionCode, year, field),
+    const answers = requestAnswers(
+      askedHere,
+      read.used,
+      (field) => registry.answerNames(jurisdictionCode, year, field),
+      registry.leavesClaimedChildOutOfCount(jurisdictionCode, year),
     );
     latest.current += 1;
     const mine = latest.current;

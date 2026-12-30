@@ -279,6 +279,27 @@ function sentValue(field: AnswerField, used: UsedAnswers): string | undefined {
 }
 
 /**
+ * The answers as they are sent. Where the form leaves the child claimed as an
+ * eligible dependant out of the dependent children count, the person enters all
+ * their children and one fewer is sent after a Yes to the single parent
+ * question, never below 0. A blank count stays blank.
+ */
+function sentAnswers(
+  asked: readonly AnswerField[],
+  used: UsedAnswers,
+  leavesClaimedChildOutOfCount: boolean,
+): UsedAnswers {
+  if (
+    !leavesClaimedChildOutOfCount ||
+    !asked.includes('single_parent_child') ||
+    used.single_parent_child !== 1 ||
+    used.children === undefined
+  )
+    return used;
+  return { ...used, children: Math.max(used.children - 1, 0) };
+}
+
+/**
  * The `answers` list of the request: one entry per engine input an answer
  * sets, the value as text. Empty when nothing was answered. The partner's
  * income is asked, and so sent, only after a yes to the partner question.
@@ -287,9 +308,11 @@ export function requestAnswers(
   asked: readonly AnswerField[],
   used: UsedAnswers,
   namesOf: (field: AnswerField) => readonly string[],
+  leavesClaimedChildOutOfCount = false,
 ): Answer[] {
+  const sent = sentAnswers(asked, used, leavesClaimedChildOutOfCount);
   return asked.flatMap((field) => {
-    const value = sentValue(field, used);
+    const value = sentValue(field, sent);
     return value === undefined
       ? []
       : namesOf(field).map((name) => ({ name, value }));

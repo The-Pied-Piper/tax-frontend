@@ -74,6 +74,16 @@ describe('AdapterRegistry', () => {
     expect(registry.birthMonthAges('YY', 2026)).toEqual([18, 70]);
   });
 
+  it('says whether an adapter leaves the claimed child out of the children count, no unless it says so', () => {
+    const registry = new AdapterRegistry();
+    registry.register({
+      ...fake('XX', 'a', [2026]),
+      leavesClaimedChildOutOfCount: true,
+    });
+    expect(registry.leavesClaimedChildOutOfCount('XX', 2026)).toBe(true);
+    expect(registry.leavesClaimedChildOutOfCount('YY', 2026)).toBe(false);
+  });
+
   it("names the engine inputs an answer sets: the adapter's own, else the shared ones", () => {
     const registry = new AdapterRegistry();
     registry.register({

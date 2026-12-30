@@ -27,6 +27,7 @@ export class AdapterRegistry {
       years: input.years && [...input.years],
       questions: input.questions && [...input.questions],
       birthMonthAges: input.birthMonthAges && [...input.birthMonthAges],
+      leavesClaimedChildOutOfCount: input.leavesClaimedChildOutOfCount,
       answerNames: input.answerNames && { ...input.answerNames },
       adapt: (response) => input.adapt(response),
     };
@@ -63,6 +64,16 @@ export class AdapterRegistry {
     return (
       this.find(jurisdictionCode, year)?.birthMonthAges ??
       DEFAULT_BIRTH_MONTH_AGES
+    );
+  }
+
+  /** Whether this jurisdiction and year leave the child claimed as an eligible dependant out of the dependent children count. */
+  leavesClaimedChildOutOfCount(
+    jurisdictionCode: string,
+    year: number,
+  ): boolean {
+    return (
+      this.find(jurisdictionCode, year)?.leavesClaimedChildOutOfCount === true
     );
   }
 
