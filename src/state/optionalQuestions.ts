@@ -6,7 +6,12 @@ import {
 import { DOLLARS_TEXT_LENGTH } from '../money/dollarsText';
 import { wholeNumber } from '../money/wholeNumber';
 import { strings } from '../strings';
-import { daysInYear, type AnswerProblems, type AnswerTexts } from './answers';
+import {
+  daysInYear,
+  SAVINGS_COPY,
+  type AnswerProblems,
+  type AnswerTexts,
+} from './answers';
 
 /** The groups of the home questions: the rent ones and the owner ones. */
 export type HomeGroup = 'rent' | 'own';
@@ -39,6 +44,14 @@ const FAMILY: readonly AnswerField[] = [
   'single_parent_child',
   'eligible_dependant',
   'designated_child',
+];
+
+/** The questions about the person's savings: drawn together under one heading. */
+const SAVINGS: readonly AnswerField[] = [
+  'rrsp_contributions',
+  'rrsp_contributions_early',
+  'rrsp_limit',
+  'fhsa_contributions',
 ];
 
 /** True for a place that asks owners' questions too (Manitoba), which words its rent boxes for that. */
@@ -108,6 +121,8 @@ export type QuestionView = {
   group?: HomeGroup;
   /** A family question: drawn under the family heading. */
   family?: true;
+  /** A savings question: drawn under the savings heading. */
+  savings?: true;
   problem: string | null;
 };
 
@@ -129,6 +144,7 @@ export function questionViews(
       problem: problems[field] ?? null,
       ...(GROUPS[field] ? { group: GROUPS[field] } : {}),
       ...(FAMILY.includes(field) ? { family: true as const } : {}),
+      ...(SAVINGS.includes(field) ? { savings: true as const } : {}),
     };
     switch (field) {
       case 'birth_year':
@@ -195,6 +211,19 @@ export function questionViews(
           maxLength: DOLLARS_TEXT_LENGTH,
           decimal: true,
         };
+      case 'rrsp_contributions':
+      case 'rrsp_contributions_early':
+      case 'rrsp_limit':
+      case 'fhsa_contributions': {
+        const words = copy[SAVINGS_COPY[field]];
+        return {
+          ...common,
+          label: words.label(taxYear),
+          hint: words.hint(taxYear),
+          maxLength: DOLLARS_TEXT_LENGTH,
+          decimal: true,
+        };
+      }
       case 'children':
         return {
           ...common,

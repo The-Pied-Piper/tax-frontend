@@ -436,3 +436,29 @@ describe('OptionalQuestions, family heading', () => {
     expect(screen.queryByRole('heading', { name: 'Your family' })).toBeNull();
   });
 });
+
+describe('OptionalQuestions, savings heading', () => {
+  it('draws the savings questions under one "Your savings" heading', async () => {
+    const user = userEvent.setup();
+    const rrsp: QuestionView = {
+      field: 'rrsp_contributions',
+      label: 'RRSP contributions you made in 2025',
+      hint: 'RRSP hint',
+      value: '',
+      maxLength: 17,
+      decimal: true,
+      savings: true,
+      problem: null,
+    };
+    render(
+      <OptionalQuestions
+        questions={[rrsp, birth]}
+        year={2025}
+        onChange={() => undefined}
+      />,
+    );
+    await user.click(screen.getByText(strings.optionalQuestions.toggle));
+    expect(screen.getByRole('heading', { name: 'Your savings' })).toBeTruthy();
+    expect(screen.getByLabelText(rrsp.label)).toBeTruthy();
+  });
+});

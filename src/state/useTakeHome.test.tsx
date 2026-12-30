@@ -33,6 +33,10 @@ const SHARED_ALL = [
   'spouse_or_partner',
   'parent_of_a_child',
   'single_parent_child',
+  'rrsp_contributions',
+  'rrsp_contributions_early',
+  'rrsp_limit',
+  'fhsa_contributions',
 ];
 const SHARED = [...SHARED_ALL, 'children'];
 
@@ -716,20 +720,14 @@ describe('useTakeHome optional answers', () => {
     });
     expect(hook.result.current.questions.map((q) => q.value)).toEqual([
       '1950',
-      '',
-      '',
-      '',
-      '',
+      ...Array<string>(8).fill(''),
     ]);
     act(() => {
       hook.result.current.setJurisdictionCode('CA-BC');
     });
     expect(hook.result.current.questions.map((q) => q.value)).toEqual([
       '1950',
-      '',
-      '',
-      '',
-      '',
+      ...Array<string>(8).fill(''),
     ]);
     act(() => {
       hook.result.current.submit();

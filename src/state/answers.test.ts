@@ -25,6 +25,10 @@ const ALL = [
   'solidarity_children',
   'solidarity_shared_custody_children',
   'single_parent_child',
+  'rrsp_contributions',
+  'rrsp_contributions_early',
+  'rrsp_limit',
+  'fhsa_contributions',
 ] as const;
 
 describe('daysInYear', () => {
@@ -420,6 +424,35 @@ describe('family answers', () => {
       partner_working_income: copy.partnerWorkingIncome.invalid,
       children: copy.children.invalid,
     });
+  });
+
+  it('reads the savings boxes as dollars text and names a bad one in its own words', () => {
+    expect(
+      readAnswers(
+        ALL,
+        { rrsp_contributions: '3000.50', rrsp_limit: '12000' },
+        2025,
+      ),
+    ).toEqual({
+      used: { rrsp_contributions: '3000.50', rrsp_limit: '12000' },
+      problems: {},
+    });
+    expect(
+      readAnswers(
+        ALL,
+        { rrsp_contributions_early: '-5', fhsa_contributions: 'lots' },
+        2025,
+      ).problems,
+    ).toEqual({
+      rrsp_contributions_early: copy.rrspContributionsEarly.invalid,
+      fhsa_contributions: copy.fhsaContributions.invalid,
+    });
+  });
+
+  it('says the savings in the based on line', () => {
+    expect(
+      basedOnParts({ rrsp_contributions: '3000', fhsa_contributions: '8000' }),
+    ).toEqual(['RRSP contributions $3,000', 'FHSA contributions $8,000']);
   });
 
   it('sends a yes to the single parent question as the child income 0 and a no as nothing', () => {
