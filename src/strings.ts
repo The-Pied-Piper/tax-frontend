@@ -475,7 +475,7 @@ export const strings = {
     },
     parent: {
       label: 'Are you a parent?',
-      hint: 'Only matters if you were under 19 at the end of the year.',
+      hint: 'Answer Yes if you are a parent of a child, whatever your own age. A Yes counts you as a parent for credits that depend on it, such as the Canada workers benefit and some provincial credits, and shows the questions about your children below.',
     },
     // Family questions. The two partner incomes show only after Yes to the partner question above.
     partnerNetIncome: {

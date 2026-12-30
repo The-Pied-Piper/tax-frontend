@@ -235,27 +235,47 @@ describe('withFamily', () => {
     'partner_net_income',
     'partner_working_income',
     'partner_quebec_income',
+    'parent_of_a_child',
     'single_parent_child',
     'children',
+    'solidarity_children',
+    'solidarity_shared_custody_children',
+    'eligible_dependant',
+    'designated_child',
   ] as const;
 
   it('shows the partner incomes only after Yes to the partner question', () => {
-    expect(withFamily(asked, { spouse_or_partner: '1' })).toEqual([
+    expect(
+      withFamily(asked, { spouse_or_partner: '1', parent_of_a_child: '1' }),
+    ).toEqual([
       'spouse_or_partner',
       'partner_lived_with',
       'partner_net_income',
       'partner_working_income',
       'partner_quebec_income',
+      'parent_of_a_child',
       'children',
+      'solidarity_children',
+      'solidarity_shared_custody_children',
+      'eligible_dependant',
+      'designated_child',
     ]);
   });
 
-  it('shows the single parent question unless the answer is Yes to a partner', () => {
-    for (const texts of [{}, { spouse_or_partner: '0' }]) {
+  it('shows the single parent question after Yes to the parent question, unless the answer is Yes to a partner', () => {
+    for (const texts of [
+      { parent_of_a_child: '1' },
+      { spouse_or_partner: '0', parent_of_a_child: '1' },
+    ]) {
+      expect(withFamily(asked, texts)).toContain('single_parent_child');
+    }
+  });
+
+  it('shows no question about children until the parent question is Yes', () => {
+    for (const texts of [{}, { parent_of_a_child: '0' }]) {
       expect(withFamily(asked, texts)).toEqual([
         'spouse_or_partner',
-        'single_parent_child',
-        'children',
+        'parent_of_a_child',
       ]);
     }
   });
@@ -265,6 +285,8 @@ describe('followUpOf', () => {
   it('names the question whose answer brings a box in, and nothing for the others', () => {
     expect(followUpOf('partner_net_income')).toBe('spouse_or_partner');
     expect(followUpOf('birth_month')).toBe('birth_year');
+    expect(followUpOf('children')).toBe('parent_of_a_child');
+    expect(followUpOf('single_parent_child')).toBe('parent_of_a_child');
     expect(followUpOf('birth_year')).toBeUndefined();
   });
 });

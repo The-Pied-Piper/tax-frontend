@@ -14,10 +14,12 @@ import { AdapterRegistry } from './registry';
 export * from './types';
 export { advancedGroups, fallbackResult } from './fallback';
 export {
+  ASKED_WITH_PARENT,
   ASKED_WITH_PARTNER,
   ASKED_WITHOUT_PARTNER,
   BIRTH_MONTH,
   BIRTH_YEAR,
+  PARENT_OF_A_CHILD,
   REQUIRED_WHEN_ASKED,
   SENT_FOR_YES,
   SENT_WHEN_BLANK,

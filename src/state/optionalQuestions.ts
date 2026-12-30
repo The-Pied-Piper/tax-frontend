@@ -1,8 +1,10 @@
 import {
+  ASKED_WITH_PARENT,
   ASKED_WITH_PARTNER,
   ASKED_WITHOUT_PARTNER,
   BIRTH_MONTH,
   BIRTH_YEAR,
+  PARENT_OF_A_CHILD,
   SPOUSE_OR_PARTNER,
   type AnswerField,
 } from '../adapters';
@@ -90,16 +92,20 @@ export function withBirthMonth(
 }
 
 /**
- * Drops what depends on the partner answer: the partner's incomes show only
- * after Yes to the partner question, and the single parent question only
- * when it is not Yes (a partner amount and a dependant amount are never both claimed).
+ * Drops what depends on the partner and parent answers: the partner's incomes
+ * show only after Yes to the partner question, the questions about children
+ * only after Yes to the parent question, and the single parent question only
+ * when the partner answer is not Yes (a partner amount and a dependant amount
+ * are never both claimed).
  */
 export function withFamily(
   asked: readonly AnswerField[],
   texts: AnswerTexts,
 ): AnswerField[] {
   const hasPartner = wholeNumber(texts.spouse_or_partner ?? '') === 1;
+  const isParent = wholeNumber(texts.parent_of_a_child ?? '') === 1;
   return asked.filter((f) => {
+    if (ASKED_WITH_PARENT.includes(f) && !isParent) return false;
     if (ASKED_WITH_PARTNER.includes(f)) return hasPartner;
     if (ASKED_WITHOUT_PARTNER.includes(f)) return !hasPartner;
     return true;
@@ -111,6 +117,7 @@ export function withFamily(
  * that box indented under it, so it is clear why the page grew.
  */
 export function followUpOf(field: AnswerField): AnswerField | undefined {
+  if (ASKED_WITH_PARENT.includes(field)) return PARENT_OF_A_CHILD;
   if (ASKED_WITH_PARTNER.includes(field)) return SPOUSE_OR_PARTNER;
   if (field === BIRTH_MONTH) return BIRTH_YEAR;
   return undefined;
@@ -118,7 +125,11 @@ export function followUpOf(field: AnswerField): AnswerField | undefined {
 
 /** True for a question whose answer can bring boxes in: its place is kept so they can leave gently too. */
 export function bringsFollowUps(field: AnswerField): boolean {
-  return field === SPOUSE_OR_PARTNER || field === BIRTH_YEAR;
+  return (
+    field === SPOUSE_OR_PARTNER ||
+    field === PARENT_OF_A_CHILD ||
+    field === BIRTH_YEAR
+  );
 }
 
 /** One optional box, with its words, as the form draws it. */
