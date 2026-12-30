@@ -475,7 +475,7 @@ export const strings = {
     },
     parent: {
       label: 'Are you a parent?',
-      hint: 'Answer Yes if you have a child under 19 who lived with you on December 31, whatever your own age. A Yes counts you as a parent for credits such as the Canada workers benefit, and shows the questions about your children below.',
+      hint: 'Answer Yes if you are a parent of a child, whatever your own age. A Yes counts you as a parent for credits that depend on it, such as the Canada workers benefit and the British Columbia and Manitoba credits, and shows the questions about your children below.',
     },
     // Family questions. The two partner incomes show only after Yes to the partner question above.
     partnerNetIncome: {
