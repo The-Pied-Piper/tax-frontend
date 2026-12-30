@@ -6,6 +6,7 @@ import type { JurisdictionAdapter } from './types';
 export const caNsAdapter: JurisdictionAdapter = {
   jurisdictionCode: 'CA-NS',
   questions: [...SHARED_QUESTIONS, CHILDREN],
+  leavesClaimedChildOutOfCount: true,
   answerNames: { children: ['ca-ns/ns428_dependent_children_number_line_75'] },
   adapt: fallbackResult,
 };
