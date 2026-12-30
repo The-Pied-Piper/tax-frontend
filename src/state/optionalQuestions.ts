@@ -1,4 +1,5 @@
 import {
+  ASKED_WITH_PARENT,
   ASKED_WITH_PARTNER,
   ASKED_WITHOUT_PARTNER,
   type AnswerField,
@@ -87,16 +88,20 @@ export function withBirthMonth(
 }
 
 /**
- * Drops what depends on the partner answer: the partner's incomes show only
- * after Yes to the partner question, and the single parent question only
- * when it is not Yes (a partner amount and a dependant amount are never both claimed).
+ * Drops what depends on the partner and parent answers: the partner's incomes
+ * show only after Yes to the partner question, the questions about children
+ * only after Yes to the parent question, and the single parent question only
+ * when the partner answer is not Yes (a partner amount and a dependant amount
+ * are never both claimed).
  */
 export function withFamily(
   asked: readonly AnswerField[],
   texts: AnswerTexts,
 ): AnswerField[] {
   const hasPartner = wholeNumber(texts.spouse_or_partner ?? '') === 1;
+  const isParent = wholeNumber(texts.parent_of_a_child ?? '') === 1;
   return asked.filter((f) => {
+    if (ASKED_WITH_PARENT.includes(f) && !isParent) return false;
     if (ASKED_WITH_PARTNER.includes(f)) return hasPartner;
     if (ASKED_WITHOUT_PARTNER.includes(f)) return !hasPartner;
     return true;

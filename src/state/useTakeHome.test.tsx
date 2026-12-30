@@ -27,18 +27,17 @@ function fakeClient() {
   return { client, listJurisdictions, computeTakeHomeCalculation };
 }
 
-// What every place asks while no partner is answered; Ontario, the default place, also asks the children.
+// What every place asks before the partner and parent questions are answered; Ontario, the default place, also asks the children once Yes to the parent question.
 const SHARED_ALL = [
   'birth_year',
   'spouse_or_partner',
   'parent_of_a_child',
-  'single_parent_child',
   'rrsp_contributions',
   'rrsp_contributions_early',
   'rrsp_limit',
   'fhsa_contributions',
 ];
-const SHARED = [...SHARED_ALL, 'children'];
+const SHARED = SHARED_ALL;
 
 describe('useTakeHome with an initial state (a pre-built salary page)', () => {
   it('starts ready, pre-filled, with the result already shown', () => {
@@ -371,7 +370,6 @@ describe('useTakeHome optional answers', () => {
     });
     expect(fields(hook)).toEqual([
       ...SHARED_ALL,
-      'children',
       'rent_paid',
       'months_rent_paid',
       'school_taxes_paid',
@@ -411,6 +409,10 @@ describe('useTakeHome optional answers', () => {
     const { hook, computeTakeHomeCalculation } = await load();
     expect(fields(hook)).not.toContain('partner_net_income');
     expect(fields(hook)).not.toContain('partner_lived_with');
+    expect(fields(hook)).not.toContain('single_parent_child');
+    act(() => {
+      hook.result.current.setAnswer('parent_of_a_child', '1');
+    });
     expect(fields(hook)).toContain('single_parent_child');
     act(() => {
       hook.result.current.setAnswer('spouse_or_partner', '1');
@@ -432,6 +434,7 @@ describe('useTakeHome optional answers', () => {
       { name: 'ca/spouse_or_common_law_partner_on_december_31', value: '1' },
       { name: 'ca/spouse_net_income_line_4', value: '0' },
       { name: 'ca/cwb_spouse_working_income', value: '30000' },
+      { name: 'ca/parent_of_a_child', value: '1' },
       { name: 'ca-on/on428_dependent_children_number_line_75', value: '2' },
     ]);
   });
@@ -477,6 +480,7 @@ describe('useTakeHome optional answers', () => {
       hook.result.current.setJurisdictionCode('CA-QC');
     });
     act(() => {
+      hook.result.current.setAnswer('parent_of_a_child', '1');
       hook.result.current.setAnswer('eligible_dependant', '1');
       hook.result.current.setAnswer('designated_child', '0');
     });
@@ -487,6 +491,7 @@ describe('useTakeHome optional answers', () => {
       expect(hook.result.current.request.status).toBe('success');
     });
     expect(computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers).toEqual([
+      { name: 'ca/parent_of_a_child', value: '1' },
       { name: 'ca-qc/cwb_eligible_dependant_line_38100', value: '1' },
       { name: 'ca-qc/schedule_p_designated_child_line_50', value: '0' },
     ]);
@@ -498,6 +503,7 @@ describe('useTakeHome optional answers', () => {
       hook.result.current.setJurisdictionCode('CA-QC');
     });
     act(() => {
+      hook.result.current.setAnswer('parent_of_a_child', '1');
       hook.result.current.setAnswer('solidarity_children', '2');
       hook.result.current.setAnswer('solidarity_shared_custody_children', '1');
     });
@@ -508,6 +514,7 @@ describe('useTakeHome optional answers', () => {
       expect(hook.result.current.request.status).toBe('success');
     });
     expect(computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers).toEqual([
+      { name: 'ca/parent_of_a_child', value: '1' },
       { name: 'ca-qc/solidarity_children', value: '2' },
       { name: 'ca-qc/solidarity_shared_custody_children', value: '1' },
     ]);
@@ -720,14 +727,14 @@ describe('useTakeHome optional answers', () => {
     });
     expect(hook.result.current.questions.map((q) => q.value)).toEqual([
       '1950',
-      ...Array<string>(8).fill(''),
+      ...Array<string>(6).fill(''),
     ]);
     act(() => {
       hook.result.current.setJurisdictionCode('CA-BC');
     });
     expect(hook.result.current.questions.map((q) => q.value)).toEqual([
       '1950',
-      ...Array<string>(8).fill(''),
+      ...Array<string>(7).fill(''),
     ]);
     act(() => {
       hook.result.current.submit();

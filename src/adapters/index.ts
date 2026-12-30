@@ -14,6 +14,7 @@ import { AdapterRegistry } from './registry';
 export * from './types';
 export { advancedGroups, fallbackResult } from './fallback';
 export {
+  ASKED_WITH_PARENT,
   ASKED_WITH_PARTNER,
   ASKED_WITHOUT_PARTNER,
   REQUIRED_WHEN_ASKED,
