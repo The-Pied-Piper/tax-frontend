@@ -2,6 +2,9 @@ import {
   ASKED_WITH_PARENT,
   ASKED_WITH_PARTNER,
   ASKED_WITHOUT_PARTNER,
+  BIRTH_MONTH,
+  BIRTH_YEAR,
+  SPOUSE_OR_PARTNER,
   type AnswerField,
 } from '../adapters';
 import { DOLLARS_TEXT_LENGTH } from '../money/dollarsText';
@@ -108,6 +111,21 @@ export function withFamily(
   });
 }
 
+/**
+ * The question whose answer brings a box onto the page, if any: the form draws
+ * that box indented under it, so it is clear why the page grew.
+ */
+export function followUpOf(field: AnswerField): AnswerField | undefined {
+  if (ASKED_WITH_PARTNER.includes(field)) return SPOUSE_OR_PARTNER;
+  if (field === BIRTH_MONTH) return BIRTH_YEAR;
+  return undefined;
+}
+
+/** True for a question whose answer can bring boxes in: its place is kept so they can leave gently too. */
+export function bringsFollowUps(field: AnswerField): boolean {
+  return field === SPOUSE_OR_PARTNER || field === BIRTH_YEAR;
+}
+
 /** One optional box, with its words, as the form draws it. */
 export type QuestionView = {
   field: AnswerField;
@@ -124,6 +142,8 @@ export type QuestionView = {
   signed?: boolean;
   /** The home group the box belongs to: shown only while that group is ticked. */
   group?: HomeGroup;
+  /** The question whose answer shows this one: drawn indented under it. */
+  under?: AnswerField;
   /** A family question: drawn in the family subsection. */
   family?: true;
   /** A savings question: drawn in the savings subsection. */
@@ -148,6 +168,7 @@ export function questionViews(
       value: texts[field] ?? '',
       problem: problems[field] ?? null,
       ...(GROUPS[field] ? { group: GROUPS[field] } : {}),
+      ...(followUpOf(field) ? { under: followUpOf(field) } : {}),
       ...(FAMILY.includes(field) ? { family: true as const } : {}),
       ...(SAVINGS.includes(field) ? { savings: true as const } : {}),
     };
