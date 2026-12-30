@@ -544,7 +544,7 @@ export const strings = {
     children: {
       label: (taxYear: number) =>
         `How many dependent children did you have in ${String(taxYear)}?`,
-      hint: 'Children of yours, or of your spouse or common-law partner, who lived with you, were 18 or younger on December 31, and had no spouse of their own. The age rule differs a little by province. Count only children you can claim on your province or territory form. No one else can claim them. With a partner, only one of you can claim. In most provinces, a child you gave in the single parent question is not counted here, and a child you get the Children’s Special Allowance for is not counted either. Leave blank for none.',
+      hint: 'Children of yours, or of your spouse or common-law partner, who lived with you, were 18 or younger on December 31, and had no spouse of their own. The age rule differs a little by province. Count only children you can claim on your province or territory form. No one else can claim them. With a partner, only one of you can claim. Do not count a child you get the Children’s Special Allowance for. If you answered Yes to the single parent question, still include that child in this number: where your province’s form leaves that child out, we take them off for you. Leave blank for none.',
       invalid: 'Enter a whole number of children, like 0, 1 or 2.',
     },
     // Québec: two counts of children for the solidarity tax credit, which is paid on top of take-home.
@@ -562,8 +562,8 @@ export const strings = {
     },
     singleParentChild: {
       label: (taxYear: number) =>
-        `Did a child under 18 live with you and depend on you in ${String(taxYear)}?`,
-      hint: 'For parents with no partner, or a partner you were not living with, supporting, or being supported by. You supported the child and lived with them in a home you pay for (a visit does not count). You usually cannot claim if you had to pay child support for them, or if someone else claims them. Only one person in a household can claim, even with several children, and not together with a partner amount. We assume the child had no income of their own.',
+        `Single parent: did a child under 18 live with you and depend on you in ${String(taxYear)}?`,
+      hint: 'A Yes claims one child as your eligible dependant, even if you have several. This is for parents with no partner, or a partner you were not living with, supporting, or being supported by. You supported the child and lived with them in a home you pay for (a visit does not count). You usually cannot claim if you had to pay child support for them, or if someone else claims them. Only one person in a household can claim, even with several children, and not together with a partner amount. We assume the child had no income of their own.',
     },
     // Québec: yes or no questions on the children who count for two payments made on top of take-home.
     eligibleDependant: {

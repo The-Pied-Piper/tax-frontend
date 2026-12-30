@@ -17,6 +17,7 @@ const SASKATCHEWAN: ProvincialLine = {
 export const caSkAdapter: JurisdictionAdapter = {
   jurisdictionCode: 'CA-SK',
   questions: [...SHARED_QUESTIONS, CHILDREN],
+  leavesClaimedChildOutOfCount: true,
   answerNames: { children: ['ca-sk/sk428_dependent_children_number_line_18'] },
   adapt: (response) => adaptCanadian(response, SASKATCHEWAN),
 };
