@@ -360,6 +360,22 @@ describe('Québec partner income', () => {
   });
 });
 
+describe('Partner income', () => {
+  it('is required: a blank box is a problem, a word is too, an amount or a loss is read', () => {
+    const asked = ['partner_net_income'] as const;
+    const copy = strings.optionalQuestions;
+    expect(readAnswers(asked, {}, 2025).problems).toEqual({
+      partner_net_income: copy.requiredBox,
+    });
+    expect(
+      readAnswers(asked, { partner_net_income: 'abc' }, 2025).problems,
+    ).toEqual({ partner_net_income: copy.partnerNetIncome.invalid });
+    expect(
+      readAnswers(asked, { partner_net_income: '-1200.50' }, 2025),
+    ).toEqual({ used: { partner_net_income: '-1200.50' }, problems: {} });
+  });
+});
+
 describe('family answers', () => {
   const asked = [
     'partner_net_income',
@@ -498,10 +514,7 @@ describe('family answers', () => {
     ).toEqual([]);
   });
 
-  it('requires the partner income once asked, and sends a typed 0 as 0', () => {
-    expect(readAnswers(['partner_net_income'], {}, 2025).problems).toEqual({
-      partner_net_income: 'Enter an amount, or 0 if there was none.',
-    });
+  it('sends a typed partner income of 0 as 0', () => {
     expect(
       requestAnswers(
         ['partner_net_income'],
