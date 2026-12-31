@@ -1,7 +1,6 @@
 import {
   REQUIRED_WHEN_ASKED,
   SENT_FOR_YES,
-  SENT_WHEN_BLANK,
   type AnswerField,
 } from '../adapters';
 import type { Answer } from '../api';
@@ -267,12 +266,12 @@ export function basedOnParts(used: UsedAnswers): string[] {
 }
 
 /**
- * The text sent for an answer: what the adapters' tables say for a yes, or for
- * a blank that is asked (`SENT_FOR_YES`, `SENT_WHEN_BLANK`), else the answer as typed.
+ * The text sent for an answer: what the adapters' table says for a yes
+ * (`SENT_FOR_YES`), else the answer as typed.
  */
 function sentValue(field: AnswerField, used: UsedAnswers): string | undefined {
   const value = used[field];
-  if (value === undefined) return SENT_WHEN_BLANK[field];
+  if (value === undefined) return undefined;
   const forYes = SENT_FOR_YES[field];
   if (forYes !== undefined) return value === 1 ? forYes : undefined;
   return String(value);

@@ -82,13 +82,9 @@ export const SENT_FOR_YES: Partial<Record<AnswerField, string>> = {
 
 /** Asked questions that must be answered: the engine refuses the request without them. */
 export const REQUIRED_WHEN_ASKED: readonly AnswerField[] = [
+  PARTNER_NET_INCOME,
   PARTNER_QUEBEC_INCOME,
 ];
-
-/** What an asked answer left blank sends: a partner with no income has net income 0, which the engine needs once a partner is claimed. */
-export const SENT_WHEN_BLANK: Partial<Record<AnswerField, string>> = {
-  [PARTNER_NET_INCOME]: '0',
-};
 
 /** The ages at which the birth month matters unless an adapter says otherwise. */
 export const DEFAULT_BIRTH_MONTH_AGES: readonly number[] = [18, 70];

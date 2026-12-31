@@ -405,7 +405,7 @@ describe('useTakeHome optional answers', () => {
     expect(body).not.toHaveProperty('school_taxes_paid');
   });
 
-  it('shows the partner incomes only after Yes to the partner question, and sends a blank net income as 0', async () => {
+  it('shows the partner incomes only after Yes to the partner question, and holds the request until the partner’s income is given', async () => {
     const { hook, computeTakeHomeCalculation } = await load();
     expect(fields(hook)).not.toContain('partner_net_income');
     expect(fields(hook)).not.toContain('partner_lived_with');
@@ -423,6 +423,18 @@ describe('useTakeHome optional answers', () => {
     act(() => {
       hook.result.current.setAnswer('partner_working_income', '30000');
       hook.result.current.setAnswer('children', '2');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    expect(computeTakeHomeCalculation).not.toHaveBeenCalled();
+    expect(
+      hook.result.current.questions.find(
+        (q) => q.field === 'partner_net_income',
+      )?.problem,
+    ).toBe(strings.optionalQuestions.requiredBox);
+    act(() => {
+      hook.result.current.setAnswer('partner_net_income', '0');
     });
     act(() => {
       hook.result.current.submit();
@@ -459,6 +471,7 @@ describe('useTakeHome optional answers', () => {
       )?.problem,
     ).toBe(strings.optionalQuestions.requiredBox);
     act(() => {
+      hook.result.current.setAnswer('partner_net_income', '0');
       hook.result.current.setAnswer('partner_quebec_income', '12000');
     });
     act(() => {

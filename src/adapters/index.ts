@@ -22,7 +22,6 @@ export {
   PARENT_OF_A_CHILD,
   REQUIRED_WHEN_ASKED,
   SENT_FOR_YES,
-  SENT_WHEN_BLANK,
   SPOUSE_OR_PARTNER,
 } from './questions';
 export { COMING_SOON } from './coming-soon';
