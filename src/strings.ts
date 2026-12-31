@@ -508,12 +508,12 @@ export const strings = {
     },
     // A box the answer cannot be worked out without.
     requiredBox: 'Enter an amount, or 0 if there was none.',
-    // Savings: contributions the person made. They are counted as savings and come out of take-home; the tax they save lowers what is taken off.
+    // Savings: contributions the person made. Savings means money put into registered savings accounts (RRSP, FHSA), never tax saved. It comes out of take-home; the tax deduction it earns lowers what is taken off.
     rrspContributions: {
       label: (taxYear: number) =>
         `RRSP contributions you made in ${String(taxYear)}, after the first 60 days of the year`,
       hint: (taxYear: number) =>
-        `Money you put into your own RRSP, or your spouse’s or common-law partner’s (a spousal RRSP), in dollars. Contributions made in the first 60 days of ${String(taxYear)} go on your ${String(taxYear - 1)} return, so leave them out. Put contributions made in the first 60 days of ${String(taxYear + 1)} in the next question. The money you put in is still yours, in your RRSP. We count it as savings, not as spent, so it comes out of your take-home and shows as its own amount called Savings. The tax it saves lowers what is taken off. Leave blank for none.`,
+        `Money you put into your own RRSP, or your spouse’s or common-law partner’s (a spousal RRSP), in dollars. Contributions made in the first 60 days of ${String(taxYear)} go on your ${String(taxYear - 1)} return, so leave them out. Put contributions made in the first 60 days of ${String(taxYear + 1)} in the next question. The money you put in is still yours, in your RRSP. Money put into a registered savings account like this is what we call Savings: we do not count it as spent, but it comes out of your take-home and shows as its own amount called Savings. It also gives you a tax deduction, and that lowers what is taken off. Leave blank for none.`,
       invalid:
         'Enter the contributions as an amount of zero or more, like 3000 or 3000.50.',
     },
@@ -521,7 +521,7 @@ export const strings = {
       label: (taxYear: number) =>
         `RRSP contributions you made in the first 60 days of ${String(taxYear + 1)}`,
       hint: (taxYear: number) =>
-        `The first 60 days of ${String(taxYear + 1)} count for ${String(taxYear)}. Enter what you put into your own or your spouse’s or common-law partner’s RRSP in that time, even if you are not sure you will deduct it this year. Same rules as the question above. Like the rest of your RRSP contributions, it counts as savings and comes out of your take-home. Leave blank for none.`,
+        `The first 60 days of ${String(taxYear + 1)} count for ${String(taxYear)}. Enter what you put into your own or your spouse’s or common-law partner’s RRSP in that time, even if you are not sure you will deduct it this year. Same rules as the question above. Like the rest of your RRSP contributions, it counts as Savings, the money you put into registered savings accounts, and comes out of your take-home. Leave blank for none.`,
       invalid:
         'Enter the contributions as an amount of zero or more, like 3000 or 3000.50.',
     },
@@ -537,7 +537,7 @@ export const strings = {
       label: (taxYear: number) =>
         `FHSA contributions you made in ${String(taxYear)}`,
       hint: () =>
-        'The total put into your first home savings accounts during the year, in dollars. It is on the tax slip your bank sends you for the account. We work out how much you can deduct from that. The money you put in is still yours, in your account. We count it as savings, not as spent, so it comes out of your take-home and shows as its own amount called Savings. The tax it saves lowers what is taken off. Leave blank for none.',
+        'The total put into your first home savings accounts during the year, in dollars. It is on the tax slip your bank sends you for the account. We work out how much you can deduct from that. The money you put in is still yours, in your account. Money put into a registered savings account like this is what we call Savings: we do not count it as spent, but it comes out of your take-home and shows as its own amount called Savings. It also gives you a tax deduction, and that lowers what is taken off. Leave blank for none.',
       invalid:
         'Enter the contributions as an amount of zero or more, like 8000 or 8000.50.',
     },
@@ -761,8 +761,8 @@ export const strings = {
     salary: 'Salary before tax',
     takeHomeRow: 'Take-home',
     savings: {
-      name: 'Savings',
-      help: 'Money you put into your RRSP or first home savings account. It is still yours, so we count it as savings rather than spent, and it comes out of your take-home. The tax it saves is already taken into account in what is taken off.',
+      name: 'Savings (RRSP and FHSA)',
+      help: 'Money you put into registered savings accounts: your RRSP and your first home savings account (FHSA). It is still yours, so we do not count it as spent, but it comes out of your take-home. This is not tax saved. The tax deduction these contributions give you is already taken into account in what is taken off.',
     },
     takenOff: {
       name: 'Taken off (tax and payroll deductions)',
@@ -902,7 +902,7 @@ export const strings = {
       },
       totalTakenOff: {
         name: 'Total taken off',
-        help: 'Income tax, Canada Pension Plan and Employment Insurance added together. Your salary minus this, minus any savings, is your estimated take-home pay.',
+        help: 'Income tax, Canada Pension Plan and Employment Insurance added together. Your salary minus this, minus any Savings (money you put into your RRSP or FHSA), is your estimated take-home pay.',
       },
     },
     caOn: {
@@ -1046,7 +1046,7 @@ export const strings = {
       },
       totalTakenOff: {
         name: 'Total taken off',
-        help: 'Income tax after the Québec abatement, Québec Pension Plan, Employment Insurance, Québec Parental Insurance Plan premiums and the drug insurance premium added together. Your salary minus this, minus any savings, is your estimated take-home pay.',
+        help: 'Income tax after the Québec abatement, Québec Pension Plan, Employment Insurance, Québec Parental Insurance Plan premiums and the drug insurance premium added together. Your salary minus this, minus any Savings (money you put into your RRSP or FHSA), is your estimated take-home pay.',
       },
     },
   },
