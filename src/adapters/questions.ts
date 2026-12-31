@@ -61,6 +61,16 @@ export const ASKED_WITHOUT_PARTNER: readonly AnswerField[] = [
   SINGLE_PARENT_CHILD,
 ];
 
+/** Asked, and so sent, only after Yes to the parent question: the questions about the person's children. */
+export const ASKED_WITH_PARENT: readonly AnswerField[] = [
+  CHILDREN,
+  SOLIDARITY_CHILDREN,
+  SOLIDARITY_SHARED_CUSTODY_CHILDREN,
+  SINGLE_PARENT_CHILD,
+  ELIGIBLE_DEPENDANT,
+  DESIGNATED_CHILD,
+];
+
 /**
  * What a Yes sends in place of 1: a yes to the single parent question is the
  * dependant's net income, 0 (the copy tells the person we assume the child had

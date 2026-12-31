@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { HomeTicks, QuestionView } from '../state/optionalQuestions';
 import { strings } from '../strings';
@@ -575,5 +575,83 @@ describe('OptionalQuestions, subsections', () => {
     expect(summaryOf('About you').closest('details')).not.toHaveAttribute(
       'open',
     );
+  });
+});
+
+describe('OptionalQuestions, follow-up questions', () => {
+  const partner: QuestionView = {
+    field: 'spouse_or_partner',
+    label: 'Partner?',
+    hint: 'h',
+    value: '1',
+    maxLength: 1,
+    yesNo: true,
+    family: true,
+    problem: null,
+  };
+  const income: QuestionView = {
+    field: 'partner_net_income',
+    label: 'Partner income',
+    hint: 'h',
+    value: '',
+    maxLength: 17,
+    decimal: true,
+    family: true,
+    under: 'spouse_or_partner',
+    problem: null,
+  };
+
+  it('draws a box its answer brought in indented under that question, and removes it again', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(
+      <OptionalQuestions
+        questions={[partner, income]}
+        onChange={() => undefined}
+      />,
+    );
+    await user.click(screen.getByText(strings.optionalQuestions.toggle));
+    await user.click(screen.getByText(strings.optionalQuestions.familyHeading));
+    const box = screen.getByLabelText('Partner income');
+    expect(box.closest('[class*="followUps"]')).not.toBeNull();
+    rerender(
+      <OptionalQuestions
+        questions={[{ ...partner, value: '0' }]}
+        onChange={() => undefined}
+      />,
+    );
+    // jsdom cannot say it prefers less motion, so the box leaves at once.
+    expect(screen.queryByLabelText('Partner income')).toBeNull();
+  });
+
+  it('keeps a box on the page while it fades out, then removes it', async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    try {
+      const { rerender } = render(
+        <OptionalQuestions
+          questions={[partner, income]}
+          onChange={() => undefined}
+        />,
+      );
+      await user.click(screen.getByText(strings.optionalQuestions.toggle));
+      await user.click(
+        screen.getByText(strings.optionalQuestions.familyHeading),
+      );
+      rerender(
+        <OptionalQuestions
+          questions={[{ ...partner, value: '0' }]}
+          onChange={() => undefined}
+        />,
+      );
+      const box = screen.getByLabelText('Partner income');
+      const wrapper = box.closest('[aria-hidden="true"]');
+      expect(wrapper).not.toBeNull();
+      fireEvent.transitionEnd(box);
+      expect(screen.getByLabelText('Partner income')).toBe(box);
+      if (wrapper) fireEvent.transitionEnd(wrapper);
+      expect(screen.queryByLabelText('Partner income')).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
