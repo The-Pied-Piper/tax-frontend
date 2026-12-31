@@ -506,7 +506,7 @@ describe('useTakeHome optional answers', () => {
       hook.result.current.questions.find(
         (q) => q.field === 'eligible_dependant',
       )?.problem,
-    ).toBe(strings.optionalQuestions.yesNoInvalid);
+    ).toBe(strings.optionalQuestions.requiredBox);
     act(() => {
       hook.result.current.setAnswer('eligible_dependant', '0');
     });

@@ -507,7 +507,7 @@ export const strings = {
         'Enter your partner’s Québec income as an amount of zero or more, like 15000 or 15000.50.',
     },
     // A box the answer cannot be worked out without.
-    requiredBox: 'Enter an amount, or 0 if there was none.',
+    requiredBox: 'Answer this question to see your result.',
     // Savings: contributions the person made. Savings means money put into registered savings accounts (RRSP, FHSA), never tax saved. It comes out of take-home; the tax deduction it earns lowers what is taken off.
     rrspContributions: {
       label: (taxYear: number) =>

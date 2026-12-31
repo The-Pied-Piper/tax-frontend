@@ -83,9 +83,6 @@ export const SAVINGS_COPY = {
   fhsa_contributions: 'fhsaContributions',
 } as const;
 
-/** The answers that are Yes or No: a blank one is asked for with Choose Yes or No. */
-const YES_NO_ANSWERS: readonly AnswerField[] = ['eligible_dependant'];
-
 /** The answer a box holds, or the sentence that says why it is not acceptable. Same limits as the service. */
 function readOne(
   field: AnswerField,
@@ -187,9 +184,7 @@ export function readAnswers(
     if (text === undefined || text.trim() === '') {
       // The engine refuses a blank here, so the box is asked for before anything is sent.
       if (REQUIRED_WHEN_ASKED.includes(field))
-        problems[field] = YES_NO_ANSWERS.includes(field)
-          ? strings.optionalQuestions.yesNoInvalid
-          : strings.optionalQuestions.requiredBox;
+        problems[field] = strings.optionalQuestions.requiredBox;
       continue;
     }
     const read = readOne(field, text, taxYear);
