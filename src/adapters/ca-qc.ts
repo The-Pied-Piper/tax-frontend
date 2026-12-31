@@ -7,7 +7,6 @@ import { strings } from '../strings';
 import { find, row, sameUnit, type Found, type Wanted } from './ca-federal';
 import {
   DESIGNATED_CHILD,
-  ELIGIBLE_DEPENDANT,
   PARTNER_QUEBEC_INCOME,
   SHARED_QUESTIONS,
   SOLIDARITY_CHILDREN,
@@ -106,7 +105,6 @@ export const caQcAdapter: JurisdictionAdapter = {
   questions: [
     ...SHARED_QUESTIONS,
     PARTNER_QUEBEC_INCOME,
-    ELIGIBLE_DEPENDANT,
     DESIGNATED_CHILD,
     SOLIDARITY_CHILDREN,
     SOLIDARITY_SHARED_CUSTODY_CHILDREN,
@@ -115,6 +113,7 @@ export const caQcAdapter: JurisdictionAdapter = {
   birthMonthAges: [18],
   // Québec's Canada workers benefit lines are its own.
   answerNames: {
+    eligible_dependant: ['ca-qc/cwb_eligible_dependant_line_38100'],
     partner_working_income: ['ca-qc/cwb_spouse_working_income'],
     partner_quebec_income: ['ca-qc/spouse_net_income_line_275'],
   },
