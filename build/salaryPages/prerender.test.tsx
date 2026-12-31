@@ -353,6 +353,7 @@ describe('renderSiteFooter (the static footer of the home page)', () => {
     ).toEqual([
       '/methodology/',
       '/compare-provinces/',
+      '/about/',
       '/privacy/',
       '/ca-on/',
       '/ca-ab/',

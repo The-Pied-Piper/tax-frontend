@@ -1,6 +1,7 @@
 import styles from './SiteFooter.module.css';
 import { strings } from '../strings';
 import {
+  ABOUT_SLUG,
   COMPARE_SLUG,
   CONTACT_SLUG,
   contentPath,
@@ -34,6 +35,9 @@ export function SiteFooter({
             </li>
             <li>
               <a href={contentPath(COMPARE_SLUG)}>{strings.siteNav.compare}</a>
+            </li>
+            <li>
+              <a href={contentPath(ABOUT_SLUG)}>{strings.siteNav.aboutSite}</a>
             </li>
             <li>
               <a href={contentPath(PRIVACY_SLUG)}>{strings.siteNav.privacy}</a>

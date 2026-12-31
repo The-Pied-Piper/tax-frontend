@@ -18,6 +18,7 @@ export const strings = {
     compare: 'Compare provinces',
     contact: 'Contact us',
     privacy: 'Privacy',
+    aboutSite: 'About this site',
     about: 'About',
     provinces: 'Provinces',
     help: 'Help',

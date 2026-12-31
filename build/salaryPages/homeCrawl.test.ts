@@ -168,6 +168,7 @@ describe('crawl from the built home page', () => {
         'methodology/index.html',
         'compare-provinces/index.html',
         'contact-us/index.html',
+        'about/index.html',
         'privacy/index.html',
         ...FOOTER_PROVINCE_SLUGS.map((slug) => `${slug}/index.html`),
       ]),
@@ -216,7 +217,7 @@ describe('crawl from the built home page', () => {
   it('has no broken link on any written page, the home page and the footers included', async () => {
     const { dir, written } = await build({ list: 'alberta' });
     const links = internalLinks(dir, ['index.html', ...written]);
-    expect(links.filter((l) => l.file === 'index.html')).toHaveLength(17);
+    expect(links.filter((l) => l.file === 'index.html')).toHaveLength(18);
     for (const { file, target } of links) {
       expect(existsSync(join(dir, target)), `${file} -> ${target}`).toBe(true);
     }
