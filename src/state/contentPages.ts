@@ -2,6 +2,7 @@ import type { HubChartId } from './hubCharts';
 import { formContentPage, type FormBody } from './formPage';
 import { formPages } from './formPages';
 import {
+  ABOUT_SLUG,
   CONTACT_SLUG,
   ENGINE_REPO_URL,
   METHODOLOGY_SLUG,
@@ -166,6 +167,38 @@ export const contentPages: ContentPageSpec[] = [
               href: ENGINE_REPO_URL,
             },
             '.',
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    slug: ABOUT_SLUG,
+    title: strings.aboutPage.title,
+    description: strings.aboutPage.description,
+    heading: strings.aboutPage.heading,
+    trail: [],
+    sections: [
+      {
+        blocks: [
+          paragraph(strings.aboutPage.intro),
+          paragraph(
+            strings.aboutPage.engineBefore,
+            { label: strings.aboutPage.engineLink, href: ENGINE_REPO_URL },
+            strings.aboutPage.engineMiddle,
+            {
+              label: strings.aboutPage.methodologyLink,
+              href: contentPath(METHODOLOGY_SLUG),
+            },
+            strings.aboutPage.engineEnd,
+          ),
+          paragraph(
+            strings.aboutPage.disclaimerBefore,
+            {
+              label: strings.aboutPage.contactLink,
+              href: contentPath(CONTACT_SLUG),
+            },
+            strings.aboutPage.disclaimerEnd,
           ),
         ],
       },

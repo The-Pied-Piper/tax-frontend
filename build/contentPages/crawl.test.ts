@@ -41,6 +41,7 @@ describe('crawl of a built one-entry content page folder', () => {
       'methodology/index.html',
       'compare-provinces/index.html',
       'contact-us/index.html',
+      'about/index.html',
       'privacy/index.html',
       'ca-on/index.html',
       'ca-ab/index.html',

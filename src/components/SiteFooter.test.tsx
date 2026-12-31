@@ -58,6 +58,7 @@ describe.each(['light', 'dark'] as const)(
       expect(hrefs).toEqual([
         ['How we calculate', '/methodology/'],
         ['Compare provinces', '/compare-provinces/'],
+        ['About this site', '/about/'],
         ['Privacy', '/privacy/'],
         ['Ontario', '/ca-on/'],
         ['Alberta', '/ca-ab/'],
@@ -117,7 +118,7 @@ describe.each(['light', 'dark'] as const)(
           within(list).getAllByRole('link').length,
         ]),
       ).toEqual([
-        ['About', 3],
+        ['About', 4],
         ['Provinces', 13],
         ['Help', 1],
       ]);

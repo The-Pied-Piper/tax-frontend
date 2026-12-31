@@ -42,6 +42,7 @@ describe('rewriteHome (dist/index.html)', () => {
     expect(hrefs(page)).toEqual([
       '/methodology/',
       '/compare-provinces/',
+      '/about/',
       '/privacy/',
       '/ca-on/',
       '/ca-ab/',

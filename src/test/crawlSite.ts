@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { siteUrl as site } from './generatedSite';
 import {
   COMPARE_SLUG,
+  ABOUT_SLUG,
   CONTACT_SLUG,
   contentFile,
   FOOTER_PROVINCE_SLUGS,
@@ -51,6 +52,7 @@ export const FOOTER_TARGETS: string[] = [
   contentFile(METHODOLOGY_SLUG),
   contentFile(COMPARE_SLUG),
   contentFile(CONTACT_SLUG),
+  contentFile(ABOUT_SLUG),
   contentFile(PRIVACY_SLUG),
   ...FOOTER_PROVINCE_SLUGS.map((slug) => contentFile(slug)),
 ];

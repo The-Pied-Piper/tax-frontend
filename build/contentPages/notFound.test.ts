@@ -20,6 +20,7 @@ import { plainSpec } from '../../src/test/contentPageData';
 import { notFoundPage } from '../../src/state/notFoundPage';
 import {
   COMPARE_SLUG,
+  ABOUT_SLUG,
   CONTACT_SLUG,
   FOOTER_PROVINCE_SLUGS,
   METHODOLOGY_SLUG,
@@ -182,6 +183,7 @@ describe('crawl of the 404 page', () => {
       METHODOLOGY_SLUG,
       COMPARE_SLUG,
       CONTACT_SLUG,
+      ABOUT_SLUG,
       PRIVACY_SLUG,
       ...FOOTER_PROVINCE_SLUGS,
     ];

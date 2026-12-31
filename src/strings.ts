@@ -18,6 +18,7 @@ export const strings = {
     compare: 'Compare provinces',
     contact: 'Contact us',
     privacy: 'Privacy',
+    aboutSite: 'About this site',
     about: 'About',
     provinces: 'Provinces',
     help: 'Help',
@@ -147,6 +148,25 @@ export const strings = {
           'Table of take-home pay, tax and contributions, and average tax rate by salary and province. Scroll sideways to see every province.',
       },
     },
+  },
+  aboutPage: {
+    title: 'About this site',
+    description:
+      'Who runs aftertaxlens.com and why: one engineer in Ontario, an open-source tax engine, and no hidden steps.',
+    heading: 'About this site',
+    intro:
+      "I'm Umar Khan, a software engineer in Ontario, and I run aftertaxlens.com on my own. I built it because I wanted to do some personal finance modelling. Tax is one of the biggest costs most of us have, and I couldn't model it with calculators that give an answer and hide how they got it.",
+    engineBefore:
+      'The numbers come from an open-source engine I designed. It follows the federal, provincial and territorial tax forms one line at a time, and anyone can ',
+    engineLink: 'read or run it on GitHub',
+    engineMiddle:
+      '. How the results are checked, and where they stop being reliable, is on the ',
+    methodologyLink: 'How we calculate',
+    engineEnd: ' page.',
+    disclaimerBefore:
+      "I'm not an accountant and this isn't tax advice. If a number looks wrong, tell me through the ",
+    contactLink: 'Contact us',
+    disclaimerEnd: " page and I'll look into it.",
   },
   // The Contact us page and its two forms (wording approved in the mockup, 27 Nov 2026) and the privacy page.
   contactPage: {
