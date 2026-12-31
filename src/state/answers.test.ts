@@ -17,10 +17,8 @@ const ALL = [
   'homeowner_credit_advance',
   'days_at_address',
   'spouse_or_partner',
-  'eligible_dependant',
   'designated_child',
   'parent_of_a_child',
-  'partner_working_income',
   'children',
   'solidarity_children',
   'solidarity_shared_custody_children',
@@ -373,6 +371,18 @@ describe('Partner income', () => {
     expect(
       readAnswers(asked, { partner_net_income: '-1200.50' }, 2025),
     ).toEqual({ used: { partner_net_income: '-1200.50' }, problems: {} });
+  });
+});
+
+describe('Partner working income', () => {
+  it('is required: a blank box is a problem, zero is read', () => {
+    const asked = ['partner_working_income'] as const;
+    expect(readAnswers(asked, {}, 2025).problems).toEqual({
+      partner_working_income: strings.optionalQuestions.requiredBox,
+    });
+    expect(
+      readAnswers(asked, { partner_working_income: '0' }, 2025).used,
+    ).toEqual({ partner_working_income: '0' });
   });
 });
 

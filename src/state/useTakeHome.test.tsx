@@ -422,6 +422,7 @@ describe('useTakeHome optional answers', () => {
     expect(fields(hook)).not.toContain('single_parent_child');
     act(() => {
       hook.result.current.setAnswer('partner_working_income', '30000');
+      hook.result.current.setAnswer('eligible_dependant', '1');
       hook.result.current.setAnswer('children', '2');
     });
     act(() => {
@@ -447,6 +448,7 @@ describe('useTakeHome optional answers', () => {
       { name: 'ca/spouse_net_income_line_4', value: '0' },
       { name: 'ca/cwb_spouse_working_income', value: '30000' },
       { name: 'ca/parent_of_a_child', value: '1' },
+      { name: 'ca/cwb_eligible_dependant_line_38100', value: '1' },
       { name: 'ca-on/on428_dependent_children_number_line_75', value: '2' },
     ]);
   });
@@ -472,6 +474,7 @@ describe('useTakeHome optional answers', () => {
     ).toBe(strings.optionalQuestions.requiredBox);
     act(() => {
       hook.result.current.setAnswer('partner_net_income', '0');
+      hook.result.current.setAnswer('partner_working_income', '0');
       hook.result.current.setAnswer('partner_quebec_income', '12000');
     });
     act(() => {
@@ -483,11 +486,45 @@ describe('useTakeHome optional answers', () => {
     expect(computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers).toEqual([
       { name: 'ca/spouse_or_common_law_partner_on_december_31', value: '1' },
       { name: 'ca/spouse_net_income_line_4', value: '0' },
+      { name: 'ca-qc/cwb_spouse_working_income', value: '0' },
       { name: 'ca-qc/spouse_net_income_line_275', value: '12000' },
     ]);
   });
 
-  it('asks Québec its two child questions and sends 1 for yes and 0 for no', async () => {
+  it('asks the child-at-home question of every province after Yes to parent, holds the request until it is answered, and sends 0 for No', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    expect(fields(hook)).not.toContain('eligible_dependant');
+    act(() => {
+      hook.result.current.setAnswer('parent_of_a_child', '1');
+    });
+    expect(fields(hook)).toContain('eligible_dependant');
+    act(() => {
+      hook.result.current.submit();
+    });
+    expect(computeTakeHomeCalculation).not.toHaveBeenCalled();
+    expect(
+      hook.result.current.questions.find(
+        (q) => q.field === 'eligible_dependant',
+      )?.problem,
+    ).toBe(strings.optionalQuestions.requiredBox);
+    act(() => {
+      hook.result.current.setAnswer('eligible_dependant', '0');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    expect(
+      computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers,
+    ).toContainEqual({
+      name: 'ca/cwb_eligible_dependant_line_38100',
+      value: '0',
+    });
+  });
+
+  it('asks its child questions after Yes to parent, in Québec too, and sends 1 for yes and 0 for no', async () => {
     const { hook, computeTakeHomeCalculation } = await load();
     act(() => {
       hook.result.current.setJurisdictionCode('CA-QC');
@@ -537,6 +574,7 @@ describe('useTakeHome optional answers', () => {
     });
     act(() => {
       hook.result.current.setAnswer('parent_of_a_child', '1');
+      hook.result.current.setAnswer('eligible_dependant', '0');
       hook.result.current.setAnswer('solidarity_children', '2');
       hook.result.current.setAnswer('solidarity_shared_custody_children', '1');
     });
@@ -548,6 +586,7 @@ describe('useTakeHome optional answers', () => {
     });
     expect(computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers).toEqual([
       { name: 'ca/parent_of_a_child', value: '1' },
+      { name: 'ca-qc/cwb_eligible_dependant_line_38100', value: '0' },
       { name: 'ca-qc/solidarity_children', value: '2' },
       { name: 'ca-qc/solidarity_shared_custody_children', value: '1' },
     ]);

@@ -42,6 +42,7 @@ export const SHARED_QUESTIONS: readonly AnswerField[] = [
   PARTNER_WORKING_INCOME,
   PARENT_OF_A_CHILD,
   SINGLE_PARENT_CHILD,
+  ELIGIBLE_DEPENDANT,
   RRSP_CONTRIBUTIONS,
   RRSP_CONTRIBUTIONS_EARLY,
   RRSP_LIMIT,
@@ -82,7 +83,9 @@ export const SENT_FOR_YES: Partial<Record<AnswerField, string>> = {
 
 /** Asked questions that must be answered: the engine refuses the request without them. */
 export const REQUIRED_WHEN_ASKED: readonly AnswerField[] = [
+  ELIGIBLE_DEPENDANT,
   PARTNER_NET_INCOME,
+  PARTNER_WORKING_INCOME,
   PARTNER_QUEBEC_INCOME,
 ];
 
@@ -123,6 +126,6 @@ export const ENGINE_NAMES: Record<AnswerField, readonly string[]> = {
     'ca-qc/solidarity_shared_custody_children',
   ],
   single_parent_child: ['ca/eligible_dependant_net_income_line_4'],
-  eligible_dependant: ['ca-qc/cwb_eligible_dependant_line_38100'],
+  eligible_dependant: ['ca/cwb_eligible_dependant_line_38100'],
   designated_child: ['ca-qc/schedule_p_designated_child_line_50'],
 };
