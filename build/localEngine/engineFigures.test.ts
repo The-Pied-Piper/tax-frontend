@@ -174,6 +174,8 @@ describe.runIf(process.env.ENGINE_FIGURES_FILE)(
       );
       expect(answer?.total_deductions).toBe(expected.total_deductions);
       expect(answer?.take_home).toBe(expected.take_home);
+      expect(answer?.total_savings).toBe(expected.total_savings);
+      expect(answer?.savings).toEqual(expected.savings);
       // The income tax part alone (tax-service's `income_tax`): in cents, and part of the total.
       expect(answer?.income_tax).toMatch(/^\d+\.\d{2}$/);
       expect(answer?.unit).toEqual(expected.unit);

@@ -950,10 +950,12 @@ class Figures:
             "salary": str(result.salary),
             "total_deductions": str(result.total_deductions.quantize(CENTS)),
             "income_tax": str(result.income_tax.quantize(CENTS)),
+            "total_savings": str(result.total_savings.quantize(CENTS)),
             "take_home": str(result.take_home.quantize(CENTS)),
             "unit": _unit(result.unit),
             "average_income_tax_rate": rate(result.average_tax_rate),
             "marginal_income_tax_rate": rate(result.marginal_tax_rate),
+            "savings": benefits(result.savings),
             "return_benefits": benefits(result.return_benefits),
             "other_benefits": benefits(result.other_benefits),
         }
