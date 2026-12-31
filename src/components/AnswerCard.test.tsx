@@ -7,6 +7,7 @@ import { cad, percent } from '../test/units';
 const base = {
   salary: '70000.00',
   totalDeductions: '16531.32',
+  totalSavings: '0.00',
   takeHome: '53468.68',
   place: 'Ontario',
   year: 2025,
@@ -30,6 +31,18 @@ describe('AnswerCard', () => {
     expect(
       screen.getByText('out of $70,000.00, Ontario, 2025'),
     ).toBeInTheDocument();
+  });
+
+  it('shows a Savings row, yearly and per pay period, only when there are savings', () => {
+    const { rerender } = render(<AnswerCard {...base} />);
+    expect(screen.queryByText(strings.answer.savings.name)).toBeNull();
+    rerender(<AnswerCard {...base} totalSavings="3000.00" />);
+    expect(screen.getByText(strings.answer.savings.name)).toBeInTheDocument();
+    expect(screen.getByText('$3,000.00')).toBeInTheDocument();
+    rerender(
+      <AnswerCard {...base} totalSavings="3000.00" payPeriod="monthly" />,
+    );
+    expect(screen.getByText('$250.00')).toBeInTheDocument();
   });
 
   it('words the card as an estimate, never as checked', () => {
