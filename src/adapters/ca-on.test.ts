@@ -182,7 +182,7 @@ describe('Ontario adapter', () => {
       .adapt(r2025)
       .totals.find((r) => r.id === 'total-taken-off');
     expect(total?.help).toBe(
-      'Income tax, Canada Pension Plan and Employment Insurance added together. Your salary minus this is your estimated take-home pay.',
+      'Income tax, Canada Pension Plan and Employment Insurance added together. Your salary minus this, minus any savings, is your estimated take-home pay.',
     );
   });
 

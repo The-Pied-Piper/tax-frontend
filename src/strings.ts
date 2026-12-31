@@ -902,7 +902,7 @@ export const strings = {
       },
       totalTakenOff: {
         name: 'Total taken off',
-        help: 'Income tax, Canada Pension Plan and Employment Insurance added together. Your salary minus this is your estimated take-home pay.',
+        help: 'Income tax, Canada Pension Plan and Employment Insurance added together. Your salary minus this, minus any savings, is your estimated take-home pay.',
       },
     },
     caOn: {
@@ -1046,7 +1046,7 @@ export const strings = {
       },
       totalTakenOff: {
         name: 'Total taken off',
-        help: 'Income tax after the Québec abatement, Québec Pension Plan, Employment Insurance, Québec Parental Insurance Plan premiums and the drug insurance premium added together. Your salary minus this is your estimated take-home pay.',
+        help: 'Income tax after the Québec abatement, Québec Pension Plan, Employment Insurance, Québec Parental Insurance Plan premiums and the drug insurance premium added together. Your salary minus this, minus any savings, is your estimated take-home pay.',
       },
     },
   },
