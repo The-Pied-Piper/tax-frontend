@@ -61,6 +61,7 @@ export function App({ client, registry, initial, clock }: Props) {
       <AnswerCard
         salary={shown.response.salary}
         totalDeductions={shown.response.total_deductions}
+        totalSavings={shown.response.total_savings}
         takeHome={shown.response.take_home}
         unit={shown.adapted.unit}
         averageRate={shown.response.average_income_tax_rate}

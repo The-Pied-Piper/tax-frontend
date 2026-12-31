@@ -2,6 +2,7 @@ import { useId, type ReactNode } from 'react';
 import type { Rate } from '../api';
 import type { Unit, Wording } from '../adapters';
 import { displayMoney, displayRate } from '../money/format';
+import { isZero } from '../money/sign';
 import type { PayPeriod } from '../money/payPeriod';
 import { strings } from '../strings';
 import styles from './AnswerCard.module.css';
@@ -11,6 +12,8 @@ import { PayPeriodSwitch } from './PayPeriodSwitch';
 type Props = {
   salary: string;
   totalDeductions: string;
+  /** Money put into registered savings accounts; its row is left out when it is zero. */
+  totalSavings: string;
   takeHome: string;
   /** The unit of the three amounts above. */
   unit: Unit;
@@ -32,11 +35,21 @@ type Props = {
   children?: ReactNode;
 };
 
+// An amount we cannot read is shown as sent, so only a real zero hides the row.
+function isNoSavings(amount: string): boolean {
+  try {
+    return isZero(amount);
+  } catch {
+    return false;
+  }
+}
+
 // Display only: the yearly amounts arrive as text and are divided into the
 // chosen pay period by money/, never parsed to numbers here.
 export function AnswerCard({
   salary,
   totalDeductions,
+  totalSavings,
   takeHome,
   unit,
   averageRate,
@@ -102,6 +115,17 @@ export function AnswerCard({
           </dt>
           <dd>{show(totalDeductions)}</dd>
         </div>
+        {!isNoSavings(totalSavings) && (
+          <div className={styles.row}>
+            <dt>
+              <HelpTerm
+                name={strings.answer.savings.name}
+                help={strings.answer.savings.help}
+              />
+            </dt>
+            <dd>{show(totalSavings)}</dd>
+          </div>
+        )}
         <div className={styles.totalRow}>
           <dt>{strings.answer.takeHomeRow}</dt>
           <dd>{show(takeHome)}</dd>

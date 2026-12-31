@@ -2,6 +2,7 @@
   "salary": "70000.00",
   "total_deductions": "18100.68",
   "income_tax": "13020.86",
+  "total_savings": "0.00",
   "take_home": "51899.32",
   "unit": {
     "name": "ca/cad",
@@ -33,6 +34,34 @@
       "as_percentage": true
     }
   },
+  "savings": [
+    {
+      "title": "Line 2 plus line 3",
+      "reference": "4",
+      "amount": "0.00",
+      "unit": {
+        "name": "ca/cad",
+        "placement": "before",
+        "singular": "CA$",
+        "plural": "CA$",
+        "spaced": false,
+        "as_percentage": false
+      }
+    },
+    {
+      "title": "Total contributions made to your FHSAs in the tax year (box 18 of your T4FHSA slips)",
+      "reference": "1",
+      "amount": "0.00",
+      "unit": {
+        "name": "ca/cad",
+        "placement": "before",
+        "singular": "CA$",
+        "plural": "CA$",
+        "spaced": false,
+        "as_percentage": false
+      }
+    }
+  ],
   "return_benefits": [
     {
       "title": "Canada workers benefit (CWB)",
