@@ -188,10 +188,15 @@ describe('the copy of every listed page', () => {
   });
 });
 
-describe('the About this site page', () => {
-  it('links to the engine, the How we calculate page and, in its last paragraph, the Contact us page', () => {
-    const page = contentPages.find((entry) => entry.slug === 'about');
-    if (!page) throw new Error('no about page');
+describe('the About, Contact us and privacy pages', () => {
+  const find = (slug: string) => {
+    const page = contentPages.find((entry) => entry.slug === slug);
+    if (!page) throw new Error(`no ${slug} page`);
+    return page;
+  };
+
+  it('lists the About page with links to the engine, How we calculate and, in its last paragraph, Contact us', () => {
+    const page = find('about');
     expect(page.heading).toBe('About this site');
     const blocks = page.sections.flatMap((section) => section.blocks);
     const links = blocks.flatMap((block) =>
@@ -212,14 +217,6 @@ describe('the About this site page', () => {
         ),
     ).toBe(true);
   });
-});
-
-describe('the Contact us and privacy pages', () => {
-  const find = (slug: string) => {
-    const page = contentPages.find((entry) => entry.slug === slug);
-    if (!page) throw new Error(`no ${slug} page`);
-    return page;
-  };
 
   it('lists the Contact us page with the form slot and nothing else', () => {
     const page = find('contact-us');
