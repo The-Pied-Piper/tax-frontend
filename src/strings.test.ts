@@ -14,7 +14,7 @@ describe('the shared site copy', () => {
 
   it('spells out Employment Insurance in the intro', () => {
     expect(strings.intro).toBe(
-      'Estimate your yearly take-home from a salary before tax. We work out the pension, Employment Insurance (EI) and income tax for a single person and show every step.',
+      'Estimate your yearly take-home from a salary before tax. We work out the pension, Employment Insurance (EI) and income tax and show every step.',
     );
   });
 
