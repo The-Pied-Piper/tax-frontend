@@ -103,6 +103,7 @@ describe('the methodology page', () => {
           'Some credits are paid to you after you file your return, instead of lowering the tax you owe. Examples are the Canada workers benefit, the Employment Insurance refund, credits paid by your province, and in Québec the work premium and the solidarity tax credit.',
           'This site does not count them in your take-home pay or your rates. They arrive as a payment after you file, they depend on your family, other income and what you claim, and they are not taken from your pay.',
           'Credits that lower the tax itself are counted, for example tax cuts such as the Ontario LIFT Credit and the Québec abatement.',
+          'Money you put into a registered savings account, an RRSP or a first home savings account (FHSA), also comes out of your take-home pay. We show it as its own amount called Savings. It is not tax saved. The tax deduction these contributions give you is counted, so it lowers the tax taken off.',
         ],
       ],
       [
@@ -120,7 +121,7 @@ describe('the methodology page', () => {
       [
         'What it does not do',
         [
-          'It estimates take-home pay for a single person whose only income is a salary.',
+          'It estimates take-home pay for someone whose income is a salary. You can say whether you have a partner or children, and answer a few other questions to make the estimate more accurate.',
           'For 2026 we use the tax figures governments have published so far, which makes our numbers our best estimate until the final 2026 forms are published. A few amounts are carried over from 2025, still only proposed, or not yet confirmed against a printed form, and we update them when the forms are final.',
           'It is an estimate, not tax advice. What you actually take home depends on your own situation and on how much tax your employer takes off each paycheque.',
         ],
