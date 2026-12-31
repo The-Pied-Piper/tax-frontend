@@ -149,7 +149,6 @@ export const strings = {
       },
     },
   },
-  // The Contact us page and its two forms (wording approved in the mockup, 27 Nov 2026) and the privacy page.
   aboutPage: {
     title: 'About this site',
     description:
@@ -169,6 +168,7 @@ export const strings = {
     contactLink: 'Contact us',
     disclaimerEnd: " page and I'll look into it.",
   },
+  // The Contact us page and its two forms (wording approved in the mockup, 27 Nov 2026) and the privacy page.
   contactPage: {
     title: 'Contact us',
     description:

@@ -188,6 +188,32 @@ describe('the copy of every listed page', () => {
   });
 });
 
+describe('the About this site page', () => {
+  it('links to the engine, the How we calculate page and, in its last paragraph, the Contact us page', () => {
+    const page = contentPages.find((entry) => entry.slug === 'about');
+    if (!page) throw new Error('no about page');
+    expect(page.heading).toBe('About this site');
+    const blocks = page.sections.flatMap((section) => section.blocks);
+    const links = blocks.flatMap((block) =>
+      block.kind === 'paragraph'
+        ? block.content.filter((part) => typeof part !== 'string')
+        : [],
+    );
+    expect(links.map((link) => link.href)).toEqual([
+      'https://github.com/The-Pied-Piper/tax-engine',
+      '/methodology/',
+      '/contact-us/',
+    ]);
+    const last = blocks[blocks.length - 1];
+    expect(
+      last?.kind === 'paragraph' &&
+        last.content.some(
+          (part) => typeof part !== 'string' && part.href === '/contact-us/',
+        ),
+    ).toBe(true);
+  });
+});
+
 describe('the Contact us and privacy pages', () => {
   const find = (slug: string) => {
     const page = contentPages.find((entry) => entry.slug === slug);
