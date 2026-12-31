@@ -171,31 +171,31 @@ export const contentPages: ContentPageSpec[] = [
   },
   {
     slug: ABOUT_SLUG,
-    title: 'About this site',
-    description:
-      'Who runs aftertaxlens.com and why: one engineer in Ontario, an open-source tax engine, and no hidden steps.',
-    heading: 'About this site',
+    title: strings.aboutPage.title,
+    description: strings.aboutPage.description,
+    heading: strings.aboutPage.heading,
     trail: [],
     sections: [
       {
         blocks: [
+          paragraph(strings.aboutPage.intro),
           paragraph(
-            "I'm Umar Khan, a software engineer in Ontario, and I run aftertaxlens.com on my own. I built it because I wanted to do some personal finance modelling. Tax is one of the biggest costs most of us have, and I couldn't model it with calculators that give an answer and hide how they got it.",
-          ),
-          paragraph(
-            'The numbers come from an open-source engine I designed. It follows the federal, provincial and territorial tax forms one line at a time, and anyone can ',
-            { label: 'read or run it on GitHub', href: ENGINE_REPO_URL },
-            '. How the results are checked, and where they stop being reliable, is on the ',
+            strings.aboutPage.engineBefore,
+            { label: strings.aboutPage.engineLink, href: ENGINE_REPO_URL },
+            strings.aboutPage.engineMiddle,
             {
-              label: 'How we calculate',
+              label: strings.aboutPage.methodologyLink,
               href: contentPath(METHODOLOGY_SLUG),
             },
-            ' page.',
+            strings.aboutPage.engineEnd,
           ),
           paragraph(
-            "I'm not an accountant and this isn't tax advice. If a number looks wrong, tell me through the ",
-            { label: 'Contact us', href: contentPath(CONTACT_SLUG) },
-            " page and I'll look into it.",
+            strings.aboutPage.disclaimerBefore,
+            {
+              label: strings.aboutPage.contactLink,
+              href: contentPath(CONTACT_SLUG),
+            },
+            strings.aboutPage.disclaimerEnd,
           ),
         ],
       },
