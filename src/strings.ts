@@ -453,7 +453,7 @@ export const strings = {
     personalHeading: 'About you',
     familyHeading: 'Your family',
     homeHeading: 'Your home',
-    savingsHeading: 'Your savings',
+    savingsHeading: 'Your registered savings',
     birthYear: {
       label: 'Year you were born',
       hint: 'Used for the tax credit for people 65 or older at the end of the year, and for pension plan payments, which start the month after you turn 18 and stop after the month you turn 70.',
@@ -513,7 +513,7 @@ export const strings = {
       label: (taxYear: number) =>
         `RRSP contributions you made in ${String(taxYear)}, after the first 60 days of the year`,
       hint: (taxYear: number) =>
-        `Money you put into your own RRSP, or your spouse’s or common-law partner’s (a spousal RRSP), in dollars. Contributions made in the first 60 days of ${String(taxYear)} go on your ${String(taxYear - 1)} return, so leave them out. Put contributions made in the first 60 days of ${String(taxYear + 1)} in the next question. The money you put in is still yours, in your RRSP. Money put into a registered savings account like this is what we call Savings: we do not count it as spent, but it comes out of your take-home and shows as its own amount called Savings. It also gives you a tax deduction, and that lowers what is taken off. Leave blank for none.`,
+        `Money you put into your own RRSP, or your spouse’s or common-law partner’s (a spousal RRSP), in dollars. Contributions made in the first 60 days of ${String(taxYear)} go on your ${String(taxYear - 1)} return, so leave them out. Put contributions made in the first 60 days of ${String(taxYear + 1)} in the next question. Money put into a registered savings account like this is what we call Savings: we do not count it as spent, but it comes out of your take-home and shows as its own amount called Savings. It also gives you a tax deduction, up to your RRSP deduction limit, and that lowers what is taken off. Leave blank for none.`,
       invalid:
         'Enter the contributions as an amount of zero or more, like 3000 or 3000.50.',
     },
@@ -537,7 +537,7 @@ export const strings = {
       label: (taxYear: number) =>
         `FHSA contributions you made in ${String(taxYear)}`,
       hint: () =>
-        'The total put into your first home savings accounts during the year, in dollars. It is on the tax slip your bank sends you for the account. We work out how much you can deduct from that. The money you put in is still yours, in your account. Money put into a registered savings account like this is what we call Savings: we do not count it as spent, but it comes out of your take-home and shows as its own amount called Savings. It also gives you a tax deduction, and that lowers what is taken off. Leave blank for none.',
+        'The total put into your first home savings accounts during the year, in dollars. It is on the tax slip your bank sends you for the account. We work out how much you can deduct from that. Money put into a registered savings account like this is what we call Savings: we do not count it as spent, but it comes out of your take-home and shows as its own amount called Savings. It also gives you a tax deduction, up to your limit, and that lowers what is taken off. Leave blank for none.',
       invalid:
         'Enter the contributions as an amount of zero or more, like 8000 or 8000.50.',
     },
@@ -762,7 +762,7 @@ export const strings = {
     takeHomeRow: 'Take-home',
     savings: {
       name: 'Savings (RRSP and FHSA)',
-      help: 'Money you put into registered savings accounts: your RRSP and your first home savings account (FHSA). It is still yours, so we do not count it as spent, but it comes out of your take-home. This is not tax saved. The tax deduction these contributions give you is already taken into account in what is taken off.',
+      help: 'Money you put into registered savings accounts: an RRSP (yours, or your spouse’s or common-law partner’s) and your first home savings account (FHSA). We do not count it as spent, but it comes out of your take-home. This is not tax saved. The tax deduction these contributions give you, up to your limits, is already taken into account in what is taken off.',
     },
     takenOff: {
       name: 'Taken off (tax and payroll deductions)',

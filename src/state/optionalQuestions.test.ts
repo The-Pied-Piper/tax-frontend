@@ -97,7 +97,7 @@ describe('questionViews', () => {
     ]);
   });
 
-  it('flags the four savings questions for the Your savings heading, and words each for the year', () => {
+  it('flags the four savings questions for the Your registered savings heading, and words each for the year', () => {
     const fields = [
       'rrsp_contributions',
       'rrsp_contributions_early',

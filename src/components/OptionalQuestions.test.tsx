@@ -434,11 +434,11 @@ describe('OptionalQuestions, subsections', () => {
       />,
     );
     await user.click(screen.getByText(strings.optionalQuestions.toggle));
-    const names = ['About you', 'Your savings', 'Your family'];
+    const names = ['About you', 'Your registered savings', 'Your family'];
     const details = names.map((n) => summaryOf(n).closest('details'));
     for (const d of details) expect(d).not.toHaveAttribute('open');
     const order = screen
-      .getAllByText(/^(Your savings|About you|Your family)$/, {
+      .getAllByText(/^(Your registered savings|About you|Your family)$/, {
         selector: 'summary',
       })
       .map((el) => el.textContent);
@@ -481,7 +481,7 @@ describe('OptionalQuestions, subsections', () => {
       screen.queryByText('Your family', { selector: 'summary' }),
     ).toBeNull();
     expect(
-      screen.queryByText('Your savings', { selector: 'summary' }),
+      screen.queryByText('Your registered savings', { selector: 'summary' }),
     ).toBeNull();
     expect(screen.queryByText('Your home', { selector: 'summary' })).toBeNull();
     expect(summaryOf('About you').closest('details')).toContainElement(
@@ -558,9 +558,9 @@ describe('OptionalQuestions, subsections', () => {
       />,
     );
     await user.click(screen.getByText(strings.optionalQuestions.toggle));
-    expect(summaryOf('Your savings').closest('details')).not.toHaveAttribute(
-      'open',
-    );
+    expect(
+      summaryOf('Your registered savings').closest('details'),
+    ).not.toHaveAttribute('open');
     rerender(
       <OptionalQuestions
         questions={[birth, bad]}
@@ -569,9 +569,9 @@ describe('OptionalQuestions, subsections', () => {
         onChange={() => undefined}
       />,
     );
-    expect(summaryOf('Your savings').closest('details')).toHaveAttribute(
-      'open',
-    );
+    expect(
+      summaryOf('Your registered savings').closest('details'),
+    ).toHaveAttribute('open');
     expect(summaryOf('About you').closest('details')).not.toHaveAttribute(
       'open',
     );
