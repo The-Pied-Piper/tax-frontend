@@ -121,6 +121,9 @@ export const contentPages: ContentPageSpec[] = [
           paragraph(
             'Credits that lower the tax itself are counted, for example tax cuts such as the Ontario LIFT Credit and the Québec abatement.',
           ),
+          paragraph(
+            'Money you put into a registered savings account, an RRSP or a first home savings account (FHSA), also comes out of your take-home pay. We show it as its own amount called Savings. It is not tax saved. The tax deduction these contributions give you is counted, so it lowers the tax taken off.',
+          ),
         ],
       },
       {
