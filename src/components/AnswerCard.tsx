@@ -35,15 +35,6 @@ type Props = {
   children?: ReactNode;
 };
 
-// An amount we cannot read is shown as sent, so only a real zero hides the row.
-function isNoSavings(amount: string): boolean {
-  try {
-    return isZero(amount);
-  } catch {
-    return false;
-  }
-}
-
 // Display only: the yearly amounts arrive as text and are divided into the
 // chosen pay period by money/, never parsed to numbers here.
 export function AnswerCard({
@@ -115,7 +106,7 @@ export function AnswerCard({
           </dt>
           <dd>{show(totalDeductions)}</dd>
         </div>
-        {!isNoSavings(totalSavings) && (
+        {!isZero(totalSavings) && (
           <div className={styles.row}>
             <dt>
               <HelpTerm
