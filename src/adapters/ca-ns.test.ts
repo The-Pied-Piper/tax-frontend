@@ -17,6 +17,7 @@ describe('Nova Scotia adapter', () => {
       'partner_working_income',
       'parent_of_a_child',
       'single_parent_child',
+      'eligible_dependant',
       'rrsp_contributions',
       'rrsp_contributions_early',
       'rrsp_limit',

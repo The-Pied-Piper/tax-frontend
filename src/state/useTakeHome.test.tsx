@@ -483,6 +483,7 @@ describe('useTakeHome optional answers', () => {
     expect(computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers).toEqual([
       { name: 'ca/spouse_or_common_law_partner_on_december_31', value: '1' },
       { name: 'ca/spouse_net_income_line_4', value: '0' },
+      { name: 'ca-qc/cwb_spouse_working_income', value: '0' },
       { name: 'ca-qc/spouse_net_income_line_275', value: '12000' },
     ]);
   });

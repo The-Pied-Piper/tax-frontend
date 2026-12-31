@@ -488,7 +488,7 @@ export const strings = {
     partnerWorkingIncome: {
       label: (taxYear: number) =>
         `Your partner’s working income for ${String(taxYear)}`,
-      hint: 'Counted only if your partner lived with you on December 31 and was a resident of Canada all year. It does not count if they were a full-time student for more than 13 weeks (unless you had an eligible dependant), in prison for 90 days or more, or exempt from tax as a foreign officer. In dollars: wages and other employment income, taxable scholarships and bursaries, and profit from self-employment (not losses). Leave out investment, pension and benefit income. Income earned on a reserve that is tax-exempt can be included, but only if you include yours. Used for the Canada workers benefit, which is paid on top of your take-home. Leave blank to count it as 0.',
+      hint: 'Counted only if your partner lived with you on December 31 and was a resident of Canada all year. It does not count if they were a full-time student for more than 13 weeks (unless you had an eligible dependant), in prison for 90 days or more, or exempt from tax as a foreign officer. In dollars: wages and other employment income, taxable scholarships and bursaries, and profit from self-employment (not losses). Leave out investment, pension and benefit income. Income earned on a reserve that is tax-exempt can be included, but only if you include yours. Used for the Canada workers benefit, which is paid on top of your take-home. Leave blank to use your partner’s income above.',
       invalid:
         'Enter your partner’s working income as an amount of zero or more.',
     },
@@ -569,7 +569,7 @@ export const strings = {
     eligibleDependant: {
       label: (taxYear: number) =>
         `Did you have a child under 19 who lived with you on December 31, ${String(taxYear)}?`,
-      hint: 'A child of yours, or of your spouse or common-law partner, who was under 19 and lived with you on December 31. The child must not be entitled to the Canada workers benefit themselves. We assume you had no spouse or common-law partner. Used for the Canada workers benefit, which is paid on top of your take-home.',
+      hint: 'A child of yours, or of your spouse or common-law partner, who was under 19 and lived with you on December 31. The child must not be entitled to the Canada workers benefit themselves. Used for the Canada workers benefit, which is paid on top of your take-home.',
     },
     designatedChild: {
       label: (taxYear: number) =>

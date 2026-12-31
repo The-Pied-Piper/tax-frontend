@@ -288,14 +288,26 @@ function sentAnswers(
   used: UsedAnswers,
   leavesClaimedChildOutOfCount: boolean,
 ): UsedAnswers {
+  let sent = used;
+  // A blank partner working income counts as the partner's income entered above (0 if a loss).
+  const net = used.partner_net_income;
   if (
-    !leavesClaimedChildOutOfCount ||
-    !asked.includes('single_parent_child') ||
-    used.single_parent_child !== 1 ||
-    used.children === undefined
+    asked.includes('partner_working_income') &&
+    used.partner_working_income === undefined &&
+    net !== undefined
   )
-    return used;
-  return { ...used, children: Math.max(used.children - 1, 0) };
+    sent = {
+      ...sent,
+      partner_working_income: isNegativeDollars(net) ? '0' : net,
+    };
+  if (
+    leavesClaimedChildOutOfCount &&
+    asked.includes('single_parent_child') &&
+    used.single_parent_child === 1 &&
+    used.children !== undefined
+  )
+    sent = { ...sent, children: Math.max(used.children - 1, 0) };
+  return sent;
 }
 
 /**

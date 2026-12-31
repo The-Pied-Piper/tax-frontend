@@ -324,6 +324,23 @@ describe('requestAnswers', () => {
     ]);
   });
 
+  it('sends the partner’s income as the working income while that box is blank', () => {
+    const asked = ['partner_net_income', 'partner_working_income'] as const;
+    const send = (used: Parameters<typeof requestAnswers>[1]) =>
+      requestAnswers(asked, used, (f) => [`n/${f}`]);
+    expect(send({ partner_net_income: '30000' })).toEqual([
+      { name: 'n/partner_net_income', value: '30000' },
+      { name: 'n/partner_working_income', value: '30000' },
+    ]);
+    expect(send({ partner_net_income: '-500' })[1]).toEqual({
+      name: 'n/partner_working_income',
+      value: '0',
+    });
+    expect(
+      send({ partner_net_income: '30000', partner_working_income: '0' })[1],
+    ).toEqual({ name: 'n/partner_working_income', value: '0' });
+  });
+
   it('sends yes and no as 1 and 0', () => {
     expect(
       requestAnswers(
