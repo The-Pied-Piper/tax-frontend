@@ -521,7 +521,7 @@ export const strings = {
       label: (taxYear: number) =>
         `RRSP contributions you made in the first 60 days of ${String(taxYear + 1)}`,
       hint: (taxYear: number) =>
-        `The first 60 days of ${String(taxYear + 1)} count for ${String(taxYear)}. Enter what you put into your own or your spouse’s or common-law partner’s RRSP in that time, even if you are not sure you will deduct it this year. Same rules as the question above. Leave blank for none.`,
+        `The first 60 days of ${String(taxYear + 1)} count for ${String(taxYear)}. Enter what you put into your own or your spouse’s or common-law partner’s RRSP in that time, even if you are not sure you will deduct it this year. Same rules as the question above. Like the rest of your RRSP contributions, it counts as savings and comes out of your take-home. Leave blank for none.`,
       invalid:
         'Enter the contributions as an amount of zero or more, like 3000 or 3000.50.',
     },
@@ -537,7 +537,7 @@ export const strings = {
       label: (taxYear: number) =>
         `FHSA contributions you made in ${String(taxYear)}`,
       hint: () =>
-        'The total put into your first home savings accounts during the year, in dollars. It is in box 18 of your T4FHSA slips. We work out how much you can deduct from that. The money you put in is still yours, in your account. We count it as savings, not as spent, so it comes out of your take-home and shows as its own amount called Savings. The tax it saves lowers what is taken off. Leave blank for none.',
+        'The total put into your first home savings accounts during the year, in dollars. It is on the tax slip your bank sends you for the account. We work out how much you can deduct from that. The money you put in is still yours, in your account. We count it as savings, not as spent, so it comes out of your take-home and shows as its own amount called Savings. The tax it saves lowers what is taken off. Leave blank for none.',
       invalid:
         'Enter the contributions as an amount of zero or more, like 8000 or 8000.50.',
     },
@@ -765,7 +765,7 @@ export const strings = {
       help: 'Money you put into your RRSP or first home savings account. It is still yours, so we count it as savings rather than spent, and it comes out of your take-home. The tax it saves is already taken into account in what is taken off.',
     },
     takenOff: {
-      name: 'Taken off (tax and contributions)',
+      name: 'Taken off (tax and payroll deductions)',
       help: 'Income tax, Canada Pension Plan and Employment Insurance added together.',
     },
     averageRate: {
