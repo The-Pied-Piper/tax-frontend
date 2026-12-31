@@ -84,6 +84,7 @@ export const SENT_FOR_YES: Partial<Record<AnswerField, string>> = {
 /** Asked questions that must be answered: the engine refuses the request without them. */
 export const REQUIRED_WHEN_ASKED: readonly AnswerField[] = [
   PARTNER_NET_INCOME,
+  PARTNER_WORKING_INCOME,
   PARTNER_QUEBEC_INCOME,
 ];
 

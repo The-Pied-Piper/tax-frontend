@@ -472,6 +472,7 @@ describe('useTakeHome optional answers', () => {
     ).toBe(strings.optionalQuestions.requiredBox);
     act(() => {
       hook.result.current.setAnswer('partner_net_income', '0');
+      hook.result.current.setAnswer('partner_working_income', '0');
       hook.result.current.setAnswer('partner_quebec_income', '12000');
     });
     act(() => {

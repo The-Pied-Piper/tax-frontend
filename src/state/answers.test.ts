@@ -20,7 +20,6 @@ const ALL = [
   'eligible_dependant',
   'designated_child',
   'parent_of_a_child',
-  'partner_working_income',
   'children',
   'solidarity_children',
   'solidarity_shared_custody_children',
@@ -324,23 +323,6 @@ describe('requestAnswers', () => {
     ]);
   });
 
-  it('sends the partner’s income as the working income while that box is blank', () => {
-    const asked = ['partner_net_income', 'partner_working_income'] as const;
-    const send = (used: Parameters<typeof requestAnswers>[1]) =>
-      requestAnswers(asked, used, (f) => [`n/${f}`]);
-    expect(send({ partner_net_income: '30000' })).toEqual([
-      { name: 'n/partner_net_income', value: '30000' },
-      { name: 'n/partner_working_income', value: '30000' },
-    ]);
-    expect(send({ partner_net_income: '-500' })[1]).toEqual({
-      name: 'n/partner_working_income',
-      value: '0',
-    });
-    expect(
-      send({ partner_net_income: '30000', partner_working_income: '0' })[1],
-    ).toEqual({ name: 'n/partner_working_income', value: '0' });
-  });
-
   it('sends yes and no as 1 and 0', () => {
     expect(
       requestAnswers(
@@ -390,6 +372,18 @@ describe('Partner income', () => {
     expect(
       readAnswers(asked, { partner_net_income: '-1200.50' }, 2025),
     ).toEqual({ used: { partner_net_income: '-1200.50' }, problems: {} });
+  });
+});
+
+describe('Partner working income', () => {
+  it('is required: a blank box is a problem, zero is read', () => {
+    const asked = ['partner_working_income'] as const;
+    expect(readAnswers(asked, {}, 2025).problems).toEqual({
+      partner_working_income: strings.optionalQuestions.requiredBox,
+    });
+    expect(
+      readAnswers(asked, { partner_working_income: '0' }, 2025).used,
+    ).toEqual({ partner_working_income: '0' });
   });
 });
 
