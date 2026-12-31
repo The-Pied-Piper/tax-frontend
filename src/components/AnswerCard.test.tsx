@@ -39,6 +39,8 @@ describe('AnswerCard', () => {
     rerender(<AnswerCard {...base} totalSavings="3000.00" />);
     expect(screen.getByText(strings.answer.savings.name)).toBeInTheDocument();
     expect(screen.getByText('$3,000.00')).toBeInTheDocument();
+    rerender(<AnswerCard {...base} totalSavings="abc" />);
+    expect(screen.getByText('abc')).toBeInTheDocument();
     rerender(
       <AnswerCard {...base} totalSavings="3000.00" payPeriod="monthly" />,
     );
