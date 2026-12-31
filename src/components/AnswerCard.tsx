@@ -2,6 +2,7 @@ import { useId, type ReactNode } from 'react';
 import type { Rate } from '../api';
 import type { Unit, Wording } from '../adapters';
 import { displayMoney, displayRate } from '../money/format';
+import { isZero } from '../money/sign';
 import type { PayPeriod } from '../money/payPeriod';
 import { strings } from '../strings';
 import styles from './AnswerCard.module.css';
@@ -34,8 +35,14 @@ type Props = {
   children?: ReactNode;
 };
 
-// The service sends this exact text when nothing was put aside; any other text is shown as sent.
-const NO_SAVINGS = '0.00';
+// An amount we cannot read is shown as sent, so only a real zero hides the row.
+function isNoSavings(amount: string): boolean {
+  try {
+    return isZero(amount);
+  } catch {
+    return false;
+  }
+}
 
 // Display only: the yearly amounts arrive as text and are divided into the
 // chosen pay period by money/, never parsed to numbers here.
@@ -108,7 +115,7 @@ export function AnswerCard({
           </dt>
           <dd>{show(totalDeductions)}</dd>
         </div>
-        {totalSavings !== NO_SAVINGS && (
+        {!isNoSavings(totalSavings) && (
           <div className={styles.row}>
             <dt>
               <HelpTerm
