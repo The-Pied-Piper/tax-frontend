@@ -508,12 +508,12 @@ export const strings = {
     },
     // A box the answer cannot be worked out without.
     requiredBox: 'Enter an amount, or 0 if there was none.',
-    // Savings: contributions the person made. They lower the tax; the money is still theirs, so take-home does not drop.
+    // Savings: contributions the person made. They are counted as savings and come out of take-home; the tax they save lowers what is taken off.
     rrspContributions: {
       label: (taxYear: number) =>
         `RRSP contributions you made in ${String(taxYear)}, after the first 60 days of the year`,
       hint: (taxYear: number) =>
-        `Money you put into your own RRSP, or your spouse’s or common-law partner’s (a spousal RRSP), in dollars. Contributions made in the first 60 days of ${String(taxYear)} go on your ${String(taxYear - 1)} return, so leave them out. Put contributions made in the first 60 days of ${String(taxYear + 1)} in the next question. The money you put in is still yours, in your RRSP: we do not count it as spent, so your take-home does not go down. Only the tax it saves shows. Leave blank for none.`,
+        `Money you put into your own RRSP, or your spouse’s or common-law partner’s (a spousal RRSP), in dollars. Contributions made in the first 60 days of ${String(taxYear)} go on your ${String(taxYear - 1)} return, so leave them out. Put contributions made in the first 60 days of ${String(taxYear + 1)} in the next question. The money you put in is still yours, in your RRSP. We count it as savings, not as spent, so it comes out of your take-home and shows as its own amount called Savings. The tax it saves lowers what is taken off. Leave blank for none.`,
       invalid:
         'Enter the contributions as an amount of zero or more, like 3000 or 3000.50.',
     },
@@ -537,7 +537,7 @@ export const strings = {
       label: (taxYear: number) =>
         `FHSA contributions you made in ${String(taxYear)}`,
       hint: () =>
-        'The total put into your first home savings accounts during the year, in dollars. It is in box 18 of your T4FHSA slips. We work out how much you can deduct from that. The money you put in is still yours: we do not count it as spent, so your take-home does not go down. Only the tax it saves shows. Leave blank for none.',
+        'The total put into your first home savings accounts during the year, in dollars. It is in box 18 of your T4FHSA slips. We work out how much you can deduct from that. The money you put in is still yours, in your account. We count it as savings, not as spent, so it comes out of your take-home and shows as its own amount called Savings. The tax it saves lowers what is taken off. Leave blank for none.',
       invalid:
         'Enter the contributions as an amount of zero or more, like 8000 or 8000.50.',
     },
@@ -760,6 +760,10 @@ export const strings = {
       `out of ${salary}, ${place}, ${String(year)}`,
     salary: 'Salary before tax',
     takeHomeRow: 'Take-home',
+    savings: {
+      name: 'Savings',
+      help: 'Money you put into your RRSP or first home savings account. It is still yours, so we count it as savings rather than spent, and it comes out of your take-home. The tax it saves is already taken into account in what is taken off.',
+    },
     takenOff: {
       name: 'Taken off (tax and contributions)',
       help: 'Income tax, Canada Pension Plan and Employment Insurance added together.',
