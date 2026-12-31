@@ -77,6 +77,8 @@ export function engineOf(
     salary: response.salary,
     total_deductions: response.total_deductions,
     income_tax: response.income_tax,
+    total_savings: response.total_savings,
+    savings: response.savings,
     take_home: response.take_home,
     unit: response.unit,
     average_income_tax_rate: response.average_income_tax_rate,
