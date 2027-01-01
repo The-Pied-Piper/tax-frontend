@@ -87,6 +87,7 @@ export const REQUIRED_WHEN_ASKED: readonly AnswerField[] = [
   PARTNER_NET_INCOME,
   PARTNER_WORKING_INCOME,
   PARTNER_QUEBEC_INCOME,
+  BIRTH_MONTH,
 ];
 
 /** The ages at which the birth month matters unless an adapter says otherwise. */
