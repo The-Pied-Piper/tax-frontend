@@ -182,7 +182,7 @@ export function readAnswers(
   for (const field of asked) {
     const text = texts[field];
     if (text === undefined || text.trim() === '') {
-      // The engine refuses a blank here, so the box is asked for before anything is sent.
+      // A required box is answered before anything is sent (the engine or the site holds the request without it).
       if (REQUIRED_WHEN_ASKED.includes(field))
         problems[field] = strings.optionalQuestions.requiredBox;
       continue;

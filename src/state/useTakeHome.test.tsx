@@ -341,6 +341,30 @@ describe('useTakeHome optional answers', () => {
     ]);
   });
 
+  it('holds the request while the asked birth month is blank', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setAnswer('birth_year', '1955');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    expect(computeTakeHomeCalculation).not.toHaveBeenCalled();
+    expect(
+      hook.result.current.questions.find((q) => q.field === 'birth_month')
+        ?.problem,
+    ).toBe(strings.optionalQuestions.requiredBox);
+    act(() => {
+      hook.result.current.setAnswer('birth_month', '4');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+  });
+
   it('does not send a typed month once the birth year no longer matches', async () => {
     const { hook, computeTakeHomeCalculation } = await load();
     act(() => {
