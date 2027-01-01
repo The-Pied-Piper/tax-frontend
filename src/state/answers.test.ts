@@ -578,10 +578,10 @@ describe('birth month', () => {
 
   it('holds the request when the month is asked and left blank', () => {
     expect(readAnswers(['birth_month'], {}, 2025).problems).toEqual({
-      birth_month: strings.optionalQuestions.requiredBox,
+      birth_month: copy.requiredBox,
     });
     expect(
       readAnswers(['birth_month'], { birth_month: ' ' }, 2025).problems,
-    ).toEqual({ birth_month: strings.optionalQuestions.requiredBox });
+    ).toEqual({ birth_month: copy.requiredBox });
   });
 });

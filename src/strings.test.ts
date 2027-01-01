@@ -139,10 +139,7 @@ describe('the optional question copy', () => {
     );
     expect(copy.birthMonth.label).toBe('Month you were born');
     expect(copy.birthMonth.hint).toBe(
-      'Enter 1 for January up to 12 for December. Pension plan payments start the month after you turn 18 and stop after the month you turn 70, so the month you were born changes how many months of payments count this year. Needed to work out your result.',
-    );
-    expect(copy.birthMonth.hintAt18Only).toBe(
-      'Enter 1 for January up to 12 for December. Pension plan payments start the month after you turn 18, so the month you were born changes how many months of payments count this year. Needed to work out your result.',
+      'Enter 1 for January up to 12 for December. Pension plan payments start the month after you turn 18. Where the plan has an age 70 stop, they end after the month you turn 70. So the month you were born changes how many months of payments count this year. Needed to work out your result.',
     );
     expect(copy.birthMonth.invalid).toBe(
       'Enter the month you were born as a number from 1 to 12.',
