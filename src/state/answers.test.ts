@@ -9,7 +9,6 @@ import {
 const copy = strings.optionalQuestions;
 const ALL = [
   'birth_year',
-  'birth_month',
   'months_rent_paid',
   'days_lived_in_territory',
   'rent_paid',
@@ -575,5 +574,14 @@ describe('birth month', () => {
         readAnswers(['birth_month'], { birth_month: bad }, 2025).problems,
       ).toEqual({ birth_month: copy.birthMonth.invalid });
     }
+  });
+
+  it('holds the request when the month is asked and left blank', () => {
+    expect(readAnswers(['birth_month'], {}, 2025).problems).toEqual({
+      birth_month: copy.requiredBox,
+    });
+    expect(
+      readAnswers(['birth_month'], { birth_month: ' ' }, 2025).problems,
+    ).toEqual({ birth_month: copy.requiredBox });
   });
 });
