@@ -97,6 +97,14 @@ describe('questionViews', () => {
     ]);
   });
 
+  it('words the birth month hint for turning 18 only where the place stops asking at 70', () => {
+    const hintOf = (ages?: readonly number[]) =>
+      questionViews(['birth_month'], {}, {}, 2025, ages)[0]?.hint;
+    expect(hintOf()).toBe(copy.birthMonth.hint);
+    expect(hintOf([18, 70])).toBe(copy.birthMonth.hint);
+    expect(hintOf([18])).toBe(copy.birthMonth.hintAt18Only);
+  });
+
   it('flags the four savings questions for the Your registered savings heading, and words each for the year', () => {
     const fields = [
       'rrsp_contributions',

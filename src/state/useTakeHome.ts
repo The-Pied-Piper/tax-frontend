@@ -450,6 +450,9 @@ export function useTakeHome(
       answers,
       answerProblems,
       values.year ?? now().getFullYear(),
+      values.year === null
+        ? undefined
+        : registry.birthMonthAges(values.jurisdictionCode, values.year),
     ),
     blockedByAnswers,
     home,

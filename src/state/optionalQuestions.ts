@@ -4,6 +4,7 @@ import {
   ASKED_WITHOUT_PARTNER,
   BIRTH_MONTH,
   BIRTH_YEAR,
+  DEFAULT_BIRTH_MONTH_AGES,
   PARENT_OF_A_CHILD,
   SPOUSE_OR_PARTNER,
   type AnswerField,
@@ -163,6 +164,7 @@ export function questionViews(
   texts: AnswerTexts,
   problems: AnswerProblems,
   taxYear: number,
+  birthMonthAges: readonly number[] = DEFAULT_BIRTH_MONTH_AGES,
 ): QuestionView[] {
   const copy = strings.optionalQuestions;
   const owners = asksOwners(asked);
@@ -190,7 +192,9 @@ export function questionViews(
         return {
           ...common,
           label: copy.birthMonth.label,
-          hint: copy.birthMonth.hint,
+          hint: birthMonthAges.includes(70)
+            ? copy.birthMonth.hint
+            : copy.birthMonth.hintAt18Only,
           maxLength: 2,
         };
       case 'spouse_or_partner':
