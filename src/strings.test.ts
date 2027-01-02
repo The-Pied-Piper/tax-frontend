@@ -134,8 +134,8 @@ describe('the optional question copy', () => {
     expect(copy.birthYear.invalid).toBe(
       'Enter the year you were born as four digits, like 1958.',
     );
-    expect(copy.birthYear.outOfRange(2025)).toBe(
-      'Enter a year from 1900 to 2025.',
+    expect(copy.birthYear.outOfRange(1905, 2025)).toBe(
+      'Enter a year from 1905 to 2025.',
     );
     expect(copy.birthMonth.label).toBe('Month you were born');
     expect(copy.birthMonth.hint).toBe(
@@ -186,7 +186,7 @@ describe('the optional question copy', () => {
   it('breaks no copy rule and keeps every sentence to 40 words or fewer', () => {
     const texts = [
       ...everyString(copy),
-      copy.birthYear.outOfRange(2025),
+      copy.birthYear.outOfRange(1905, 2025),
       copy.rentMonths.label(2025),
       copy.territoryDays.label(2025),
       copy.territoryDays.invalid(365),

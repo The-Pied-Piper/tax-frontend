@@ -40,7 +40,8 @@ export type UsedAnswers = {
 /** The sentence to show under a box whose answer is not acceptable. */
 export type AnswerProblems = Partial<Record<AnswerField, string>>;
 
-const FIRST_BIRTH_YEAR = 1900;
+// The oldest age accepted: a birth year further before the tax year is refused.
+const MOST_YEARS_BEFORE_TAX_YEAR = 120;
 const MONTHS_IN_YEAR = 12;
 
 function isLeapYear(year: number): boolean {
@@ -129,13 +130,15 @@ function readOne(
       return value === null
         ? { problem: copy.solidaritySharedCustody.invalid }
         : { value };
-    case 'birth_year':
+    case 'birth_year': {
+      const earliest = taxYear - MOST_YEARS_BEFORE_TAX_YEAR;
       if (value === null || !FOUR_DIGITS.test(text.trim())) {
         return { problem: copy.birthYear.invalid };
       }
-      return value < FIRST_BIRTH_YEAR || value > taxYear
-        ? { problem: copy.birthYear.outOfRange(taxYear) }
+      return value < earliest || value > taxYear
+        ? { problem: copy.birthYear.outOfRange(earliest, taxYear) }
         : { value };
+    }
     case 'birth_month':
       return value === null || value < 1 || value > MONTHS_IN_YEAR
         ? { problem: copy.birthMonth.invalid }

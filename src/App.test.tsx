@@ -1303,7 +1303,7 @@ describe('the optional questions on the calculator page', () => {
     await user.click(calculateOptional());
     expect(sent).toHaveLength(0);
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      optionalCopy.birthYear.outOfRange(2025),
+      optionalCopy.birthYear.outOfRange(1905, 2025),
     );
     // Closed by hand, a second press opens the section again with the reason.
     const toggle = screen.getByText(optionalCopy.toggle);
