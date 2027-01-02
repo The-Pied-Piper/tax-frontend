@@ -32,6 +32,7 @@ export const SINGLE_PARENT_CHILD = 'single_parent_child' satisfies AnswerField;
 export const ELIGIBLE_DEPENDANT = 'eligible_dependant' satisfies AnswerField;
 export const DESIGNATED_CHILD = 'designated_child' satisfies AnswerField;
 export const CHILD_CUSTODY = 'child_custody' satisfies AnswerField;
+export const SINGLE_AT_ANY_TIME = 'single_at_any_time' satisfies AnswerField;
 
 /** Asked of every jurisdiction. */
 export const SHARED_QUESTIONS: readonly AnswerField[] = [
@@ -56,12 +57,12 @@ export const ASKED_WITH_PARTNER: readonly AnswerField[] = [
   PARTNER_NET_INCOME,
   PARTNER_WORKING_INCOME,
   PARTNER_QUEBEC_INCOME,
+  SINGLE_AT_ANY_TIME,
 ];
 
 /** Asked unless the answer to the partner question is Yes: a partner amount and a dependant amount are never both claimed. */
 export const ASKED_WITHOUT_PARTNER: readonly AnswerField[] = [
   SINGLE_PARENT_CHILD,
-  CHILD_CUSTODY,
 ];
 
 /** Asked, and so sent, only after Yes to the parent question: the questions about the person's children. */
@@ -73,6 +74,7 @@ export const ASKED_WITH_PARENT: readonly AnswerField[] = [
   ELIGIBLE_DEPENDANT,
   DESIGNATED_CHILD,
   CHILD_CUSTODY,
+  SINGLE_AT_ANY_TIME,
 ];
 
 /**
@@ -133,4 +135,5 @@ export const ENGINE_NAMES: Record<AnswerField, readonly string[]> = {
   eligible_dependant: ['ca/cwb_eligible_dependant_line_38100'],
   designated_child: ['ca-qc/schedule_p_designated_child_line_50'],
   child_custody: ['ca-nu/nu479_custody_of_a_child'],
+  single_at_any_time: ['ca-nu/nu479_single_at_any_time'],
 };

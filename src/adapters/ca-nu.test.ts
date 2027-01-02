@@ -13,6 +13,12 @@ describe('Nunavut adapter', () => {
     ]);
   });
 
+  it('sends the single at any time answer to its own Nunavut input', () => {
+    expect(adapters.answerNames('CA-NU', 2025, 'single_at_any_time')).toEqual([
+      'ca-nu/nu479_single_at_any_time',
+    ]);
+  });
+
   it('asks birth year and days lived there', () => {
     expect(adapters.questions('CA-NU', 2025)).toEqual([
       'birth_year',
@@ -23,12 +29,13 @@ describe('Nunavut adapter', () => {
       'partner_working_income',
       'parent_of_a_child',
       'single_parent_child',
-      'child_custody',
       'eligible_dependant',
       'rrsp_contributions',
       'rrsp_contributions_early',
       'rrsp_limit',
       'fhsa_contributions',
+      'child_custody',
+      'single_at_any_time',
       'days_lived_in_territory',
     ]);
   });

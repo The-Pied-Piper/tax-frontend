@@ -169,4 +169,5 @@ export type AnswerField =
   | 'single_parent_child'
   | 'eligible_dependant'
   | 'designated_child'
-  | 'child_custody';
+  | 'child_custody'
+  | 'single_at_any_time';

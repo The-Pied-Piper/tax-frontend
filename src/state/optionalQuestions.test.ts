@@ -279,6 +279,22 @@ describe('withFamily', () => {
       ]);
     }
   });
+
+  it('shows the custody question to any parent, and the single earlier one only after Yes to a partner', () => {
+    const custody = [
+      'spouse_or_partner',
+      'child_custody',
+      'single_at_any_time',
+    ] as const;
+    expect(withFamily(custody, {})).toEqual(['spouse_or_partner']);
+    expect(withFamily(custody, { parent_of_a_child: '1' })).toEqual([
+      'spouse_or_partner',
+      'child_custody',
+    ]);
+    expect(
+      withFamily(custody, { parent_of_a_child: '1', spouse_or_partner: '1' }),
+    ).toEqual(custody);
+  });
 });
 
 describe('followUpOf', () => {
@@ -288,17 +304,5 @@ describe('followUpOf', () => {
     expect(followUpOf('children')).toBe('parent_of_a_child');
     expect(followUpOf('single_parent_child')).toBe('parent_of_a_child');
     expect(followUpOf('birth_year')).toBeUndefined();
-  });
-});
-
-describe('the custody question', () => {
-  const asked = ['spouse_or_partner', 'child_custody'] as const;
-
-  it('shows only for a parent who has not answered Yes to a partner', () => {
-    expect(withFamily(asked, {})).toEqual(['spouse_or_partner']);
-    expect(withFamily(asked, { parent_of_a_child: '1' })).toEqual(asked);
-    expect(
-      withFamily(asked, { parent_of_a_child: '1', spouse_or_partner: '1' }),
-    ).toEqual(['spouse_or_partner']);
   });
 });

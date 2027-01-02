@@ -1,20 +1,19 @@
 import {
   CHILD_CUSTODY,
   DAYS_LIVED_IN_TERRITORY,
-  ELIGIBLE_DEPENDANT,
   SHARED_QUESTIONS,
+  SINGLE_AT_ANY_TIME,
 } from './questions';
 import { fallbackResult } from './fallback';
-import type { AnswerField, JurisdictionAdapter } from './types';
+import type { JurisdictionAdapter } from './types';
 
-/** Nunavut has no simple rows yet: the advanced view shows every line. It asks how many days the person lived there, and about custody of a child, which the cost of living supplement for single parents goes by. */
+/** Nunavut has no simple rows yet: the advanced view shows every line. It asks how many days the person lived there, and, for the cost of living supplement for single parents, about custody of a child and being single earlier in the year. */
 export const caNuAdapter: JurisdictionAdapter = {
   jurisdictionCode: 'CA-NU',
-  // The custody question sits with the other children questions.
   questions: [
-    ...SHARED_QUESTIONS.flatMap<AnswerField>((field) =>
-      field === ELIGIBLE_DEPENDANT ? [CHILD_CUSTODY, field] : [field],
-    ),
+    ...SHARED_QUESTIONS,
+    CHILD_CUSTODY,
+    SINGLE_AT_ANY_TIME,
     DAYS_LIVED_IN_TERRITORY,
   ],
   adapt: fallbackResult,
