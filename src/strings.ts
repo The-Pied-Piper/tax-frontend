@@ -509,10 +509,12 @@ export const strings = {
       label: (taxYear: number) =>
         `Your partner’s working income for ${String(taxYear)}`,
       hint: 'Counted only if your partner lived with you on December 31 and was a resident of Canada all year. It does not count if they were a full-time student for more than 13 weeks (unless you had an eligible dependant), in prison for 90 days or more, or exempt from tax as a foreign officer. In dollars: wages and other employment income, taxable scholarships and bursaries, and profit from self-employment (not losses). Leave out investment, pension and benefit income. Income earned on a reserve that is tax-exempt can be included, but only if you include yours. Used for the Canada workers benefit, which is paid on top of your take-home. Needed to work out your result. Enter 0 if they had none.',
-      quebecHint:
-        'Counted only if your partner lived with you on December 31 and was a resident of Canada all year. It does not count if they were a full-time student for more than 13 weeks (unless you had an eligible dependant), in prison for 90 days or more, or exempt from tax as a foreign officer. In dollars: wages and other employment income, and profit from self-employment (not losses). Leave out scholarships, bursaries, tax-exempt income earned on a reserve, and investment, pension and benefit income. Used for the Canada workers benefit and the Québec work premium, which are paid on top of your take-home. Needed to work out your result. Enter 0 if they had none.',
       invalid:
         'Enter your partner’s working income as an amount of zero or more.',
+    },
+    // Québec's work premium counts less of the partner's income than the shared hint lists.
+    partnerWorkingIncomeQuebec: {
+      hint: 'Counted only if your partner lived with you on December 31 and was a resident of Canada all year. It does not count if they were a full-time student for more than 13 weeks (unless you had an eligible dependant), in prison for 90 days or more, or exempt from tax as a foreign officer. In dollars: wages and other employment income, and profit from self-employment (not losses). Leave out scholarships, bursaries, tax-exempt income earned on a reserve, and investment, pension and benefit income. Used for the Canada workers benefit and the Québec work premium, which are paid on top of your take-home. Needed to work out your result. Enter 0 if they had none.',
     },
     // Asked only after Yes to the partner question above. Yes is sent as 1; unanswered counts as Yes.
     partnerLivedWith: {

@@ -147,10 +147,10 @@ describe('questionViews', () => {
     const hint = (asked: Parameters<typeof questionViews>[0]) =>
       questionViews(asked, {}, {}, 2025)[0]?.hint;
     expect(hint(['partner_working_income', 'partner_quebec_income'])).toBe(
-      strings.optionalQuestions.partnerWorkingIncome.quebecHint,
+      copy.partnerWorkingIncomeQuebec.hint,
     );
     expect(hint(['partner_working_income'])).toBe(
-      strings.optionalQuestions.partnerWorkingIncome.hint,
+      copy.partnerWorkingIncome.hint,
     );
   });
 
