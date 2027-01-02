@@ -377,6 +377,7 @@ export function useTakeHome(
       read.used,
       (field) => registry.answerNames(jurisdictionCode, year, field),
       registry.leavesClaimedChildOutOfCount(jurisdictionCode, year),
+      (field) => registry.alsoYes(jurisdictionCode, year, field),
     );
     latest.current += 1;
     const mine = latest.current;

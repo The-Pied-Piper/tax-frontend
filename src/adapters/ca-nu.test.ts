@@ -7,16 +7,11 @@ describe('Nunavut adapter', () => {
     expect(adapters.find('CA-NU', 2026)?.jurisdictionCode).toBe('CA-NU');
   });
 
-  it('sends the custody answer to its own Nunavut input', () => {
-    expect(adapters.answerNames('CA-NU', 2025, 'child_custody')).toEqual([
+  it('answers the custody question with a Yes to the single parent question', () => {
+    expect(adapters.alsoYes('CA-NU', 2025, 'single_parent_child')).toEqual([
       'ca-nu/nu479_custody_of_a_child',
     ]);
-  });
-
-  it('sends the single at any time answer to its own Nunavut input', () => {
-    expect(adapters.answerNames('CA-NU', 2025, 'single_at_any_time')).toEqual([
-      'ca-nu/nu479_single_at_any_time',
-    ]);
+    expect(adapters.alsoYes('CA-YT', 2025, 'single_parent_child')).toEqual([]);
   });
 
   it('asks birth year and days lived there', () => {
@@ -34,8 +29,6 @@ describe('Nunavut adapter', () => {
       'rrsp_contributions_early',
       'rrsp_limit',
       'fhsa_contributions',
-      'child_custody',
-      'single_at_any_time',
       'days_lived_in_territory',
     ]);
   });

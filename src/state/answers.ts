@@ -146,8 +146,6 @@ function readOne(
     case 'eligible_dependant':
     case 'designated_child':
     case 'single_parent_child':
-    case 'child_custody':
-    case 'single_at_any_time':
       return value === 0 || value === 1
         ? { value }
         : { problem: copy.yesNoInvalid };
@@ -260,10 +258,6 @@ export function basedOnParts(used: UsedAnswers): string[] {
     );
   if (used.single_parent_child !== undefined)
     parts.push(words.singleParentChild(used.single_parent_child === 1));
-  if (used.child_custody !== undefined)
-    parts.push(words.childCustody(used.child_custody === 1));
-  if (used.single_at_any_time !== undefined)
-    parts.push(words.singleAtAnyTime(used.single_at_any_time === 1));
   if (used.eligible_dependant !== undefined)
     parts.push(words.eligibleDependant(used.eligible_dependant === 1));
   if (used.designated_child !== undefined)
@@ -314,12 +308,17 @@ export function requestAnswers(
   used: UsedAnswers,
   namesOf: (field: AnswerField) => readonly string[],
   leavesClaimedChildOutOfCount = false,
+  alsoYesOf: (field: AnswerField) => readonly string[] = () => [],
 ): Answer[] {
   const sent = sentAnswers(asked, used, leavesClaimedChildOutOfCount);
   return asked.flatMap((field) => {
     const value = sentValue(field, sent);
-    return value === undefined
-      ? []
-      : namesOf(field).map((name) => ({ name, value }));
+    if (value === undefined) return [];
+    const answers = namesOf(field).map((name) => ({ name, value }));
+    if (used[field] !== 1) return answers;
+    return [
+      ...answers,
+      ...alsoYesOf(field).map((name) => ({ name, value: '1' })),
+    ];
   });
 }

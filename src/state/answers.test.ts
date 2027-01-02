@@ -321,6 +321,22 @@ describe('requestAnswers', () => {
     ]);
   });
 
+  it('also sends 1 to the further inputs of a Yes, and nothing for a No', () => {
+    const send = (single_parent_child: number) =>
+      requestAnswers(
+        ['single_parent_child'],
+        { single_parent_child },
+        (f) => [`n/${f}`],
+        false,
+        () => ['n/also'],
+      );
+    expect(send(1)).toEqual([
+      { name: 'n/single_parent_child', value: '0' },
+      { name: 'n/also', value: '1' },
+    ]);
+    expect(send(0)).toEqual([]);
+  });
+
   it('sends yes and no as 1 and 0', () => {
     expect(
       requestAnswers(

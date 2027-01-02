@@ -589,17 +589,6 @@ export const strings = {
         `Single parent: did a child under 18 live with you and depend on you in ${String(taxYear)}?`,
       hint: 'A Yes claims one child as your eligible dependant, even if you have several. This is for parents with no partner, or a partner you were not living with, supporting, or being supported by. You supported the child and lived with them in a home you pay for (a visit does not count). You usually cannot claim if you had to pay child support for them, or if someone else claims them. Only one person in a household can claim, even with several children, and not together with a partner amount. We assume the child had no income of their own.',
     },
-    // Nunavut: the cost of living supplement for single parents goes by custody, at any time in the year.
-    childCustody: {
-      label: (taxYear: number) =>
-        `At any time in ${String(taxYear)} while you were single, or living apart because your relationship broke down, did you have custody of a child at least half the time?`,
-      hint: 'The child was under 18, or was 18 or older and depended on you because of a mental or physical impairment. Shared custody counts when the child was with you at least half the time. Used for the Nunavut cost of living credit for single parents, which is paid on top of your take-home.',
-    },
-    singleAtAnyTime: {
-      label: (taxYear: number) =>
-        `Were you single, or living apart because your relationship broke down, at any time in ${String(taxYear)}?`,
-      hint: 'Answer Yes if this was true for any part of the year, even if you had a spouse or common-law partner on December 31. Used for the Nunavut cost of living credit for single parents.',
-    },
     // Québec: yes or no questions on the children who count for two payments made on top of take-home.
     eligibleDependant: {
       label: (taxYear: number) =>
@@ -717,10 +706,6 @@ export const strings = {
         count === 1
           ? '1 child in shared custody'
           : `${String(count)} children in shared custody`,
-      childCustody: (yes: boolean) =>
-        yes ? 'custody of a child' : 'no custody of a child',
-      singleAtAnyTime: (yes: boolean) =>
-        yes ? 'single for part of the year' : 'not single during the year',
       singleParentChild: (yes: boolean) =>
         yes ? 'a dependent child lived with you' : 'no dependent child at home',
       rentMonths: (months: number) =>

@@ -137,6 +137,12 @@ export interface JurisdictionAdapter {
   leavesClaimedChildOutOfCount?: boolean;
   /** Engine input names that differ from the shared ones (`ENGINE_NAMES`), by answer. */
   answerNames?: Partial<Record<AnswerField, readonly string[]>>;
+  /**
+   * Other engine inputs a Yes to a question also answers, each sent as 1.
+   * Used where a form line has its own yes or no input for what the question
+   * already asks.
+   */
+  alsoYes?: Partial<Record<AnswerField, readonly string[]>>;
   adapt(response: ComputeTakeHomeCalculationResponse): AdapterOutput;
 }
 
@@ -168,6 +174,4 @@ export type AnswerField =
   | 'solidarity_shared_custody_children'
   | 'single_parent_child'
   | 'eligible_dependant'
-  | 'designated_child'
-  | 'child_custody'
-  | 'single_at_any_time';
+  | 'designated_child';
