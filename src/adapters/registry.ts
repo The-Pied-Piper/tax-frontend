@@ -29,6 +29,7 @@ export class AdapterRegistry {
       birthMonthAges: input.birthMonthAges && [...input.birthMonthAges],
       leavesClaimedChildOutOfCount: input.leavesClaimedChildOutOfCount,
       answerNames: input.answerNames && { ...input.answerNames },
+      alsoYes: input.alsoYes && { ...input.alsoYes },
       adapt: (response) => input.adapt(response),
     };
     const existing = this.adapters.get(adapter.jurisdictionCode) ?? [];
@@ -87,6 +88,15 @@ export class AdapterRegistry {
       this.find(jurisdictionCode, year)?.answerNames?.[field] ??
       ENGINE_NAMES[field]
     );
+  }
+
+  /** The further engine inputs a Yes to this answer sets to 1 for this jurisdiction and year. */
+  alsoYes(
+    jurisdictionCode: string,
+    year: number,
+    field: AnswerField,
+  ): readonly string[] {
+    return this.find(jurisdictionCode, year)?.alsoYes?.[field] ?? [];
   }
 
   /** Adapts a response; falls back to the plain advanced view when no adapter matches. */

@@ -308,12 +308,17 @@ export function requestAnswers(
   used: UsedAnswers,
   namesOf: (field: AnswerField) => readonly string[],
   leavesClaimedChildOutOfCount = false,
+  alsoYesOf: (field: AnswerField) => readonly string[] = () => [],
 ): Answer[] {
   const sent = sentAnswers(asked, used, leavesClaimedChildOutOfCount);
   return asked.flatMap((field) => {
     const value = sentValue(field, sent);
-    return value === undefined
-      ? []
-      : namesOf(field).map((name) => ({ name, value }));
+    if (value === undefined) return [];
+    const answers = namesOf(field).map((name) => ({ name, value }));
+    if (used[field] !== 1) return answers;
+    return [
+      ...answers,
+      ...alsoYesOf(field).map((name) => ({ name, value: '1' })),
+    ];
   });
 }

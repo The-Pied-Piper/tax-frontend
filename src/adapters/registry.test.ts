@@ -86,6 +86,19 @@ describe('AdapterRegistry', () => {
     expect(registry.leavesClaimedChildOutOfCount('YY', 2026)).toBe(false);
   });
 
+  it('names the further inputs a Yes sets, none unless the adapter says so', () => {
+    const registry = new AdapterRegistry();
+    registry.register({
+      ...fake('XX', 'a', [2026]),
+      alsoYes: { single_parent_child: ['xx/also'] },
+    });
+    expect(registry.alsoYes('XX', 2026, 'single_parent_child')).toEqual([
+      'xx/also',
+    ]);
+    expect(registry.alsoYes('XX', 2026, 'birth_year')).toEqual([]);
+    expect(registry.alsoYes('YY', 2026, 'single_parent_child')).toEqual([]);
+  });
+
   it("names the engine inputs an answer sets: the adapter's own, else the shared ones", () => {
     const registry = new AdapterRegistry();
     registry.register({

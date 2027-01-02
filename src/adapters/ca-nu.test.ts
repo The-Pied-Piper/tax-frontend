@@ -7,6 +7,13 @@ describe('Nunavut adapter', () => {
     expect(adapters.find('CA-NU', 2026)?.jurisdictionCode).toBe('CA-NU');
   });
 
+  it('answers the custody question with a Yes to the single parent question', () => {
+    expect(adapters.alsoYes('CA-NU', 2025, 'single_parent_child')).toEqual([
+      'ca-nu/nu479_custody_of_a_child',
+    ]);
+    expect(adapters.alsoYes('CA-YT', 2025, 'single_parent_child')).toEqual([]);
+  });
+
   it('asks birth year and days lived there', () => {
     expect(adapters.questions('CA-NU', 2025)).toEqual([
       'birth_year',

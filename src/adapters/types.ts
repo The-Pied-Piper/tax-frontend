@@ -137,6 +137,12 @@ export interface JurisdictionAdapter {
   leavesClaimedChildOutOfCount?: boolean;
   /** Engine input names that differ from the shared ones (`ENGINE_NAMES`), by answer. */
   answerNames?: Partial<Record<AnswerField, readonly string[]>>;
+  /**
+   * Other engine inputs a Yes to a question also answers, each sent as 1.
+   * Used where a form line has its own yes or no input for what the question
+   * already asks.
+   */
+  alsoYes?: Partial<Record<AnswerField, readonly string[]>>;
   adapt(response: ComputeTakeHomeCalculationResponse): AdapterOutput;
 }
 
