@@ -96,7 +96,8 @@ describe('readAnswers', () => {
   });
 
   it('accepts the edges of each range', () => {
-    expect(readAnswers(ALL, { birth_year: '1900' }, 2025).problems).toEqual({});
+    expect(readAnswers(ALL, { birth_year: '1905' }, 2025).problems).toEqual({});
+    expect(readAnswers(ALL, { birth_year: '1907' }, 2027).problems).toEqual({});
     expect(readAnswers(ALL, { birth_year: '2025' }, 2025).problems).toEqual({});
     expect(readAnswers(ALL, { months_rent_paid: '0' }, 2025).problems).toEqual(
       {},
@@ -121,12 +122,12 @@ describe('readAnswers', () => {
         birth_year: copy.birthYear.invalid,
       });
     }
-    for (const text of ['1899', '2026']) {
+    for (const text of ['1904', '2026']) {
       expect(
         readAnswers(ALL, { birth_year: text }, 2025).problems,
         text,
       ).toEqual({
-        birth_year: copy.birthYear.outOfRange(2025),
+        birth_year: copy.birthYear.outOfRange(1905, 2025),
       });
     }
   });
