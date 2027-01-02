@@ -572,6 +572,30 @@ describe('useTakeHome optional answers', () => {
     ]);
   });
 
+  it('sends Nunavut’s custody input with a Yes to the single parent question', async () => {
+    const { hook, computeTakeHomeCalculation } = await load();
+    act(() => {
+      hook.result.current.setJurisdictionCode('CA-NU');
+    });
+    act(() => {
+      hook.result.current.setAnswer('parent_of_a_child', '1');
+      hook.result.current.setAnswer('single_parent_child', '1');
+      hook.result.current.setAnswer('eligible_dependant', '0');
+    });
+    act(() => {
+      hook.result.current.submit();
+    });
+    await waitFor(() => {
+      expect(hook.result.current.request.status).toBe('success');
+    });
+    expect(
+      computeTakeHomeCalculation.mock.calls[0]?.[0]?.answers,
+    ).toContainEqual({
+      name: 'ca-nu/nu479_custody_of_a_child',
+      value: '1',
+    });
+  });
+
   it('stops sending the children answers when the parent answer is changed to No', async () => {
     const { hook, computeTakeHomeCalculation } = await load();
     act(() => {
