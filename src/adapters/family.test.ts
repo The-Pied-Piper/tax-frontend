@@ -67,10 +67,13 @@ describe('family questions by place', () => {
     );
   });
 
-  it('sends the partner’s working income to Québec’s own line', () => {
+  it('sends the partner’s working income to Québec’s own lines', () => {
     expect(
       adapters.answerNames('CA-QC', 2025, 'partner_working_income'),
-    ).toEqual(['ca-qc/cwb_spouse_working_income']);
+    ).toEqual([
+      'ca-qc/cwb_spouse_working_income',
+      'ca-qc/schedule_p_spouse_line_30',
+    ]);
     expect(
       adapters.answerNames('CA-ON', 2025, 'partner_working_income'),
     ).toEqual(['ca/cwb_spouse_working_income']);

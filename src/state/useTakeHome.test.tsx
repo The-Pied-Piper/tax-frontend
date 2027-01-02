@@ -511,6 +511,7 @@ describe('useTakeHome optional answers', () => {
       { name: 'ca/spouse_or_common_law_partner_on_december_31', value: '1' },
       { name: 'ca/spouse_net_income_line_4', value: '0' },
       { name: 'ca-qc/cwb_spouse_working_income', value: '0' },
+      { name: 'ca-qc/schedule_p_spouse_line_30', value: '0' },
       { name: 'ca-qc/spouse_net_income_line_275', value: '12000' },
     ]);
   });

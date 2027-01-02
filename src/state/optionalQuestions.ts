@@ -64,6 +64,11 @@ export function asksOwners(asked: readonly AnswerField[]): boolean {
   return asked.includes('school_taxes_paid');
 }
 
+/** Only Québec asks the partner's Québec income. */
+export function asksQuebecIncome(asked: readonly AnswerField[]): boolean {
+  return asked.includes('partner_quebec_income');
+}
+
 /** The boxes still in play: every box outside a home group, and those of a ticked group. */
 export function visibleFields(
   asked: readonly AnswerField[],
@@ -166,6 +171,7 @@ export function questionViews(
 ): QuestionView[] {
   const copy = strings.optionalQuestions;
   const owners = asksOwners(asked);
+  const quebec = asksQuebecIncome(asked);
   return asked.map(viewOf);
 
   function viewOf(field: AnswerField): QuestionView {
@@ -231,7 +237,9 @@ export function questionViews(
         return {
           ...common,
           label: copy.partnerWorkingIncome.label(taxYear),
-          hint: copy.partnerWorkingIncome.hint,
+          hint: quebec
+            ? copy.partnerWorkingIncomeQuebec.hint
+            : copy.partnerWorkingIncome.hint,
           maxLength: DOLLARS_TEXT_LENGTH,
           decimal: true,
         };
