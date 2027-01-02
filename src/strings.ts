@@ -571,17 +571,17 @@ export const strings = {
       hint: 'Children of yours, or of your spouse or common-law partner, who lived with you, were 18 or younger on December 31, and had no spouse of their own. The age rule differs a little by province. Count only children you can claim on your province or territory form. No one else can claim them. With a partner, only one of you can claim. Do not count a child you get the Children’s Special Allowance for. If you answered Yes to the single parent question, still include that child in this number: where your province’s form leaves that child out, we take them off for you. Leave blank for none.',
       invalid: 'Enter a whole number of children, like 0, 1 or 2.',
     },
-    // Québec: two counts of children for the solidarity tax credit, which is paid on top of take-home.
+    // Québec: two counts of children for the solidarity tax credit, paid on top of take-home, and the drug insurance premium.
     solidarityChildren: {
       label: (taxYear: number) =>
         `How many children under 18 on December 31, ${String(taxYear)}, are not in shared custody?`,
-      hint: 'Count each child under 18 for whom you or your spouse or common-law partner received the Family Allowance, which Retraite Québec pays. Children in shared custody go in the next question. Used for the solidarity tax credit, which is paid on top of your take-home. Leave blank for none.',
+      hint: 'Count each child under 18 for whom you or your spouse or common-law partner received the Family Allowance, which Retraite Québec pays. Children in shared custody go in the next question. Used for the solidarity tax credit, which is paid on top of your take-home. Children can also lower your prescription drug insurance premium, which raises your take-home. Leave blank for none.',
       invalid: 'Enter a whole number of children, like 0, 1 or 2.',
     },
     solidaritySharedCustody: {
       label: (taxYear: number) =>
         `How many children under 18 on December 31, ${String(taxYear)}, are in shared custody?`,
-      hint: 'Count each child under 18 for whom you or your spouse or common-law partner received the Family Allowance and who are in shared custody. Do not count them in the question above. Used for the solidarity tax credit, which is paid on top of your take-home. Leave blank for none.',
+      hint: 'Count each child under 18 for whom you or your spouse or common-law partner received the Family Allowance and who are in shared custody. Do not count them in the question above. Used for the solidarity tax credit, which is paid on top of your take-home. Children can also lower your prescription drug insurance premium, which raises your take-home. Leave blank for none.',
       invalid: 'Enter a whole number of children, like 0, 1 or 2.',
     },
     singleParentChild: {
