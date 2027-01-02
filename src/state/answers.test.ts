@@ -130,6 +130,9 @@ describe('readAnswers', () => {
         birth_year: copy.birthYear.outOfRange(1905, 2025),
       });
     }
+    expect(readAnswers(ALL, { birth_year: '1906' }, 2027).problems).toEqual({
+      birth_year: copy.birthYear.outOfRange(1907, 2027),
+    });
   });
 
   it('names months outside 0 to 12 or not whole', () => {
