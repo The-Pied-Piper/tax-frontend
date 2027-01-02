@@ -588,7 +588,7 @@ export const strings = {
     // Nunavut: the cost of living supplement for single parents goes by custody, at any time in the year.
     childCustody: {
       label: (taxYear: number) =>
-        `At any time in ${String(taxYear)}, did you have custody of a child at least half the time?`,
+        `At any time in ${String(taxYear)} while you were single, or living apart because your relationship broke down, did you have custody of a child at least half the time?`,
       hint: 'The child was under 18, or was 18 or older and depended on you because of a mental or physical impairment. Shared custody counts when the child was with you at least half the time. Used for the Nunavut cost of living credit for single parents, which is paid on top of your take-home.',
     },
     singleAtAnyTime: {
