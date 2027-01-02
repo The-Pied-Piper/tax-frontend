@@ -231,7 +231,10 @@ export function questionViews(
         return {
           ...common,
           label: copy.partnerWorkingIncome.label(taxYear),
-          hint: copy.partnerWorkingIncome.hint,
+          // Only Québec asks the partner's Québec income; its work premium counts less income.
+          hint: asked.includes('partner_quebec_income')
+            ? copy.partnerWorkingIncome.quebecHint
+            : copy.partnerWorkingIncome.hint,
           maxLength: DOLLARS_TEXT_LENGTH,
           decimal: true,
         };

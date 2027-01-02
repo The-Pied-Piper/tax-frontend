@@ -143,6 +143,17 @@ describe('questionViews', () => {
     );
   });
 
+  it('tells a Québec filer to leave scholarships out of the partner’s working income', () => {
+    const hint = (asked: Parameters<typeof questionViews>[0]) =>
+      questionViews(asked, {}, {}, 2025)[0]?.hint;
+    expect(hint(['partner_working_income', 'partner_quebec_income'])).toBe(
+      strings.optionalQuestions.partnerWorkingIncome.quebecHint,
+    );
+    expect(hint(['partner_working_income'])).toBe(
+      strings.optionalQuestions.partnerWorkingIncome.hint,
+    );
+  });
+
   it('takes decimals for dollar boxes only, and words Manitoba months without the British Columbia rule', () => {
     const views = questionViews(MANITOBA, {}, {}, 2025);
     expect(views.map((v) => [v.field, v.decimal === true])).toEqual([
