@@ -168,4 +168,5 @@ export type AnswerField =
   | 'solidarity_shared_custody_children'
   | 'single_parent_child'
   | 'eligible_dependant'
-  | 'designated_child';
+  | 'designated_child'
+  | 'child_custody';

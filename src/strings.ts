@@ -585,6 +585,12 @@ export const strings = {
         `Single parent: did a child under 18 live with you and depend on you in ${String(taxYear)}?`,
       hint: 'A Yes claims one child as your eligible dependant, even if you have several. This is for parents with no partner, or a partner you were not living with, supporting, or being supported by. You supported the child and lived with them in a home you pay for (a visit does not count). You usually cannot claim if you had to pay child support for them, or if someone else claims them. Only one person in a household can claim, even with several children, and not together with a partner amount. We assume the child had no income of their own.',
     },
+    // Nunavut: the cost of living supplement for single parents goes by custody.
+    childCustody: {
+      label: (taxYear: number) =>
+        `Single parent: did you have custody of a child under 18 at least half the time in ${String(taxYear)}?`,
+      hint: 'Shared custody counts when the child was with you at least half the time. Used for the Nunavut cost of living credit, which is paid on top of your take-home.',
+    },
     // Québec: yes or no questions on the children who count for two payments made on top of take-home.
     eligibleDependant: {
       label: (taxYear: number) =>
@@ -702,6 +708,8 @@ export const strings = {
         count === 1
           ? '1 child in shared custody'
           : `${String(count)} children in shared custody`,
+      childCustody: (yes: boolean) =>
+        yes ? 'custody of a child' : 'no custody of a child',
       singleParentChild: (yes: boolean) =>
         yes ? 'a dependent child lived with you' : 'no dependent child at home',
       rentMonths: (months: number) =>

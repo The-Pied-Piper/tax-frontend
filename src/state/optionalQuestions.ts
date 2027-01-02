@@ -47,6 +47,7 @@ const FAMILY: readonly AnswerField[] = [
   'solidarity_children',
   'solidarity_shared_custody_children',
   'single_parent_child',
+  'child_custody',
   'eligible_dependant',
   'designated_child',
 ];
@@ -282,6 +283,14 @@ export function questionViews(
           ...common,
           label: copy.singleParentChild.label(taxYear),
           hint: copy.singleParentChild.hint,
+          maxLength: 1,
+          yesNo: true,
+        };
+      case 'child_custody':
+        return {
+          ...common,
+          label: copy.childCustody.label(taxYear),
+          hint: copy.childCustody.hint,
           maxLength: 1,
           yesNo: true,
         };

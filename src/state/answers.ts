@@ -146,6 +146,7 @@ function readOne(
     case 'eligible_dependant':
     case 'designated_child':
     case 'single_parent_child':
+    case 'child_custody':
       return value === 0 || value === 1
         ? { value }
         : { problem: copy.yesNoInvalid };
@@ -258,6 +259,8 @@ export function basedOnParts(used: UsedAnswers): string[] {
     );
   if (used.single_parent_child !== undefined)
     parts.push(words.singleParentChild(used.single_parent_child === 1));
+  if (used.child_custody !== undefined)
+    parts.push(words.childCustody(used.child_custody === 1));
   if (used.eligible_dependant !== undefined)
     parts.push(words.eligibleDependant(used.eligible_dependant === 1));
   if (used.designated_child !== undefined)

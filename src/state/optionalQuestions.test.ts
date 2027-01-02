@@ -290,3 +290,15 @@ describe('followUpOf', () => {
     expect(followUpOf('birth_year')).toBeUndefined();
   });
 });
+
+describe('the custody question', () => {
+  const asked = ['spouse_or_partner', 'child_custody'] as const;
+
+  it('shows only for a parent who has not answered Yes to a partner', () => {
+    expect(withFamily(asked, {})).toEqual(['spouse_or_partner']);
+    expect(withFamily(asked, { parent_of_a_child: '1' })).toEqual(asked);
+    expect(
+      withFamily(asked, { parent_of_a_child: '1', spouse_or_partner: '1' }),
+    ).toEqual(['spouse_or_partner']);
+  });
+});
