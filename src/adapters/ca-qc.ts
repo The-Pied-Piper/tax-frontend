@@ -111,10 +111,14 @@ export const caQcAdapter: JurisdictionAdapter = {
   ],
   // The Québec Pension Plan has no stop at 70, so only turning 18 needs the month.
   birthMonthAges: [18],
-  // Québec's Canada workers benefit lines are its own.
+  // Québec's Canada workers benefit lines are its own. The partner's working income is also
+  // line 30 of Schedule P (work premium), in the partner's column.
   answerNames: {
     eligible_dependant: ['ca-qc/cwb_eligible_dependant_line_38100'],
-    partner_working_income: ['ca-qc/cwb_spouse_working_income'],
+    partner_working_income: [
+      'ca-qc/cwb_spouse_working_income',
+      'ca-qc/schedule_p_spouse_line_30',
+    ],
     partner_quebec_income: ['ca-qc/spouse_net_income_line_275'],
   },
   adapt(response): AdapterOutput {
