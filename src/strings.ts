@@ -478,8 +478,8 @@ export const strings = {
       label: 'Year you were born',
       hint: 'Used for the tax credit for people 65 or older at the end of the year, and for pension plan payments, which start the month after you turn 18 and stop after the month you turn 70.',
       invalid: 'Enter the year you were born as four digits, like 1958.',
-      outOfRange: (taxYear: number) =>
-        `Enter a year from 1900 to ${String(taxYear)}.`,
+      outOfRange: (earliest: number, taxYear: number) =>
+        `Enter a year from ${String(earliest)} to ${String(taxYear)}.`,
     },
     birthMonth: {
       label: 'Month you were born',
